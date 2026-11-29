@@ -27,7 +27,7 @@ export default function Navbar() {
     <header className="absolute z-50 w-full bg-transparent">
       <nav className="relative z-50 flex min-h-[100px] w-full items-center justify-between px-5 sm:px-8 md:px-12 lg:px-20 xl:px-22 2xl:px-29 min-[1070px]:grid min-[1070px]:grid-cols-12">
         {/* Logo + Brand */}
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 min-[1070px]:col-span-4">
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2 min-[1070px]:col-span-4 min-[1070px]:shrink-0">
           {/* Logo */}
           <Link
             href="/"
@@ -47,7 +47,7 @@ export default function Navbar() {
 
           {/* Brand Name */}
           <div
-            className={`-translate-y-7 flex items-center gap-1 whitespace-nowrap min-[1070px]:-translate-y-12 ${textColor}`}
+            className={`-translate-y-7 flex h-[20px] min-w-0 items-center gap-1 whitespace-nowrap min-[1070px]:h-auto min-[1070px]:w-auto min-[1070px]:shrink-0 min-[1070px]:-translate-y-12 ${textColor}`}
           >
             <span className="font-moulin text-[13px] font-medium leading-none min-[1070px]:text-[16px]">
               ChigDil
@@ -94,7 +94,7 @@ export default function Navbar() {
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
-          className={`-translate-y-7 flex h-10 w-10 shrink-0 items-center justify-center text-3xl font-light min-[1070px]:hidden ${textColor}`}
+          className={`-translate-y-7 flex h-10 w-10 shrink-0 items-center justify-center text-3xl font-light leading-none min-[1070px]:hidden ${textColor}`}
         >
           {menuOpen ? "×" : "+"}
         </button>
@@ -115,7 +115,7 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               onClick={() => setMenuOpen(false)}
-              className="w-full border-b-2 border-[#AA391C] py-4 font-neptune text-[17px] font-normal"
+              className="w-full border-b-2 border-[#AA391C] py-4 font-neptune text-[24px] font-normal"
             >
               {link.label}
             </Link>
@@ -124,7 +124,7 @@ export default function Navbar() {
           <Link
             href="/booking"
             onClick={() => setMenuOpen(false)}
-            className="w-full border-b-2 border-[#AA391C] py-4 font-neptune text-[17px] font-normal"
+            className="w-full border-b-2 border-[#AA391C] py-4 font-neptune text-[24px] font-normal"
           >
             Book Your Stay
           </Link>

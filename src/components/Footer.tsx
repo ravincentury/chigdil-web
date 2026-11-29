@@ -20,7 +20,7 @@ export default function Footer() {
       {/* 1B. Mobile Footer Background Image (Figma export) */}
       <div className="absolute inset-0 -z-10 md:hidden">
         <Image
-          src="/assets/mobile/footer/footer.png"
+          src="/assets/footer/footer-mb.png"
           alt="Mobile footer background"
           fill
           priority
@@ -73,9 +73,9 @@ export default function Footer() {
             </form>
           </div>
 
-          {/* 4. WhatsApp, 5. Instagram & Copyright (Same row on mobile) */}
-          <div className="max-md:mt-14 max-md:flex max-md:w-full max-md:items-center max-md:justify-between">
-            <div className="flex items-center gap-7 md:absolute md:right-16 md:top-[72%] md:w-[266.48px] 2xl:right-24 2xl:gap-8 min-[1920px]:right-32 min-[1920px]:gap-10">
+          {/* 4. WhatsApp, 5. Instagram & Copyright (Same row on mobile & desktop aligned) */}
+          <div className="max-md:mt-14 max-md:flex max-md:w-full max-md:items-center max-md:justify-between md:absolute md:right-16 md:top-[72%] md:flex md:w-[266.48px] md:items-center md:justify-between 2xl:right-24 min-[1920px]:right-32">
+            <div className="flex items-center gap-7 2xl:gap-8 min-[1920px]:gap-10">
               <a
                 href="https://wa.me/919469451132"
                 target="_blank"
@@ -108,7 +108,7 @@ export default function Footer() {
             </div>
 
             {/* Copyright */}
-            <p className="font-neptune text-[12px] text-[#f8f1e7] opacity-50 md:absolute md:bottom-[19%] md:right-16 2xl:right-24 2xl:text-[13px] min-[1920px]:right-32 min-[1920px]:text-[15px]">
+            <p className="font-neptune text-[12px] text-[#f8f1e7] opacity-60 2xl:text-[13px] min-[1920px]:text-[15px]">
               @chigdil 2026
             </p>
           </div>

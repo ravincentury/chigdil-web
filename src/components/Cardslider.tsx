@@ -1,24 +1,43 @@
 "use client";
 
 import { Children, useEffect, useRef, useState } from "react";
-import type { ReactNode, WheelEvent } from "react";
+import type { ReactNode, RefObject, WheelEvent } from "react";
 import Image from "next/image";
 
 type CardCarouselProps = {
   children: ReactNode;
   itemClassName?: string;
   paddingLeftPx?: number;
+  externalScrollRef?: RefObject<HTMLDivElement | null>;
+  activeIndex?: number;
+  onActiveIndexChange?: (index: number) => void;
+  onSelectCard?: (index: number) => void;
 };
 
 export default function CardCarousel({
   children,
   itemClassName = "w-[268px] shrink-0",
-  paddingLeftPx = 121,
+  paddingLeftPx = 96,
+  externalScrollRef,
+  activeIndex: controlledActiveIndex,
+  onActiveIndexChange,
+  onSelectCard,
 }: CardCarouselProps) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const internalScrollRef = useRef<HTMLDivElement>(null);
+  const scrollRef = externalScrollRef ?? internalScrollRef;
+
+  const [internalActiveIndex, setInternalActiveIndex] = useState(0);
   const [arrowRight, setArrowRight] = useState<number | null>(null);
+
+  const activeIndex = controlledActiveIndex ?? internalActiveIndex;
+
+  const setActiveIndexValue = (index: number) => {
+    if (controlledActiveIndex === undefined) {
+      setInternalActiveIndex(index);
+    }
+    onActiveIndexChange?.(index);
+  };
 
   const cards = Children.toArray(children);
   const totalCards = cards.length;
@@ -56,7 +75,7 @@ export default function CardCarousel({
       observer.disconnect();
       window.removeEventListener("resize", updateArrowPosition);
     };
-  }, [totalCards, paddingLeftPx]);
+  }, [totalCards, paddingLeftPx, scrollRef]);
 
   const getCardPosition = (item: HTMLElement) => {
     const container = scrollRef.current;
@@ -87,7 +106,7 @@ export default function CardCarousel({
       }
     });
 
-    setActiveIndex(closestIndex);
+    setActiveIndexValue(closestIndex);
   };
 
   const scrollToCard = (index: number) => {
@@ -101,6 +120,14 @@ export default function CardCarousel({
       left: getCardPosition(item),
       behavior: "smooth",
     });
+  };
+
+  const handleIndicatorClick = (index: number) => {
+    if (onSelectCard) {
+      onSelectCard(index);
+    } else {
+      scrollToCard(index);
+    }
   };
 
   const scrollPrevious = () => {
@@ -138,8 +165,8 @@ export default function CardCarousel({
         ))}
       </div>
 
-      {/* Bottom Controls Area */}
-      <div className="relative mt-6 h-10 w-full">
+      {/* Desktop Bottom Controls Area */}
+      <div className="relative mt-6 hidden h-10 w-full md:block">
         {/* Diamond Indicators */}
         <div
           style={{ left: `${paddingLeftPx}px` }}
@@ -151,7 +178,7 @@ export default function CardCarousel({
               type="button"
               aria-label={`Go to card ${index + 1}`}
               aria-current={activeIndex === index ? "step" : undefined}
-              onClick={() => scrollToCard(index)}
+              onClick={() => handleIndicatorClick(index)}
               className="flex h-3 w-3 items-center justify-center"
             >
               <span
@@ -165,7 +192,7 @@ export default function CardCarousel({
           ))}
         </div>
 
-        {/* Arrow Buttons */}
+        {/* Arrow Buttons (Desktop only) */}
         <div
           style={arrowRight !== null ? { right: `${arrowRight}px` } : undefined}
           className="absolute right-0 top-0 flex w-[88px] shrink-0 items-center justify-between"

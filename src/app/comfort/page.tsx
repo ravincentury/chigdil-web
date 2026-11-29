@@ -1,17 +1,46 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import CardSlider from "@/components/Cardslider";
 
-const comfortText =
-  "A window into a way of life where human and more-than-human world coexist, responsibility is shared while relieving individual burden, and selfhood is understood through care for others. Harmony is sought without denying moments of discord, and rules are respected while allowing space for disobedience—so the community can adapt and endure.";
+const comfortLines = [
+  "A window into a way of life where human and more-than-human worlds",
+  "coexist, responsibility is shared while relieving individual burden, and",
+  "selfhood is understood through care for others. Harmony is sought without",
+  "denying moments of discord, and rules are respected while allowing space",
+  "for disobedience—so the community can adapt and endure.",
+];
 
 const slides = [
-  { image: "/assets/comfort/comfort.png", title: "More Than Just a Homestay" },
-  { image: "/assets/comfort/comfort2.png", title: "" },
-  { image: "/assets/comfort/comfort3.png", title: "" },
-  { image: "/assets/comfort/comfort4.png", title: "" },
+  {
+    image: "/assets/comfort/comfort.png",
+    mobileImage: "/assets/comfort/comfort-mb.png",
+    title: "More Than Just a Homestay",
+  },
+  {
+    image: "/assets/comfort/comfort2.png",
+    mobileImage: "/assets/comfort/comfort2-mobile.png",
+    title: "",
+  },
+  {
+    image: "/assets/comfort/comfort3.png",
+    mobileImage: "/assets/comfort/comfort3-mobile.png",
+    title: "",
+  },
+  {
+    image: "/assets/comfort/comfort4.png",
+    mobileImage: "/assets/comfort/comfort4-mobile.png",
+    title: "",
+  },
+];
+
+// मोबाइलको लागि छुट्टै heritage इमेज पाथहरू (तपाईं आफैँ पाथ हाल्नुहोस्)
+const heritageMobileSlides = [
+  { image: "/assets/comfort/heritage-mobile-1.png", alt: "Heritage slide 1" },
+  { image: "/assets/comfort/heritage-mobile-2.png", alt: "Heritage slide 2" },
+  { image: "/assets/comfort/heritage-mobile-3.png", alt: "Heritage slide 3" },
+  { image: "/assets/comfort/heritage-mobile-4.png", alt: "Heritage slide 4" },
 ];
 
 const comfortCards = [
@@ -27,19 +56,24 @@ const comfortCards = [
 ];
 
 function getResponsivePaddingLeft(width: number): number {
-  if (width >= 1920) return 135;
-  if (width >= 1536) return 125;
-  if (width >= 1440) return 105
-  if (width >= 1280) return 98;
-  if (width >= 1024) return 100;
-  if (width >= 768) return 97;
-  return 20;
+  if (width >= 1920) return 176;
+  if (width >= 1536) return 128;
+  if (width >= 1440) return 96;
+  if (width >= 1280) return 96;
+  if (width >= 1024) return 96;
+  if (width >= 768) return 96;
+  return 24;
 }
 
 export default function ComfortPage() {
   const [activeSlide, setActiveSlide] = useState(0);
-  const [paddingLeftPx, setPaddingLeftPx] = useState<number>(95);
+  const [activeCardIndex, setActiveCardIndex] = useState(0);
+  const [activeHeritageSlide, setActiveHeritageSlide] = useState(0);
+  const [paddingLeftPx, setPaddingLeftPx] = useState<number>(96);
+  const mobileSliderRef = useRef<HTMLDivElement>(null);
+
   const currentSlide = slides[activeSlide];
+  const currentHeritageSlide = heritageMobileSlides[activeHeritageSlide];
 
   useEffect(() => {
     const handleResize = () => {
@@ -52,29 +86,65 @@ export default function ComfortPage() {
   }, []);
 
   const previousSlide = () => {
-    setActiveSlide((prev) =>
-      prev === 0 ? slides.length - 1 : prev - 1
-    );
+    setActiveSlide((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
   };
 
   const nextSlide = () => {
-    setActiveSlide((prev) =>
-      prev === slides.length - 1 ? 0 : prev + 1
+    setActiveSlide((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
+  };
+
+  const scrollToMobileCard = (index: number) => {
+    const container = mobileSliderRef.current;
+    if (!container) return;
+    const clampedIndex = Math.max(0, Math.min(index, comfortCards.length - 1));
+    const item = container.children[clampedIndex] as HTMLElement | undefined;
+    if (!item) return;
+
+    const targetLeft =
+      item.getBoundingClientRect().left -
+      container.getBoundingClientRect().left +
+      container.scrollLeft -
+      paddingLeftPx;
+
+    container.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: "smooth",
+    });
+    setActiveCardIndex(clampedIndex);
+  };
+
+  const handleMobileCardPrev = () => {
+    scrollToMobileCard(activeCardIndex - 1);
+  };
+
+  const handleMobileCardNext = () => {
+    scrollToMobileCard(activeCardIndex + 1);
+  };
+
+  const previousHeritageSlide = () => {
+    setActiveHeritageSlide((prev) =>
+      prev === 0 ? heritageMobileSlides.length - 1 : prev - 1
+    );
+  };
+
+  const nextHeritageSlide = () => {
+    setActiveHeritageSlide((prev) =>
+      prev === heritageMobileSlides.length - 1 ? 0 : prev + 1
     );
   };
 
   return (
-    <main className="w-full text-[#272727]">
+    <main className="w-full bg-[#F8F1E7] text-[#555555]">
       {/* DESKTOP HERO SECTION */}
       <section className="relative hidden h-screen min-h-[650px] w-full overflow-hidden md:block 2xl:min-h-[850px] min-[1920px]:min-h-[1000px]">
         <Image
           src={currentSlide.image}
-          alt={currentSlide.title}
+          alt={currentSlide.title || "Comfort slide"}
           fill
           priority
           quality={100}
           sizes="100vw"
-          className="object-cover"
+          className="object-cover object-center"
         />
 
         <div
@@ -82,9 +152,8 @@ export default function ComfortPage() {
           aria-hidden="true"
         />
 
-        <div className="absolute inset-0 mt-35 flex items-center px-16 xl:px-16 2xl:px-24 min-[1920px]:px-32">
+        <div className="absolute inset-0 mt-35 flex items-center px-16 2xl:px-24 min-[1920px]:px-32">
           <div className="relative w-full text-left text-[#f8f1e7]">
-            {/* HEADING ROW + ARROWS */}
             <div className="relative flex w-full items-center">
               <button
                 type="button"
@@ -123,17 +192,15 @@ export default function ComfortPage() {
               </div>
             </div>
 
-            {/* BODY TEXT */}
             <div className="mt-2 max-w-[650px] translate-x-8 2xl:max-w-[760px] min-[1920px]:max-w-[820px] min-[1920px]:translate-x-12">
-              <p className="font-neptune text-sm leading-[150%] opacity-100 2xl:text-base min-[1920px]:text-[17px]">
-                A window into a way of life where human and more-than-human world<br />
-                coexist, responsibility is shared while relieving individual burden, and<br />
-                selfhood is understood through care for others. Harmony is sought without<br />
-                denying moments of discord, and rules are respected while allowing space<br />
-                for disobedience—so the community can adapt and endure.
+              <p className="font-neptune text-sm leading-[150%] 2xl:text-base min-[1920px]:text-[17px]">
+                {comfortLines.map((line, index) => (
+                  <span key={index} className="block">
+                    {line}
+                  </span>
+                ))}
               </p>
 
-              {/* SLIDE INDICATORS */}
               <div className="mt-10 flex items-center gap-2.5 2xl:mt-12 min-[1920px]:mt-14">
                 {slides.map((slide, index) => (
                   <button
@@ -153,151 +220,278 @@ export default function ComfortPage() {
       </section>
 
       {/* MOBILE HERO SECTION */}
-      <section className="w-full md:hidden">
+      <section className="w-full bg-[#F8F1E7] md:hidden">
         <div className="relative h-[55vh] min-h-[320px] w-full overflow-hidden">
           <Image
-            src={currentSlide.image}
-            alt={currentSlide.title}
+            key={currentSlide.mobileImage || currentSlide.image}
+            src={currentSlide.mobileImage || currentSlide.image}
+            alt={currentSlide.title || "Comfort slide"}
             fill
             priority
             quality={100}
             sizes="100vw"
+            className="object-cover object-center"
+          />
+        </div>
+
+        <div className="w-full px-6 pb-8 pt-6 text-left">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2.5">
+              {slides.map((slide, index) => (
+                <button
+                  key={slide.image}
+                  type="button"
+                  onClick={() => setActiveSlide(index)}
+                  aria-label={`Go to slide ${index + 1}`}
+                  className={`h-2 w-2 rotate-45 ${
+                    activeSlide === index ? "bg-[#AA391C]" : "bg-[#AA391C]/50"
+                  }`}
+                />
+              ))}
+            </div>
+
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={previousSlide}
+                aria-label="Previous slide"
+                className="flex h-8 w-8 items-center justify-center"
+              >
+                <Image
+                  src="/assets/buttons/left-arrow.png"
+                  alt="Previous Arrow"
+                  width={32}
+                  height={32}
+                  className="h-6 w-6 object-contain"
+                />
+              </button>
+
+              <button
+                type="button"
+                onClick={nextSlide}
+                aria-label="Next slide"
+                className="flex h-8 w-8 items-center justify-center"
+              >
+                <Image
+                  src="/assets/buttons/right-arrow.png"
+                  alt="Next Arrow"
+                  width={32}
+                  height={32}
+                  className="h-6 w-6 object-contain"
+                />
+              </button>
+            </div>
+          </div>
+
+          <h1 className="mt-10 max-w-[260px] font-moulin text-[28px] font-normal leading-[120%] text-[#555555]">
+            {currentSlide.title}
+          </h1>
+
+          <p className="mt-3 font-neptune text-[15px] leading-[1.6] text-[#555555]">
+            A window into a way of life where human and more-than-human worlds coexist, responsibility is shared while relieving individual burden, and selfhood is understood through care for others. Harmony is sought without denying moments of discord, and rules are respected while allowing space for disobedience—so the community can adapt and endure.
+          </p>
+        </div>
+      </section>
+
+      {/* CONNECT + CARDS WRAPPER (Mobile: Cards first, Desktop: Text first) */}
+      <div className="flex w-full flex-col bg-[#f8f1e7]">
+        {/* CONNECT TEXT SECTION */}
+        <section className="order-2 w-full px-6 pt-5 pb-12 md:order-1 md:px-16 md:pt-24 md:pb-12 2xl:px-24 2xl:pt-28 2xl:pb-14 min-[1920px]:px-32 min-[1920px]:pt-32 min-[1920px]:pb-16">
+          <div className="grid w-full grid-cols-1 items-start gap-3 md:grid-cols-2 md:gap-12 2xl:gap-16 min-[1920px]:gap-20">
+            <h2 className="max-w-[300px] font-moulin text-[28px] font-normal leading-[120%] text-[#555555] md:max-w-none md:translate-x-8 md:text-[32px] md:font-medium md:leading-[150%] 2xl:text-[36px] min-[1920px]:translate-x-12 min-[1920px]:text-[40px]">
+              Connect With The Local Legends
+            </h2>
+
+            <p className="font-neptune text-[15px] leading-[1.6] text-[#555555] md:text-[15px] md:leading-[150%] md:text-[#333333] 2xl:text-[17px] min-[1920px]:text-lg">
+              More than just a homestay, it is a way of life where human and more-than-human worlds coexist, responsibility is shared while relieving individual burden, and selfhood is understood through care for others. Harmony is sought without denying moments of discord, and rules are respected while allowing space for disobedience—so the community can adapt and endure.
+            </p>
+          </div>
+        </section>
+
+        {/* COMFORT CARDS SECTION */}
+        <section className="order-1 w-full overflow-x-clip pt-8 pb-2 md:order-2 md:pt-0 md:pb-16">
+          <CardSlider
+            paddingLeftPx={paddingLeftPx}
+            externalScrollRef={mobileSliderRef}
+            activeIndex={activeCardIndex}
+            onActiveIndexChange={setActiveCardIndex}
+            itemClassName="w-[min(330px,calc(100vw-56px))] shrink-0 md:w-[calc((50vw-136px)/2)] 2xl:w-[calc((50vw-160px)/2)] min-[1920px]:w-[calc((50vw-200px)/2)]"
+          >
+            {comfortCards.map((card) => (
+              <div
+                key={card.id}
+                className="relative h-[558px] w-full overflow-hidden md:h-auto md:aspect-[268/425]"
+              >
+                <Image
+                  src={card.image}
+                  alt={card.name}
+                  fill
+                  quality={100}
+                  sizes="(max-width: 768px) 330px, 350px"
+                  className="object-cover"
+                />
+              </div>
+            ))}
+          </CardSlider>
+
+          {/* Mobile Diamond Indicators + Arrows aligned with first card */}
+          <div className="mt-5 px-6 md:hidden">
+            <div className="flex w-[min(330px,calc(100vw-56px))] items-center justify-between">
+              <div className="flex items-center gap-1">
+                {comfortCards.map((card, index) => (
+                  <button
+                    key={card.id}
+                    type="button"
+                    aria-label={`Go to card ${index + 1}`}
+                    aria-current={activeCardIndex === index ? "step" : undefined}
+                    onClick={() => scrollToMobileCard(index)}
+                    className="flex h-3 w-3 items-center justify-center"
+                  >
+                    <span
+                      className={`h-1.5 w-1.5 rotate-45 border border-[#aa391c] transition-all duration-300 ${
+                        activeCardIndex === index
+                          ? "bg-[#aa391c] opacity-100"
+                          : "bg-transparent opacity-50"
+                      }`}
+                    />
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={handleMobileCardPrev}
+                  disabled={activeCardIndex === 0}
+                  aria-label="Previous card"
+                  className="flex h-8 w-8 items-center justify-center"
+                >
+                  <Image
+                    src="/assets/buttons/left-arrow.png"
+                    alt="Previous Arrow"
+                    width={32}
+                    height={32}
+                    className="h-8 w-8 object-contain"
+                  />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleMobileCardNext}
+                  disabled={activeCardIndex === comfortCards.length - 1}
+                  aria-label="Next card"
+                  className="flex h-8 w-8 items-center justify-center"
+                >
+                  <Image
+                    src="/assets/buttons/right-arrow.png"
+                    alt="Next Arrow"
+                    width={32}
+                    height={32}
+                    className="h-8 w-8 object-contain"
+                  />
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* MOBILE HERITAGE IMAGE + CONTROLS */}
+      <section className="w-full bg-[#f8f1e7] pt-6 md:hidden">
+        <div className="relative aspect-[4/4.3] w-full overflow-hidden">
+          <Image
+            src={"/assets/comfort/hall-mb.png"}
+            alt={currentHeritageSlide.alt}
+            fill
+            quality={100}
+            sizes="100vw"
             className="object-cover"
           />
-
-          <button
-            type="button"
-            onClick={previousSlide}
-            aria-label="Previous slide"
-            className="absolute left-12 top-1/2 z-10 -translate-y-1/2"
-          >
-            <Image
-              src="/assets/buttons/left.png"
-              alt="Previous"
-              width={45}
-              height={45}
-              className="h-auto w-8"
-            />
-          </button>
-
-          <button
-            type="button"
-            onClick={nextSlide}
-            aria-label="Next slide"
-            className="absolute right-4 top-1/2 z-10 -translate-y-1/2"
-          >
-            <Image
-              src="/assets/buttons/right.png"
-              alt="Next"
-              width={45}
-              height={45}
-              className="h-auto w-8"
-            />
-          </button>
         </div>
 
-        <div className="flex items-center gap-2.5 bg-white px-6 pb-4 pt-10">
-          {slides.map((slide, index) => (
+        <div className="mt-5 flex w-full items-center justify-between px-6">
+          <div className="flex items-center gap-1">
+            {heritageMobileSlides.map((slide, index) => (
+              <button
+                key={slide.image}
+                type="button"
+                aria-label={`Go to heritage slide ${index + 1}`}
+                aria-current={activeHeritageSlide === index ? "step" : undefined}
+                onClick={() => setActiveHeritageSlide(index)}
+                className="flex h-3 w-3 items-center justify-center"
+              >
+                <span
+                  className={`h-1.5 w-1.5 rotate-45 border border-[#aa391c] transition-all duration-300 ${
+                    activeHeritageSlide === index
+                      ? "bg-[#aa391c] opacity-100"
+                      : "bg-transparent opacity-50"
+                  }`}
+                />
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-3">
             <button
-              key={slide.image}
               type="button"
-              onClick={() => setActiveSlide(index)}
-              aria-label={`Go to slide ${index + 1}`}
-              className={`h-1.5 w-1.5 rotate-45 border border-[#272727] ${
-                activeSlide === index ? "bg-[#272727]" : "bg-[#272727]/10"
-              }`}
-            />
-          ))}
-        </div>
+              onClick={previousHeritageSlide}
+              aria-label="Previous heritage slide"
+              className="flex h-8 w-8 items-center justify-center"
+            >
+              <Image
+                src="/assets/buttons/left-arrow.png"
+                alt="Previous Arrow"
+                width={32}
+                height={32}
+                className="h-8 w-8 object-contain"
+              />
+            </button>
 
-        <div className="relative w-full overflow-hidden bg-white px-6 pb-12 pt-5">
-          <div
-            className="absolute inset-0 bg-[url('/assets/texture/texture.png')] opacity-10"
-            aria-hidden="true"
-          />
-
-          <div className="relative z-10">
-            <h1 className="font-moulin text-[26px] font-light leading-tight text-[#272727] sm:text-[30px]">
-              {currentSlide.title}
-            </h1>
-
-            <p className="mt-5 font-neptune text-[15px] leading-[150%] text-[#272727] sm:text-base">
-              {comfortText}
-            </p>
+            <button
+              type="button"
+              onClick={nextHeritageSlide}
+              aria-label="Next heritage slide"
+              className="flex h-8 w-8 items-center justify-center"
+            >
+              <Image
+                src="/assets/buttons/right-arrow.png"
+                alt="Next Arrow"
+                width={32}
+                height={32}
+                className="h-8 w-8 object-contain"
+              />
+            </button>
           </div>
         </div>
       </section>
 
-      {/* CONNECT SECTION (Top padding is 2x bottom padding) */}
-      <section className="w-full bg-[#f8f1e7] px-5 pt-20 pb-10 md:px-16 md:pt-24 md:pb-12 xl:px-16 2xl:px-24 2xl:pt-28 2xl:pb-14 min-[1920px]:px-32 min-[1920px]:pt-32 min-[1920px]:pb-16">
-        <div className="grid w-full grid-cols-1 items-start gap-8 md:grid-cols-2 md:gap-12 2xl:gap-16 min-[1920px]:gap-20">
-          <h2 className="font-moulin text-[32px] font-medium leading-[150%] text-[#555] md:translate-x-8 2xl:text-[36px] min-[1920px]:translate-x-12 min-[1920px]:text-[40px]">
-            Connect with the Local Legends
-          </h2>
-
-          <p className="font-neptune text-[15px] leading-[150%] text-[#333333] sm:text-base 2xl:text-[17px] min-[1920px]:text-lg">
-            ChigDil is a cooperative sanctuary with just nine elegant homestays set amidst the grandeur, beauty and spirituality of the Trans-Himalayas. In a society characterized by growing polarization, the community rotation system offers visitors a way to experience how to engage with opposites and the nuances between them to drive constructive change.
-          </p>
-        </div>
-      </section>
-
-      {/* COMFORT CARDS SECTION */}
-      <section className="w-full overflow-x-clip bg-[#f8f1e7] pb-16 pt-0">
-        <CardSlider
-          paddingLeftPx={paddingLeftPx}
-          itemClassName="w-[268px] shrink-0 md:w-[calc(23.66vw-49.7778px)] xl:w-[calc((100vw-256px)/4.1)] 2xl:w-[calc((100vw-256px)/4.2)] min-[1920px]:w-[calc((100vw-304px)/4.1)]"
-        >
-          {comfortCards.map((card) => (
-            <div
-              key={card.id}
-              className="relative aspect-[268/425] w-full overflow-hidden"
-            >
-              <Image
-                src={card.image}
-                alt={card.name}
-                fill
-                quality={100}
-                sizes="(max-width: 768px) 268px, 350px"
-                className="object-cover"
-              />
-            </div>
-          ))}
-        </CardSlider>
-      </section>
-
       {/* A RENEWED LIVING HERITAGE SECTION */}
-      <section className="mt-0 w-full bg-[#f8f1e7] px-5 py-26 md:px-16 md:py-10 xl:px-16 2xl:px-24 2xl:py-16 min-[1920px]:px-32 min-[1920px]:py-20">
-        <div className="grid w-full grid-cols-1 items-start gap-8 md:grid-cols-2 md:gap-12 2xl:gap-16 min-[1920px]:gap-20">
-          <h2 className="font-moulin text-[32px] font-medium tracking-tight text-[#555] md:translate-x-8 2xl:text-[36px] min-[1920px]:translate-x-12 min-[1920px]:text-[40px]">
-            A Renewed Living Heritage
+      <section className="w-full bg-[#f8f1e7] px-6 pt-[40px] pb-12 md:px-16 md:py-10 2xl:px-24 2xl:py-16 min-[1920px]:px-32 min-[1920px]:py-20">
+        <div className="grid w-full grid-cols-1 items-start gap-[12px] md:grid-cols-2 md:gap-12 2xl:gap-16 min-[1920px]:gap-20">
+          <h2 className="font-moulin text-[32px] font-medium leading-[1.15] tracking-tight text-[#555555] md:translate-x-8 2xl:text-[36px] min-[1920px]:translate-x-12 min-[1920px]:text-[40px]">
+            <span className="block md:inline">A Renewed Living</span>
+            <span className="block md:inline"> Heritage</span>
           </h2>
 
-          <p className="font-neptune text-[16px] leading-[150%] tracking-wide text-[#555] 2xl:text-[17px] min-[1920px]:text-lg">
-            in our rooms,every detail honors the land its people: hand-
-            woven Chahali carpets crafted across generation,traditional ladakhi
-            ceiling from local willow wood, and dzems-handmade wooden barrels
-            repurposed as dustrins.Even the traditional dry toilet have beenn
-            thounghfully reimagined, blending modern comfort with outhentic
+          <p className="font-neptune text-[16px] leading-[150%] tracking-wide text-[#555555] 2xl:text-[17px] min-[1920px]:text-lg">
+            In our rooms, every detail honors the land and its people: hand-woven Chhalli carpets crafted across generations, traditional Ladakhi ceilings from local willow wood, and dzems — handmade wooden barrels repurposed as dustbins. Even the traditional dry toilets have been thoughtfully reimagined, blending modern comfort with authentic,
           </p>
         </div>
+
+        <div className="mt-16 h-[1.5px] w-full bg-[#AA391C] md:hidden" />
       </section>
 
       {/* FULL WIDTH HALL IMAGE */}
-      <section className="relative aspect-[16/9] w-full overflow-hidden">
+      <section className="relative hidden aspect-[16/9] w-full overflow-hidden md:block">
         <Image
           src="/assets/comfort/hall.png"
           alt="Hall image"
-          width={1200}
-          height={1200}
-          unoptimized
-          style={{
-            width: "100%",
-            height: "auto",
-            objectFit: "contain",
-          }}
+          fill
+          quality={100}
+          sizes="100vw"
+          className="object-cover"
         />
 
-        {/* LEFT ARROW */}
         <button
           type="button"
           aria-label="Previous"
@@ -312,7 +506,6 @@ export default function ComfortPage() {
           />
         </button>
 
-        {/* RIGHT ARROW */}
         <button
           type="button"
           aria-label="Next"
