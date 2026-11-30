@@ -35,7 +35,7 @@ const slides = [
   },
 ];
 
-// मोबाइलको लागि छुट्टै heritage इमेज पाथहरू (तपाईं आफैँ पाथ हाल्नुहोस्)
+
 const heritageMobileSlides = [
   { image: "/assets/comfort/heritage-mobile-1.png", alt: "Heritage slide 1" },
   { image: "/assets/comfort/heritage-mobile-2.png", alt: "Heritage slide 2" },

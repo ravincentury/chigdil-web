@@ -24,10 +24,10 @@ export default function Navbar() {
   const mobileMenuBg = isComfortPage ? "bg-[#F8F1E7]" : "bg-[#282522]";
 
   return (
-    <header className="absolute z-50 w-full bg-transparent">
-      <nav className="relative z-50 flex min-h-[100px] w-full items-center justify-between px-5 sm:px-8 md:px-12 lg:px-20 xl:px-22 2xl:px-29 min-[1070px]:grid min-[1070px]:grid-cols-12">
+    <header className="absolute top-0 left-0 z-50 w-full bg-transparent">
+      <nav className="relative z-50 flex min-h-[100px] w-full items-center justify-between px-5 sm:px-22 min-[840px]:grid min-[840px]:grid-cols-12 min-[840px]:px-20 xl:px-22 2xl:px-29">
         {/* Logo + Brand */}
-        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2 min-[1070px]:col-span-4 min-[1070px]:shrink-0">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 min-[840px]:col-span-4">
           {/* Logo */}
           <Link
             href="/"
@@ -41,40 +41,40 @@ export default function Navbar() {
               width={118}
               height={179}
               unoptimized
-              className="h-[122.87px] w-[81px] object-contain min-[1070px]:h-[179px] min-[1070px]:w-[118px]"
+              className="h-[122.87px] w-[81px] object-contain min-[840px]:h-[179px] min-[840px]:w-[118px]"
             />
           </Link>
 
           {/* Brand Name */}
           <div
-            className={`-translate-y-7 flex h-[20px] min-w-0 items-center gap-1 whitespace-nowrap min-[1070px]:h-auto min-[1070px]:w-auto min-[1070px]:shrink-0 min-[1070px]:-translate-y-12 ${textColor}`}
+            className={`-translate-y-7 flex h-[20px] w-[205px] shrink-0 items-center gap-1 whitespace-nowrap min-[840px]:h-auto min-[840px]:w-auto min-[840px]:-translate-y-12 ${textColor}`}
           >
-            <span className="font-moulin text-[13px] font-medium leading-none min-[1070px]:text-[16px]">
+            <span className="font-moulin text-[13px] font-medium leading-none min-[840px]:text-[16px]">
               ChigDil
             </span>
 
             <span
               aria-hidden="true"
-              className="font-moulin -translate-y-0.5 text-[6px] leading-none min-[1070px]:-translate-y-1 min-[1070px]:text-[7px]"
+              className="font-moulin -translate-y-0.5 text-[6px] leading-none min-[840px]:-translate-y-1 min-[840px]:text-[7px]"
             >
               ◆
             </span>
 
-            <span className="font-moulin text-[13px] font-normal leading-none min-[1070px]:text-[16px]">
+            <span className="font-moulin text-[13px] font-normal leading-none min-[840px]:text-[16px]">
               Rumbak Homestays
             </span>
           </div>
         </div>
 
-        {/* Desktop Navigation */}
+        {/* Desktop Navigation (961px and above) */}
         <div
-          className={`hidden min-[1070px]:col-span-8 min-[1070px]:flex -translate-y-12 shrink-0 items-center justify-end gap-5 xl:gap-9 ${textColor}`}
+          className={`hidden min-[961px]:col-span-8 min-[961px]:flex -translate-y-12 shrink-0 items-center justify-end gap-4 lg:gap-5 xl:gap-9 ${textColor}`}
         >
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="whitespace-nowrap font-neptune text-[16px] font-light leading-none hover:opacity-60"
+              className="whitespace-nowrap font-neptune text-[14px] lg:text-[16px] font-light leading-none hover:opacity-60"
             >
               {link.label}
             </Link>
@@ -82,28 +82,28 @@ export default function Navbar() {
 
           <Link
             href="/booking"
-            className="whitespace-nowrap font-neptune text-[16px] font-light leading-none hover:opacity-60"
+            className="whitespace-nowrap font-neptune text-[14px] lg:text-[16px] font-light leading-none hover:opacity-60"
           >
             Book Your Stay
           </Link>
         </div>
 
-        {/* Mobile / Tablet Menu Button */}
+        {/* Mobile / Tablet Menu Button (Up to 960px) */}
         <button
           type="button"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
-          className={`-translate-y-7 flex h-10 w-10 shrink-0 items-center justify-center text-3xl font-light leading-none min-[1070px]:hidden ${textColor}`}
+          className={`-translate-y-7 flex h-10 w-10 shrink-0 items-center justify-center text-3xl font-light leading-none min-[840px]:col-span-8 min-[840px]:justify-self-end min-[840px]:-translate-y-12 min-[961px]:hidden ${textColor}`}
         >
           {menuOpen ? "×" : "+"}
         </button>
       </nav>
 
-      {/* Mobile / Tablet Fullscreen Menu (Smooth Fade-in / Fade-out like video) */}
+      {/* Mobile / Tablet Fullscreen Menu (Up to 960px) */}
       <div
         aria-hidden={!menuOpen}
-        className={`fixed inset-0 z-40 flex min-h-screen w-full flex-col justify-center px-6 pt-24 pb-12 transition-opacity duration-700 ease-in-out min-[1070px]:hidden ${mobileMenuBg} ${textColor} ${
+        className={`fixed inset-0 z-40 flex min-h-screen w-full flex-col justify-center px-6 pt-24 pb-12 transition-opacity duration-700 ease-in-out min-[961px]:hidden ${mobileMenuBg} ${textColor} ${
           menuOpen
             ? "pointer-events-auto opacity-100"
             : "pointer-events-none opacity-0"
