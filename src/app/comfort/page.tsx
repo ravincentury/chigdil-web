@@ -36,7 +36,7 @@ const slides = [
 ];
 
 const heritageMobileSlides = [
-  { image: "/assets/comfort/heritage-mobile-1.png", alt: "Heritage slide 1" },
+  { image: "/assets/comfort/hall-mb.png", alt: "Heritage slide 1" },
   { image: "/assets/comfort/heritage-mobile-2.png", alt: "Heritage slide 2" },
   { image: "/assets/comfort/heritage-mobile-3.png", alt: "Heritage slide 3" },
   { image: "/assets/comfort/heritage-mobile-4.png", alt: "Heritage slide 4" },
