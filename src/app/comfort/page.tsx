@@ -14,7 +14,7 @@ const comfortLines = [
 
 const slides = [
   {
-    image: "/assets/comfort/comfort.png",
+    image: "/assets/comfort/comfort.jpg",
     mobileImage: "/assets/comfort/comfort-mb.png",
     title: "More Than Just a Homestay",
   },
@@ -34,7 +34,6 @@ const slides = [
     title: "",
   },
 ];
-
 
 const heritageMobileSlides = [
   { image: "/assets/comfort/heritage-mobile-1.png", alt: "Heritage slide 1" },
@@ -137,14 +136,10 @@ export default function ComfortPage() {
     <main className="w-full bg-[#F8F1E7] text-[#555555]">
       {/* DESKTOP HERO SECTION */}
       <section className="relative hidden h-screen min-h-[650px] w-full overflow-hidden md:block 2xl:min-h-[850px] min-[1920px]:min-h-[1000px]">
-        <Image
+        <img
           src={currentSlide.image}
           alt={currentSlide.title || "Comfort slide"}
-          fill
-          priority
-          quality={100}
-          sizes="100vw"
-          className="object-cover object-center"
+          className="h-full w-full object-cover object-center"
         />
 
         <div
@@ -221,16 +216,12 @@ export default function ComfortPage() {
 
       {/* MOBILE HERO SECTION */}
       <section className="w-full bg-[#F8F1E7] md:hidden">
-        <div className="relative h-[55vh] min-h-[320px] w-full overflow-hidden">
-          <Image
+        <div className="relative w-full overflow-hidden">
+          <img
             key={currentSlide.mobileImage || currentSlide.image}
             src={currentSlide.mobileImage || currentSlide.image}
             alt={currentSlide.title || "Comfort slide"}
-            fill
-            priority
-            quality={100}
-            sizes="100vw"
-            className="object-cover object-center"
+            className="h-auto w-full object-cover object-center"
           />
         </div>
 
@@ -398,14 +389,11 @@ export default function ComfortPage() {
 
       {/* MOBILE HERITAGE IMAGE + CONTROLS */}
       <section className="w-full bg-[#f8f1e7] pt-6 md:hidden">
-        <div className="relative aspect-[4/4.3] w-full overflow-hidden">
-          <Image
-            src={"/assets/comfort/hall-mb.png"}
+        <div className="relative w-full overflow-hidden">
+          <img
+            src={currentHeritageSlide.image}
             alt={currentHeritageSlide.alt}
-            fill
-            quality={100}
-            sizes="100vw"
-            className="object-cover"
+            className="h-auto w-full object-cover"
           />
         </div>
 
@@ -482,14 +470,11 @@ export default function ComfortPage() {
       </section>
 
       {/* FULL WIDTH HALL IMAGE */}
-      <section className="relative hidden aspect-[16/9] w-full overflow-hidden md:block">
-        <Image
+      <section className="relative hidden w-full overflow-hidden md:block">
+        <img
           src="/assets/comfort/hall.png"
           alt="Hall image"
-          fill
-          quality={100}
-          sizes="100vw"
-          className="object-cover"
+          className="h-auto w-full object-cover"
         />
 
         <button
