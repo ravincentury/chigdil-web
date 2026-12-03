@@ -274,7 +274,7 @@ export default function ComfortPage() {
             </div>
           </div>
 
-          <h1 className="mt-10 max-w-[260px] font-moulin text-[28px] font-normal leading-[120%] text-[#555555]">
+          <h1 className="mt-10 max-w-[260px] font-moulin text-[28px] font-medium leading-[120%] text-[#555555]">
             {currentSlide.title}
           </h1>
 
@@ -289,11 +289,12 @@ export default function ComfortPage() {
         {/* CONNECT TEXT SECTION */}
         <section className="order-2 w-full px-6 pt-5 pb-12 md:order-1 md:px-16 md:pt-24 md:pb-12 2xl:px-24 2xl:pt-28 2xl:pb-14 min-[1920px]:px-32 min-[1920px]:pt-32 min-[1920px]:pb-16">
           <div className="grid w-full grid-cols-1 items-start gap-3 md:grid-cols-2 md:gap-12 2xl:gap-16 min-[1920px]:gap-20">
-            <h2 className="max-w-[300px] font-moulin text-[28px] font-normal leading-[120%] text-[#555555] md:max-w-none md:translate-x-8 md:text-[32px] md:font-medium md:leading-[150%] 2xl:text-[36px] min-[1920px]:translate-x-12 min-[1920px]:text-[40px]">
-              Connect With The Local Legends
+            <h2 className="font-moulin text-[28px] font-medium leading-[120%] text-[#555555] md:translate-x-8 md:text-[32px] md:leading-[150%] 2xl:text-[36px] min-[1920px]:translate-x-12 min-[1920px]:text-[40px]">
+              <span className="block md:inline">Connect With The Local</span>{" "}
+              <span className="block md:inline">Legends</span>
             </h2>
 
-            <p className="font-neptune text-[15px] leading-[1.6] text-[#555555] md:text-[15px] md:leading-[150%] md:text-[#333333] 2xl:text-[17px] min-[1920px]:text-lg">
+            <p className="font-neptune text-[16px] leading-[150%] tracking-wide text-[#555555] 2xl:text-[17px] min-[1920px]:text-lg">
               More than just a homestay, it is a way of life where human and more-than-human worlds coexist, responsibility is shared while relieving individual burden, and selfhood is understood through care for others. Harmony is sought without denying moments of discord, and rules are respected while allowing space for disobedience—so the community can adapt and endure.
             </p>
           </div>
@@ -322,9 +323,9 @@ export default function ComfortPage() {
             ))}
           </CardSlider>
 
-          {/* Mobile Diamond Indicators + Arrows aligned with first card */}
+          {/* Mobile Diamond Indicators + Arrows aligned with page px-6 */}
           <div className="mt-5 px-6 md:hidden">
-            <div className="flex w-[min(330px,calc(100vw-56px))] items-center justify-between">
+            <div className="flex w-full items-center justify-between">
               <div className="flex items-center gap-1">
                 {comfortCards.map((card, index) => (
                   <button
