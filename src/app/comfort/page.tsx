@@ -43,15 +43,15 @@ const heritageMobileSlides = [
 ];
 
 const comfortCards = [
-  { id: 1, name: "Samstan Dolma", image: "/assets/cards/samstan.jpg" },
-  { id: 2, name: "Sonam Palmo", image: "/assets/cards/sonam.jpg" },
-  { id: 3, name: "Padma Dolma", image: "/assets/cards/padma.jpg" },
-  { id: 4, name: "Tashi Tsomo", image: "/assets/cards/tashi.jpg" },
-  { id: 5, name: "Tsering Dolma", image: "/assets/cards/tsering.jpg" },
-  { id: 6, name: "Phunchok Dolma", image: "/assets/cards/phunchok.jpg" },
-  { id: 7, name: "Chewang Lamo", image: "/assets/cards/chewang.jpg" },
-  { id: 8, name: "Chamba Charol", image: "/assets/cards/chamba.jpg" },
-  { id: 9, name: "Tsering Yangskit", image: "/assets/cards/yangskit.jpg" },
+  { id: 1, name: "Samstan Dolma", image: "/assets/cards/samstan.png" },
+  { id: 2, name: "Sonam Palmo", image: "/assets/cards/sonam.png" },
+  { id: 3, name: "Padma Dolma", image: "/assets/cards/padma.png" },
+  { id: 4, name: "Tashi Tsomo", image: "/assets/cards/tashi.png" },
+  { id: 5, name: "Tsering Dolma", image: "/assets/cards/tsering.png" },
+  { id: 6, name: "Phunchok Dolma", image: "/assets/cards/phunchok.png" },
+  { id: 7, name: "Chewang Lamo", image: "/assets/cards/chewang.png" },
+  { id: 8, name: "Chamba Charol", image: "/assets/cards/chamba.png" },
+  { id: 9, name: "Tsering Yangskit", image: "/assets/cards/yangskit.png" },
 ];
 
 function getResponsivePaddingLeft(width: number): number {
@@ -472,7 +472,7 @@ export default function ComfortPage() {
         <img
           src="/assets/comfort/hall.jpg"
           alt="Hall image"
-          className="h-auto w-full object-cover"
+          className="h-full w-full object-cover object-center"
         />
 
         <button
