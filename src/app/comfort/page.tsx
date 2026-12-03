@@ -467,12 +467,17 @@ export default function ComfortPage() {
         <div className="mt-16 h-[1.5px] w-full bg-[#AA391C] md:hidden" />
       </section>
 
-      {/* FULL WIDTH HALL IMAGE */}
+      {/* FULL WIDTH HALL IMAGE (Comfort background script structure with hall image) */}
       <section className="relative hidden w-full overflow-hidden md:block">
         <img
           src="/assets/comfort/hall.jpg"
           alt="Hall image"
-          className="h-full w-full object-cover object-center"
+          className="h-auto w-full object-cover object-center"
+        />
+
+        <div
+          className="pointer-events-none absolute inset-0 bg-[url('/assets/texture/texture.png')] bg-left bg-no-repeat opacity-[0.05]"
+          aria-hidden="true"
         />
 
         <button
