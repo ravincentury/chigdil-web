@@ -251,8 +251,8 @@ export default function ComfortPage() {
                 <Image
                   src="/assets/buttons/left-arrow.png"
                   alt="Previous Arrow"
-                  width={32}
-                  height={32}
+                  width={24}
+                  height={24}
                   className="h-6 w-6 object-contain"
                 />
               </button>
@@ -266,8 +266,8 @@ export default function ComfortPage() {
                 <Image
                   src="/assets/buttons/right-arrow.png"
                   alt="Next Arrow"
-                  width={32}
-                  height={32}
+                  width={24}
+                  height={24}
                   className="h-6 w-6 object-contain"
                 />
               </button>
@@ -358,9 +358,9 @@ export default function ComfortPage() {
                   <Image
                     src="/assets/buttons/left-arrow.png"
                     alt="Previous Arrow"
-                    width={32}
-                    height={32}
-                    className="h-8 w-8 object-contain"
+                    width={24}
+                    height={24}
+                    className="h-6 w-6 object-contain"
                   />
                 </button>
 
@@ -374,9 +374,9 @@ export default function ComfortPage() {
                   <Image
                     src="/assets/buttons/right-arrow.png"
                     alt="Next Arrow"
-                    width={32}
-                    height={32}
-                    className="h-8 w-8 object-contain"
+                    width={24}
+                    height={24}
+                    className="h-6 w-6 object-contain"
                   />
                 </button>
               </div>
@@ -427,9 +427,9 @@ export default function ComfortPage() {
               <Image
                 src="/assets/buttons/left-arrow.png"
                 alt="Previous Arrow"
-                width={32}
-                height={32}
-                className="h-8 w-8 object-contain"
+                width={24}
+                height={24}
+                className="h-6 w-6 object-contain"
               />
             </button>
 
@@ -442,9 +442,9 @@ export default function ComfortPage() {
               <Image
                 src="/assets/buttons/right-arrow.png"
                 alt="Next Arrow"
-                width={32}
-                height={32}
-                className="h-8 w-8 object-contain"
+                width={24}
+                height={24}
+                className="h-6 w-6 object-contain"
               />
             </button>
           </div>
