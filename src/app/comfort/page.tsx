@@ -157,7 +157,7 @@ export default function ComfortPage() {
                 className="absolute left-[-44px] top-1/2 z-10 -translate-y-1/2 2xl:left-[-52px] min-[1920px]:left-[-60px]"
               >
                 <Image
-                  src="/assets/buttons/left.png"
+                  src="/assets/buttons/left.svg"
                   alt="Previous"
                   width={48}
                   height={48}
@@ -178,7 +178,7 @@ export default function ComfortPage() {
                   className="absolute right-[-44px] top-1/2 z-10 -translate-y-1/2 2xl:right-[-52px] min-[1920px]:right-[-60px]"
                 >
                   <Image
-                    src="/assets/buttons/right.png"
+                    src="/assets/buttons/right.svg"
                     alt="Next"
                     width={48}
                     height={48}
@@ -251,7 +251,7 @@ export default function ComfortPage() {
                 className="flex h-8 w-8 items-center justify-center"
               >
                 <Image
-                  src="/assets/buttons/left-arrow.png"
+                  src="/assets/buttons/left-arrow.svg"
                   alt="Previous Arrow"
                   width={48}
                   height={48}
@@ -267,7 +267,7 @@ export default function ComfortPage() {
                 className="flex h-8 w-8 items-center justify-center"
               >
                 <Image
-                  src="/assets/buttons/right-arrow.png"
+                  src="/assets/buttons/right-arrow.svg"
                   alt="Next Arrow"
                   width={48}
                   height={48}
@@ -360,7 +360,7 @@ export default function ComfortPage() {
                   className="flex h-8 w-8 items-center justify-center"
                 >
                   <Image
-                    src="/assets/buttons/left-arrow.png"
+                    src="/assets/buttons/left-arrow.svg"
                     alt="Previous Arrow"
                     width={48}
                     height={48}
@@ -377,7 +377,7 @@ export default function ComfortPage() {
                   className="flex h-8 w-8 items-center justify-center"
                 >
                   <Image
-                    src="/assets/buttons/right-arrow.png"
+                    src="/assets/buttons/right-arrow.svg"
                     alt="Next Arrow"
                     width={48}
                     height={48}
@@ -431,7 +431,7 @@ export default function ComfortPage() {
               className="flex h-8 w-8 items-center justify-center"
             >
               <Image
-                src="/assets/buttons/left-arrow.png"
+                src="/assets/buttons/left-arrow.svg"
                 alt="Previous Arrow"
                 width={48}
                 height={48}
@@ -447,7 +447,7 @@ export default function ComfortPage() {
               className="flex h-8 w-8 items-center justify-center"
             >
               <Image
-                src="/assets/buttons/right-arrow.png"
+                src="/assets/buttons/right-arrow.svg"
                 alt="Next Arrow"
                 width={48}
                 height={48}
@@ -489,7 +489,7 @@ export default function ComfortPage() {
           className="absolute left-8 top-1/2 z-10 -translate-y-1/2 2xl:left-12"
         >
           <Image
-            src="/assets/buttons/left.png"
+            src="/assets/buttons/left.svg"
             alt="Previous"
             width={48}
             height={48}
@@ -504,7 +504,7 @@ export default function ComfortPage() {
           className="absolute right-8 top-1/2 z-10 -translate-y-1/2 2xl:right-12"
         >
           <Image
-            src="/assets/buttons/right.png"
+            src="/assets/buttons/right.svg"
             alt="Next"
             width={48}
             height={48}

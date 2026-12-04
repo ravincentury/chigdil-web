@@ -84,7 +84,7 @@ export default function Footer() {
                 className="flex shrink-0 items-center justify-center"
               >
                 <Image
-                  src="/assets/buttons/whatsapp.png"
+                  src="/assets/buttons/whatsapp.svg"
                   alt="WhatsApp"
                   width={28}
                   height={28}
@@ -101,7 +101,7 @@ export default function Footer() {
                 className="flex shrink-0 items-center justify-center"
               >
                 <Image
-                  src="/assets/buttons/instagram.png"
+                  src="/assets/buttons/instagram.svg"
                   alt="Instagram"
                   width={28}
                   height={28}

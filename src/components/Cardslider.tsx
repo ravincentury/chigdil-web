@@ -205,7 +205,7 @@ export default function CardCarousel({
             className="flex h-8 w-8 items-center justify-center"
           >
             <Image
-              src="/assets/buttons/left-arrow.png"
+              src="/assets/buttons/left-arrow.svg"
               alt="Previous Arrow"
               width={32}
               height={32}
@@ -221,7 +221,7 @@ export default function CardCarousel({
             className="flex h-8 w-8 items-center justify-center"
           >
             <Image
-              src="/assets/buttons/right-arrow.png"
+              src="/assets/buttons/right-arrow.svg"
               alt="Next Arrow"
               width={32}
               height={32}

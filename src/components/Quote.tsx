@@ -42,7 +42,7 @@ export default function Quote() {
 
           {/* Desktop image */}
           <Image
-            src="/assets/buttons/book-your-stay.png"
+            src="/assets/buttons/book-your-stay.svg"
             alt="Book Your Stay"
             width={267}
             height={48}
