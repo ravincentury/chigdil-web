@@ -28,12 +28,12 @@ export default function Navbar() {
       <nav className="relative z-50 flex min-h-[100px] w-full items-center justify-between px-5 sm:px-22 min-[840px]:grid min-[840px]:grid-cols-12 min-[840px]:px-20 xl:px-22 2xl:px-29">
         {/* Logo + Brand */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 min-[840px]:col-span-4">
-          {/* Logo */}
+          {/* Logo matra */}
           <Link
             href="/"
             aria-label="ChigDil home"
             onClick={() => setMenuOpen(false)}
-            className="relative z-10 flex shrink-0 items-center"
+            className="relative z-10 flex shrink-0 items-center min-[840px]:-translate-x-1"
           >
             <Image
               src="/assets/logo/ChigDil.png"
@@ -70,19 +70,28 @@ export default function Navbar() {
         <div
           className={`hidden min-[961px]:col-span-8 min-[961px]:flex -translate-y-12 shrink-0 items-center justify-end gap-4 lg:gap-5 xl:gap-9 ${textColor}`}
         >
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="whitespace-nowrap font-neptune text-[14px] lg:text-[16px] font-light leading-none hover:opacity-60"
-            >
-              {link.label}
-            </Link>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={isActive ? "page" : undefined}
+                className={`whitespace-nowrap font-neptune text-[14px] lg:text-[16px] leading-none hover:opacity-60 ${
+                  isActive ? "font-bold" : "font-light"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
 
           <Link
             href="/booking"
-            className="whitespace-nowrap font-neptune text-[14px] lg:text-[16px] font-light leading-none hover:opacity-60"
+            aria-current={pathname === "/booking" ? "page" : undefined}
+            className={`whitespace-nowrap font-neptune text-[14px] lg:text-[16px] leading-none hover:opacity-60 ${
+              pathname === "/booking" ? "font-bold" : "font-light"
+            }`}
           >
             Book Your Stay
           </Link>
@@ -110,21 +119,30 @@ export default function Navbar() {
         }`}
       >
         <div className="flex w-full flex-col">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setMenuOpen(false)}
-              className="w-full border-b-2 border-[#AA391C] py-4 font-neptune text-[24px] font-normal"
-            >
-              {link.label}
-            </Link>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                aria-current={isActive ? "page" : undefined}
+                className={`w-full border-b-2 border-[#AA391C] py-4 font-neptune text-[24px] ${
+                  isActive ? "font-bold" : "font-normal"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
 
           <Link
             href="/booking"
             onClick={() => setMenuOpen(false)}
-            className="w-full border-b-2 border-[#AA391C] py-4 font-neptune text-[24px] font-normal"
+            aria-current={pathname === "/booking" ? "page" : undefined}
+            className={`w-full border-b-2 border-[#AA391C] py-4 font-neptune text-[24px] ${
+              pathname === "/booking" ? "font-bold" : "font-normal"
+            }`}
           >
             Book Your Stay
           </Link>

@@ -81,12 +81,14 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
+                className="flex shrink-0 items-center justify-center"
               >
                 <Image
                   src="/assets/buttons/whatsapp.png"
                   alt="WhatsApp"
                   width={28}
                   height={28}
+                  unoptimized
                   className="h-[25px] w-[25px] object-contain 2xl:h-[28px] 2xl:w-[28px] min-[1920px]:h-[32px] min-[1920px]:w-[32px]"
                 />
               </a>
@@ -96,12 +98,14 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
+                className="flex shrink-0 items-center justify-center"
               >
                 <Image
                   src="/assets/buttons/instagram.png"
                   alt="Instagram"
                   width={28}
                   height={28}
+                  unoptimized
                   className="h-[25px] w-[25px] object-contain 2xl:h-[28px] 2xl:w-[28px] min-[1920px]:h-[32px] min-[1920px]:w-[32px]"
                 />
               </a>
@@ -123,6 +127,7 @@ export default function Footer() {
               alt="Flower"
               width={203}
               height={150}
+              unoptimized
               className="h-auto w-full object-contain"
             />
           </div>
@@ -134,6 +139,7 @@ export default function Footer() {
               alt="Leopard"
               width={255}
               height={222}
+              unoptimized
               className="h-auto w-full object-contain"
             />
           </div>
