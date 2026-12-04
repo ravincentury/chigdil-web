@@ -185,7 +185,7 @@ export default function ComfortPage() {
                     unoptimized
                     className="h-8 w-8 2xl:h-9 2xl:w-9 min-[1920px]:h-10 min-[1920px]:w-10"
                   />
-                </button>
+              </button>
               </div>
             </div>
 
@@ -311,6 +311,7 @@ export default function ComfortPage() {
             externalScrollRef={mobileSliderRef}
             activeIndex={activeCardIndex}
             onActiveIndexChange={setActiveCardIndex}
+            arrowClassName="md:translate-x-[6px]"
             itemClassName="w-[min(330px,calc(100vw-56px))] shrink-0 md:w-[calc((50vw-136px)/2)] 2xl:w-[calc((50vw-160px)/2)] min-[1920px]:w-[calc((50vw-200px)/2)]"
           >
             {comfortCards.map((card) => (

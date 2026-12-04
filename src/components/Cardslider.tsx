@@ -12,6 +12,7 @@ type CardCarouselProps = {
   activeIndex?: number;
   onActiveIndexChange?: (index: number) => void;
   onSelectCard?: (index: number) => void;
+  arrowClassName?: string;
 };
 
 export default function CardCarousel({
@@ -22,6 +23,7 @@ export default function CardCarousel({
   activeIndex: controlledActiveIndex,
   onActiveIndexChange,
   onSelectCard,
+  arrowClassName = "",
 }: CardCarouselProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const internalScrollRef = useRef<HTMLDivElement>(null);
@@ -59,7 +61,7 @@ export default function CardCarousel({
 
       const offsetFromRight = Math.max(
         0,
-        Math.round(rootRect.right - fourthCardRect.right)
+        Math.round(rootRect.right - fourthCardRect.right) 
       );
       setArrowRight(offsetFromRight);
     };
@@ -195,7 +197,7 @@ export default function CardCarousel({
         {/* Arrow Buttons (Desktop only) */}
         <div
           style={arrowRight !== null ? { right: `${arrowRight}px` } : undefined}
-          className="absolute right-0 top-0 flex w-[88px] shrink-0 items-center justify-between"
+          className={`absolute right-0 top-0 flex w-[88px] shrink-0 items-center justify-between ${arrowClassName}`}
         >
           <button
             type="button"
@@ -209,6 +211,7 @@ export default function CardCarousel({
               alt="Previous Arrow"
               width={32}
               height={32}
+              unoptimized
               className="h-8 w-8 object-contain"
             />
           </button>
@@ -225,6 +228,7 @@ export default function CardCarousel({
               alt="Next Arrow"
               width={32}
               height={32}
+              unoptimized
               className="h-8 w-8 object-contain"
             />
           </button>
