@@ -32,7 +32,7 @@ export default function Quote() {
         >
           {/* Mobile image */}
           <Image
-            src="/assets/buttons/book-your-stay-mb.png"
+            src="/assets/buttons/book-your-stay-mb.svg"
             alt="Book Your Stay"
             width={351}
             height={49}
