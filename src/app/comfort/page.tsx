@@ -334,9 +334,9 @@ export default function ComfortPage() {
             ))}
           </CardSlider>
 
-          {/* Mobile Diamond Indicators + Arrows aligned with page px-6 */}
-          <div className="mt-5 px-6 md:hidden">
-            <div className="flex w-full items-center justify-between">
+          {/* Mobile Diamond Indicators + Arrows aligned with card edge (moved 2px right) */}
+          <div className="mt-5 md:hidden">
+            <div className="mx-auto flex w-[min(380px,calc(100vw-50px))] items-center justify-between">
               <div className="flex items-center gap-1">
                 {comfortCards.map((card, index) => (
                   <button
@@ -358,13 +358,13 @@ export default function ComfortPage() {
                 ))}
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={handleMobileCardPrev}
                   disabled={activeCardIndex === 0}
                   aria-label="Previous card"
-                  className="flex h-8 w-8 items-center justify-center"
+                  className="flex h-7 w-7 items-center justify-center"
                 >
                   <Image
                     src="/assets/buttons/left-arrow.svg"
@@ -372,7 +372,7 @@ export default function ComfortPage() {
                     width={48}
                     height={48}
                     unoptimized
-                    className="h-6 w-6 object-contain"
+                    className="h-5 w-5 object-contain"
                   />
                 </button>
 
@@ -381,7 +381,7 @@ export default function ComfortPage() {
                   onClick={handleMobileCardNext}
                   disabled={activeCardIndex === comfortCards.length - 1}
                   aria-label="Next card"
-                  className="flex h-8 w-8 items-center justify-center"
+                  className="flex h-7 w-7 items-center justify-center"
                 >
                   <Image
                     src="/assets/buttons/right-arrow.svg"
@@ -389,7 +389,7 @@ export default function ComfortPage() {
                     width={48}
                     height={48}
                     unoptimized
-                    className="h-6 w-6 object-contain"
+                    className="h-5 w-5 object-contain"
                   />
                 </button>
               </div>
