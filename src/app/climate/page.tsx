@@ -16,7 +16,7 @@ const slides = [
   {
     image: "/assets/climate/climate.jpg",
     mobileImage: "/assets/climate/climate-mb.jpg",
-    title: "Trek With Season",
+    title: "Trek With Senses",
   },
   {
     image: "/assets/comfort/comfort2.png",
@@ -43,18 +43,18 @@ const heritageMobileSlides = [
 ];
 
 const comfortCards = [
-  { id: 1, name: "Show Leopard", image: "/assets/cards/show-leopard.png" },
-  { id: 2, name: "Lynx", image: "/assets/cards/lynx.png" },
-  { id: 3, name: "Bharal", image: "/assets/cards/bharal.png" },
-  { id: 4, name: "Showcock", image: "/assets/cards/showcock.png" },
-  { id: 5, name: "Black Billed magpie", image: "/assets/cards/black-billed-magpie.png" },
-  { id: 6, name: "Robin Accentor", image: "/assets/cards/robin-accentor.png" },
-  { id: 7, name: "Chukor", image: "/assets/cards/chukor.png" },
-  { id: 8, name: "Chough", image: "/assets/cards/Chough.png" },
-  { id: 9, name: "Wild Roses", image: "/assets/cards/wild-roses.png" },
-  { id: 10, name: "Lavendar", image: "/assets/cards/lavendar.png"},
-  { id: 11, name: "Caper", image: "/assets/cards/caper.png"},
-  { id: 12, name: "Crane's Bill", image: "/assets/cards/crane's-bill.png"},
+  { id: 1, name: "Show Leopard", image: "/assets/cards/rewild/show-leopard.png" },
+  { id: 2, name: "Lynx", image: "/assets/cards/rewild/lynx.png" },
+  { id: 3, name: "Bharal", image: "/assets/cards/rewild/bharal.png" },
+  { id: 4, name: "Showcock", image: "/assets/cards/rewild/showcock.png" },
+  { id: 5, name: "Black-Billed Magpie", image: "/assets/cards/rewild/black-billed-magpie.png" },
+  { id: 6, name: "Robin Accentor", image: "/assets/cards/rewild/robin-accentor.png" },
+  { id: 7, name: "Chukor", image: "/assets/cards/rewild/chukor.png" },
+  { id: 8, name: "Chough", image: "/assets/cards/rewild/chough.png" },
+  { id: 9, name: "Wild Roses", image: "/assets/cards/rewild/wild-roses.png" },
+  { id: 10, name: "Lavendar", image: "/assets/cards/rewild/lavendar.png"},
+  { id: 11, name: "Caper", image: "/assets/cards/rewild/caper.png"},
+  { id: 12, name: "Crane's-Bill", image: "/assets/cards/rewild/crane's-bill.png"}
 ];
 
 function getResponsivePaddingLeft(width: number): number {
@@ -181,14 +181,14 @@ export default function ComfortPage() {
                   className="absolute right-[-44px] top-1/2 z-10 -translate-y-1/2 2xl:right-[-52px] min-[1920px]:right-[-60px]"
                 >
                   <Image
-                    src="/assets/buttons/right.png"
+                    src="/assets/buttons/right.svg"
                     alt="Next"
                     width={48}
                     height={48}
                     unoptimized
                     className="h-8 w-8 2xl:h-9 2xl:w-9 min-[1920px]:h-10 min-[1920px]:w-10"
                   />
-                </button>
+              </button>
               </div>
             </div>
 
@@ -254,7 +254,7 @@ export default function ComfortPage() {
                 className="flex h-8 w-8 items-center justify-center"
               >
                 <Image
-                  src="/assets/buttons/left-arrow.png"
+                  src="/assets/buttons/left-arrow.svg"
                   alt="Previous Arrow"
                   width={48}
                   height={48}
@@ -270,7 +270,7 @@ export default function ComfortPage() {
                 className="flex h-8 w-8 items-center justify-center"
               >
                 <Image
-                  src="/assets/buttons/right-arrow.png"
+                  src="/assets/buttons/right-arrow.svg"
                   alt="Next Arrow"
                   width={48}
                   height={48}
@@ -302,11 +302,12 @@ export default function ComfortPage() {
             </h2>
 
             <p className="font-neptune text-[16px] leading-[150%] tracking-wide text-[#555555] 2xl:text-[17px] min-[1920px]:text-lg">
-             Each season in Rumbak unveils a different landscape and a diverse array
-             of wild mammals, birds and plants. Keep an eye out for the rare snow
-             leopard, an occasional lynx, or even wolves, alongside abundant bharal,
-             marmots, and mouse-hares. Birdwatchers will delight in a profusion of
-             species, from tiny wrens, accentors and chukor partridges.</p>
+              Each season in Rumbak unveils a different landscape and a diverse array
+              of wild mammals, birds and plants. Keep an eye out for the rare snow
+              leopard, an occasional lynx, or even wolves, alongside abundant bharal,
+              marmots, and mouse-hares. Birdwatchers will delight in a profusion of
+              species, from tiny wrens, accentors and chukor partridges.
+            </p>
           </div>
         </section>
 
@@ -317,6 +318,7 @@ export default function ComfortPage() {
             externalScrollRef={mobileSliderRef}
             activeIndex={activeCardIndex}
             onActiveIndexChange={setActiveCardIndex}
+            arrowClassName="md:translate-x-[6px]"
             itemClassName="w-[min(330px,calc(100vw-56px))] shrink-0 md:w-[calc((50vw-136px)/2)] 2xl:w-[calc((50vw-160px)/2)] min-[1920px]:w-[calc((50vw-200px)/2)]"
           >
             {comfortCards.map((card) => (
@@ -366,7 +368,7 @@ export default function ComfortPage() {
                   className="flex h-8 w-8 items-center justify-center"
                 >
                   <Image
-                    src="/assets/buttons/left-arrow.png"
+                    src="/assets/buttons/left-arrow.svg"
                     alt="Previous Arrow"
                     width={48}
                     height={48}
@@ -383,7 +385,7 @@ export default function ComfortPage() {
                   className="flex h-8 w-8 items-center justify-center"
                 >
                   <Image
-                    src="/assets/buttons/right-arrow.png"
+                    src="/assets/buttons/right-arrow.svg"
                     alt="Next Arrow"
                     width={48}
                     height={48}
@@ -437,7 +439,7 @@ export default function ComfortPage() {
               className="flex h-8 w-8 items-center justify-center"
             >
               <Image
-                src="/assets/buttons/left-arrow.png"
+                src="/assets/buttons/left-arrow.svg"
                 alt="Previous Arrow"
                 width={48}
                 height={48}
@@ -453,7 +455,7 @@ export default function ComfortPage() {
               className="flex h-8 w-8 items-center justify-center"
             >
               <Image
-                src="/assets/buttons/right-arrow.png"
+                src="/assets/buttons/right-arrow.svg"
                 alt="Next Arrow"
                 width={48}
                 height={48}
@@ -474,7 +476,8 @@ export default function ComfortPage() {
           </h2>
 
           <p className="font-neptune text-[16px] leading-[150%] tracking-wide text-[#555555] 2xl:text-[17px] min-[1920px]:text-lg">
-The villagers, who practice Tibetan Buddhism, make offerings during nyi 'dzin and zla 'dzin, the solar and lunar eclipse, which are considered auspicious. Celestial bodies are also a part of local folk music; when a bride departs her home at dawn after a marriage ceremony, a song called Namlangs say karchen is sung which.          </p>
+            The villagers, who practice Tibetan Buddhism, make offerings during nyi 'dzin and zla 'dzin, the solar and lunar eclipse, which are considered auspicious. Celestial bodies are also a part of local folk music; when a bride departs her home at dawn after a marriage ceremony, a song called Namlangs say karchen is sung which.
+            </p>
         </div>
 
         <div className="mt-16 h-[1.5px] w-full bg-[#AA391C] md:hidden" />
@@ -494,7 +497,7 @@ The villagers, who practice Tibetan Buddhism, make offerings during nyi 'dzin 
           className="absolute left-8 top-1/2 z-10 -translate-y-1/2 2xl:left-12"
         >
           <Image
-            src="/assets/buttons/left.png"
+            src="/assets/buttons/left.svg"
             alt="Previous"
             width={48}
             height={48}
@@ -509,7 +512,7 @@ The villagers, who practice Tibetan Buddhism, make offerings during nyi 'dzin 
           className="absolute right-8 top-1/2 z-10 -translate-y-1/2 2xl:right-12"
         >
           <Image
-            src="/assets/buttons/right.png"
+            src="/assets/buttons/right.svg"
             alt="Next"
             width={48}
             height={48}

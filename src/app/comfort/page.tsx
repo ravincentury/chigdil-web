@@ -43,15 +43,15 @@ const heritageMobileSlides = [
 ];
 
 const comfortCards = [
-  { id: 1, name: "Samstan Dolma", image: "/assets/cards/samstan.png" },
-  { id: 2, name: "Sonam Palmo", image: "/assets/cards/sonam.png" },
-  { id: 3, name: "Padma Dolma", image: "/assets/cards/padma.png" },
-  { id: 4, name: "Tashi Tsomo", image: "/assets/cards/tashi.png" },
-  { id: 5, name: "Tsering Dolma", image: "/assets/cards/tsering.png" },
-  { id: 6, name: "Phunchok Dolma", image: "/assets/cards/phunchok.png" },
-  { id: 7, name: "Chewang Lamo", image: "/assets/cards/chewang.png" },
-  { id: 8, name: "Chamba Charol", image: "/assets/cards/chamba.png" },
-  { id: 9, name: "Tsering Yangskit", image: "/assets/cards/yangskit.png" },
+  { id: 1, name: "Samstan Dolma", image: "/assets/cards/legends/samstan.png" },
+  { id: 2, name: "Sonam Palmo", image: "/assets/cards/legends/sonam.png" },
+  { id: 3, name: "Padma Dolma", image: "/assets/cards/legends/padma.png" },
+  { id: 4, name: "Tashi Tsomo", image: "/assets/cards/legends/tashi.png" },
+  { id: 5, name: "Tsering Dolma", image: "/assets/cards/legends/tsering.png" },
+  { id: 6, name: "Phunchok Dolma", image: "/assets/cards/legends/phunchok.png" },
+  { id: 7, name: "Chewang Lamo", image: "/assets/cards/legends/chewang.png" },
+  { id: 8, name: "Chamba Charol", image: "/assets/cards/legends/chamba.png" },
+  { id: 9, name: "Tsering Yangskit", image: "/assets/cards/legends/yangskit.png" },
 ];
 
 function getResponsivePaddingLeft(width: number): number {
@@ -61,7 +61,10 @@ function getResponsivePaddingLeft(width: number): number {
   if (width >= 1280) return 96;
   if (width >= 1024) return 96;
   if (width >= 768) return 96;
-  return 24;
+
+  // मोबाइलमा कार्ड ठ्याक्कै बीचमा (center) बस्नको लागि side padding
+  const cardWidth = Math.min(377, width - 48);
+  return Math.max(24, Math.round((width - cardWidth) / 2));
 }
 
 export default function ComfortPage() {
@@ -99,11 +102,14 @@ export default function ComfortPage() {
     const item = container.children[clampedIndex] as HTMLElement | undefined;
     if (!item) return;
 
-    const targetLeft =
+    // कार्डलाई कन्टेनरको ठ्याक्कै बीचमा (middle) सेन्टर गर्ने
+    const itemCenter =
       item.getBoundingClientRect().left -
       container.getBoundingClientRect().left +
-      container.scrollLeft -
-      paddingLeftPx;
+      container.scrollLeft +
+      item.offsetWidth / 2;
+
+    const targetLeft = itemCenter - container.clientWidth / 2;
 
     container.scrollTo({
       left: Math.max(0, targetLeft),
@@ -185,7 +191,7 @@ export default function ComfortPage() {
                     unoptimized
                     className="h-8 w-8 2xl:h-9 2xl:w-9 min-[1920px]:h-10 min-[1920px]:w-10"
                   />
-              </button>
+                </button>
               </div>
             </div>
 
@@ -312,17 +318,17 @@ export default function ComfortPage() {
             activeIndex={activeCardIndex}
             onActiveIndexChange={setActiveCardIndex}
             arrowClassName="md:translate-x-[6px]"
-            itemClassName="w-[min(330px,calc(100vw-56px))] shrink-0 md:w-[calc((50vw-136px)/2)] 2xl:w-[calc((50vw-160px)/2)] min-[1920px]:w-[calc((50vw-200px)/2)]"
+            itemClassName="w-[min(377px,calc(100vw-48px))] shrink-0 md:w-[calc((50vw-136px)/2)] 2xl:w-[calc((50vw-160px)/2)] min-[1920px]:w-[calc((50vw-200px)/2)]"
           >
             {comfortCards.map((card) => (
               <div
                 key={card.id}
-                className="relative aspect-[268/426] w-full overflow-hidden"
+                className="relative w-full overflow-hidden md:aspect-[268/426]"
               >
                 <img
                   src={card.image}
                   alt={card.name}
-                  className="h-full w-full object-cover"
+                  className="h-auto w-full object-contain md:h-full md:object-cover"
                 />
               </div>
             ))}
@@ -461,7 +467,7 @@ export default function ComfortPage() {
       </section>
 
       {/* A RENEWED LIVING HERITAGE SECTION */}
-      <section className="w-full bg-[#f8f1e7] px-6 pt-[40px] pb-12 md:px-16 md:py-10 2xl:px-24 2xl:py-16 min-[1920px]:px-32 min-[1920px]:py-20">
+      <section className="w-full bg-[#f8f1e7] px-6 pt-[40px] pb-6 md:px-16 md:py-10 2xl:px-24 2xl:py-16 min-[1920px]:px-32 min-[1920px]:py-20">
         <div className="grid w-full grid-cols-1 items-start gap-[12px] md:grid-cols-2 md:gap-12 2xl:gap-16 min-[1920px]:gap-20">
           <h2 className="font-moulin text-[32px] font-medium leading-[1.15] tracking-tight text-[#555555] md:translate-x-8 2xl:text-[36px] min-[1920px]:translate-x-12 min-[1920px]:text-[40px]">
             <span className="block md:inline">A Renewed Living</span>
@@ -473,7 +479,7 @@ export default function ComfortPage() {
           </p>
         </div>
 
-        <div className="mt-16 h-[1.5px] w-full bg-[#AA391C] md:hidden" />
+        <div className="mt-20 h-[1.5px] w-full bg-[#AA391C] md:hidden" />
       </section>
 
       {/* FULL WIDTH HALL IMAGE (Same as Comfort background img setup) */}
