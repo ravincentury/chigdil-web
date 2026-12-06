@@ -62,7 +62,7 @@ function getResponsivePaddingLeft(width: number): number {
   if (width >= 1024) return 96;
   if (width >= 768) return 96;
 
-  // मोबाइलमा कार्ड बीचमा बस्ने गरी साइड प्याडिङ र दायाँपट्टि अर्को कार्डको झलक
+  // मोबाइलमा कार्ड बीचमा बस्ने गरी साइड प्याडिङ
   const cardWidth = Math.min(377, width - 48);
   return Math.max(24, Math.round((width - cardWidth) / 2));
 }
@@ -357,7 +357,7 @@ export default function ComfortPage() {
                 ))}
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex translate-x-[4px] items-center gap-3">
                 <button
                   type="button"
                   onClick={handleMobileCardPrev}
