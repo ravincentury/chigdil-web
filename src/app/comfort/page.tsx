@@ -62,7 +62,7 @@ function getResponsivePaddingLeft(width: number): number {
   if (width >= 1024) return 96;
   if (width >= 768) return 96;
 
-  // मोबाइलमा कार्ड ठ्याक्कै बीचमा (center) बस्नको लागि side padding
+  // मोबाइलमा कार्ड बीचमा बस्ने गरी साइड प्याडिङ र दायाँपट्टि अर्को कार्डको झलक
   const cardWidth = Math.min(377, width - 48);
   return Math.max(24, Math.round((width - cardWidth) / 2));
 }
@@ -102,7 +102,6 @@ export default function ComfortPage() {
     const item = container.children[clampedIndex] as HTMLElement | undefined;
     if (!item) return;
 
-    // कार्डलाई कन्टेनरको ठ्याक्कै बीचमा (middle) सेन्टर गर्ने
     const itemCenter =
       item.getBoundingClientRect().left -
       container.getBoundingClientRect().left +
@@ -334,7 +333,7 @@ export default function ComfortPage() {
             ))}
           </CardSlider>
 
-          {/* Mobile Diamond Indicators + Arrows aligned with card edge */}
+          {/* Mobile Diamond Indicators + Arrows aligned with card width */}
           <div className="mt-5 md:hidden">
             <div className="mx-auto flex w-[min(377px,calc(100vw-48px))] items-center justify-between">
               <div className="flex items-center gap-1">
@@ -358,7 +357,7 @@ export default function ComfortPage() {
                 ))}
               </div>
 
-              <div className="flex translate-x-[6px] items-center gap-3">
+              <div className="flex items-center gap-3">
                 <button
                   type="button"
                   onClick={handleMobileCardPrev}

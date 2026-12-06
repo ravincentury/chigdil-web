@@ -61,7 +61,7 @@ export default function CardCarousel({
 
       const offsetFromRight = Math.max(
         0,
-        Math.round(rootRect.right - fourthCardRect.right) 
+        Math.round(rootRect.right - fourthCardRect.right)
       );
       setArrowRight(offsetFromRight);
     };
@@ -95,12 +95,17 @@ export default function CardCarousel({
     if (!container) return;
 
     const items = Array.from(container.children) as HTMLElement[];
+    const isMobile = window.innerWidth < 768;
+    const containerCenter = container.scrollLeft + container.clientWidth / 2;
 
     let closestIndex = 0;
     let closestDistance = Infinity;
 
     items.forEach((item, index) => {
-      const distance = Math.abs(getCardPosition(item) - container.scrollLeft);
+      const itemPos = getCardPosition(item);
+      const distance = isMobile
+        ? Math.abs(itemPos + item.offsetWidth / 2 - containerCenter)
+        : Math.abs(itemPos - container.scrollLeft);
 
       if (distance < closestDistance) {
         closestDistance = distance;
@@ -157,18 +162,24 @@ export default function CardCarousel({
         ref={scrollRef}
         onScroll={updateActiveIndex}
         onWheel={handleWheel}
-        style={{ paddingLeft: `${paddingLeftPx}px` }}
-        className="flex w-full gap-[32px] overflow-x-auto scroll-smooth scrollbar-hide"
+        style={{
+          paddingLeft: `${paddingLeftPx}px`,
+          paddingRight: `${paddingLeftPx}px`,
+        }}
+        className="flex w-full snap-x snap-mandatory gap-[12px] overflow-x-auto scroll-smooth scrollbar-hide md:snap-none md:gap-[32px]"
       >
         {cards.map((card, index) => (
-          <div key={index} className={itemClassName}>
+          <div
+            key={index}
+            className={`snap-center md:snap-align-none ${itemClassName}`}
+          >
             {card}
           </div>
         ))}
       </div>
 
       {/* Desktop Bottom Controls Area */}
-      <div className="relative mt-6 hidden h-10 w-full md:block right-4px">
+      <div className="relative mt-6 hidden h-10 w-full md:block">
         {/* Diamond Indicators */}
         <div
           style={{ left: `${paddingLeftPx}px` }}
