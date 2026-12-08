@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import CardSlider from "@/components/Cardslider";
 
-const comfortLines = [
+const climateLines = [
   "A window into a way of life where human and more-than-human worlds",
   "coexist, responsibility is shared while relieving individual burden, and",
   "selfhood is understood through care for others. Harmony is sought without",
@@ -35,14 +35,14 @@ const slides = [
   },
 ];
 
-const heritageMobileSlides = [
-  { image: "/assets/climate/night-view-mb.jpg", alt: "Heritage slide 1" },
-  { image: "/assets/comfort/heritage-mobile-2.png", alt: "Heritage slide 2" },
-  { image: "/assets/comfort/heritage-mobile-3.png", alt: "Heritage slide 3" },
-  { image: "/assets/comfort/heritage-mobile-4.png", alt: "Heritage slide 4" },
+const nightViewMobileSlides = [
+  { image: "/assets/climate/night-view-mb.jpg", alt: "Climate night view slide 1" },
+  { image: "/assets/comfort/heritage-mobile-2.png", alt: "Climate night view slide 2" },
+  { image: "/assets/comfort/heritage-mobile-3.png", alt: "Climate night view slide 3" },
+  { image: "/assets/comfort/heritage-mobile-4.png", alt: "Climate night view slide 4" },
 ];
 
-const comfortCards = [
+const climateCards = [
   { id: 1, name: "Show Leopard", image: "/assets/cards/rewild/show-leopard.png" },
   { id: 2, name: "Lynx", image: "/assets/cards/rewild/lynx.png" },
   { id: 3, name: "Bharal", image: "/assets/cards/rewild/bharal.png" },
@@ -52,9 +52,9 @@ const comfortCards = [
   { id: 7, name: "Chukor", image: "/assets/cards/rewild/chukor.png" },
   { id: 8, name: "Chough", image: "/assets/cards/rewild/chough.png" },
   { id: 9, name: "Wild Roses", image: "/assets/cards/rewild/wild-roses.png" },
-  { id: 10, name: "Lavendar", image: "/assets/cards/rewild/lavendar.png"},
-  { id: 11, name: "Caper", image: "/assets/cards/rewild/caper.png"},
-  { id: 12, name: "Crane's-Bill", image: "/assets/cards/rewild/crane's-bill.png"}
+  { id: 10, name: "Lavendar", image: "/assets/cards/rewild/lavendar.png" },
+  { id: 11, name: "Caper", image: "/assets/cards/rewild/caper.png" },
+  { id: 12, name: "Crane's-Bill", image: "/assets/cards/rewild/crane's-bill.png" },
 ];
 
 function getResponsivePaddingLeft(width: number): number {
@@ -64,18 +64,20 @@ function getResponsivePaddingLeft(width: number): number {
   if (width >= 1280) return 96;
   if (width >= 1024) return 96;
   if (width >= 768) return 96;
-  return 24;
+
+  const cardWidth = Math.min(377, width - 48);
+  return Math.max(24, Math.round((width - cardWidth) / 2));
 }
 
-export default function ComfortPage() {
+export default function ClimatePage() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [activeCardIndex, setActiveCardIndex] = useState(0);
-  const [activeHeritageSlide, setActiveHeritageSlide] = useState(0);
+  const [activeNightSlide, setActiveNightSlide] = useState(0);
   const [paddingLeftPx, setPaddingLeftPx] = useState<number>(96);
   const mobileSliderRef = useRef<HTMLDivElement>(null);
 
   const currentSlide = slides[activeSlide];
-  const currentHeritageSlide = heritageMobileSlides[activeHeritageSlide];
+  const currentNightSlide = nightViewMobileSlides[activeNightSlide];
 
   useEffect(() => {
     const handleResize = () => {
@@ -98,15 +100,17 @@ export default function ComfortPage() {
   const scrollToMobileCard = (index: number) => {
     const container = mobileSliderRef.current;
     if (!container) return;
-    const clampedIndex = Math.max(0, Math.min(index, comfortCards.length - 1));
+    const clampedIndex = Math.max(0, Math.min(index, climateCards.length - 1));
     const item = container.children[clampedIndex] as HTMLElement | undefined;
     if (!item) return;
 
-    const targetLeft =
+    const itemCenter =
       item.getBoundingClientRect().left -
       container.getBoundingClientRect().left +
-      container.scrollLeft -
-      paddingLeftPx;
+      container.scrollLeft +
+      item.offsetWidth / 2;
+
+    const targetLeft = itemCenter - container.clientWidth / 2;
 
     container.scrollTo({
       left: Math.max(0, targetLeft),
@@ -123,15 +127,15 @@ export default function ComfortPage() {
     scrollToMobileCard(activeCardIndex + 1);
   };
 
-  const previousHeritageSlide = () => {
-    setActiveHeritageSlide((prev) =>
-      prev === 0 ? heritageMobileSlides.length - 1 : prev - 1
+  const previousNightSlide = () => {
+    setActiveNightSlide((prev) =>
+      prev === 0 ? nightViewMobileSlides.length - 1 : prev - 1
     );
   };
 
-  const nextHeritageSlide = () => {
-    setActiveHeritageSlide((prev) =>
-      prev === heritageMobileSlides.length - 1 ? 0 : prev + 1
+  const nextNightSlide = () => {
+    setActiveNightSlide((prev) =>
+      prev === nightViewMobileSlides.length - 1 ? 0 : prev + 1
     );
   };
 
@@ -141,7 +145,7 @@ export default function ComfortPage() {
       <section className="relative hidden h-screen min-h-[650px] w-full overflow-hidden md:block 2xl:min-h-[850px] min-[1920px]:min-h-[1000px]">
         <img
           src={currentSlide.image}
-          alt={currentSlide.title || "Comfort slide"}
+          alt={currentSlide.title || "Climate slide"}
           className="h-full w-full object-cover object-center"
         />
 
@@ -188,13 +192,13 @@ export default function ComfortPage() {
                     unoptimized
                     className="h-8 w-8 2xl:h-9 2xl:w-9 min-[1920px]:h-10 min-[1920px]:w-10"
                   />
-              </button>
+                </button>
               </div>
             </div>
 
             <div className="mt-2 max-w-[650px] translate-x-8 2xl:max-w-[760px] min-[1920px]:max-w-[820px] min-[1920px]:translate-x-12">
               <p className="font-neptune text-sm leading-[150%] 2xl:text-base min-[1920px]:text-[17px]">
-                {comfortLines.map((line, index) => (
+                {climateLines.map((line, index) => (
                   <span key={index} className="block">
                     {line}
                   </span>
@@ -225,7 +229,7 @@ export default function ComfortPage() {
           <img
             key={currentSlide.mobileImage || currentSlide.image}
             src={currentSlide.mobileImage || currentSlide.image}
-            alt={currentSlide.title || "Comfort slide"}
+            alt={currentSlide.title || "Climate slide"}
             className="h-auto w-full object-cover object-center"
           />
         </div>
@@ -291,14 +295,13 @@ export default function ComfortPage() {
         </div>
       </section>
 
-      {/* CONNECT + CARDS WRAPPER (Mobile: Cards first, Desktop: Text first) */}
+      {/* REWILD + CARDS WRAPPER (Mobile: Cards first, Desktop: Text first) */}
       <div className="flex w-full flex-col bg-[#f8f1e7]">
-        {/* CONNECT TEXT SECTION */}
+        {/* REWILD TEXT SECTION */}
         <section className="order-2 w-full px-6 pt-5 pb-12 md:order-1 md:px-16 md:pt-24 md:pb-12 2xl:px-24 2xl:pt-28 2xl:pb-14 min-[1920px]:px-32 min-[1920px]:pt-32 min-[1920px]:pb-16">
           <div className="grid w-full grid-cols-1 items-start gap-3 md:grid-cols-2 md:gap-12 2xl:gap-16 min-[1920px]:gap-20">
             <h2 className="font-moulin text-[28px] font-medium leading-[120%] text-[#555555] md:translate-x-8 md:text-[32px] md:leading-[150%] 2xl:text-[36px] min-[1920px]:translate-x-12 min-[1920px]:text-[40px]">
-              <span className="block md:inline">Rewild</span>{" "}
-              {/* <span className="block md:inline">Legends</span> */}
+              <span className="block md:inline">Rewild</span>
             </h2>
 
             <p className="font-neptune text-[16px] leading-[150%] tracking-wide text-[#555555] 2xl:text-[17px] min-[1920px]:text-lg">
@@ -311,7 +314,7 @@ export default function ComfortPage() {
           </div>
         </section>
 
-        {/* COMFORT CARDS SECTION */}
+        {/* CLIMATE CARDS SECTION */}
         <section className="order-1 w-full overflow-x-clip pt-8 pb-2 md:order-2 md:pt-0 md:pb-16">
           <CardSlider
             paddingLeftPx={paddingLeftPx}
@@ -319,9 +322,9 @@ export default function ComfortPage() {
             activeIndex={activeCardIndex}
             onActiveIndexChange={setActiveCardIndex}
             arrowClassName="md:translate-x-[6px]"
-            itemClassName="w-[min(330px,calc(100vw-56px))] shrink-0 md:w-[calc((50vw-136px)/2)] 2xl:w-[calc((50vw-160px)/2)] min-[1920px]:w-[calc((50vw-200px)/2)]"
+            itemClassName="w-[min(377px,calc(100vw-48px))] shrink-0 md:w-[calc((50vw-136px)/2)] 2xl:w-[calc((50vw-160px)/2)] min-[1920px]:w-[calc((50vw-200px)/2)]"
           >
-            {comfortCards.map((card) => (
+            {climateCards.map((card) => (
               <div
                 key={card.id}
                 className="relative aspect-[268/426] w-full overflow-hidden"
@@ -335,11 +338,11 @@ export default function ComfortPage() {
             ))}
           </CardSlider>
 
-          {/* Mobile Diamond Indicators + Arrows aligned with page px-6 */}
-          <div className="mt-5 px-6 md:hidden">
-            <div className="flex w-full items-center justify-between">
+          {/* Mobile Diamond Indicators + Arrows aligned with card width */}
+          <div className="mt-5 md:hidden">
+            <div className="mx-auto flex w-[min(377px,calc(100vw-48px))] items-center justify-between">
               <div className="flex items-center gap-1">
-                {comfortCards.map((card, index) => (
+                {climateCards.map((card, index) => (
                   <button
                     key={card.id}
                     type="button"
@@ -359,7 +362,7 @@ export default function ComfortPage() {
                 ))}
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex translate-x-[4px] items-center gap-3">
                 <button
                   type="button"
                   onClick={handleMobileCardPrev}
@@ -380,7 +383,7 @@ export default function ComfortPage() {
                 <button
                   type="button"
                   onClick={handleMobileCardNext}
-                  disabled={activeCardIndex === comfortCards.length - 1}
+                  disabled={activeCardIndex === climateCards.length - 1}
                   aria-label="Next card"
                   className="flex h-8 w-8 items-center justify-center"
                 >
@@ -399,30 +402,30 @@ export default function ComfortPage() {
         </section>
       </div>
 
-      {/* MOBILE HERITAGE IMAGE + CONTROLS */}
+      {/* MOBILE NIGHT VIEW IMAGE + CONTROLS */}
       <section className="w-full bg-[#f8f1e7] pt-6 md:hidden">
         <div className="relative w-full overflow-hidden">
           <img
-            src={currentHeritageSlide.image}
-            alt={currentHeritageSlide.alt}
+            src={currentNightSlide.image}
+            alt={currentNightSlide.alt}
             className="h-auto w-full object-cover"
           />
         </div>
 
         <div className="mt-5 flex w-full items-center justify-between px-6">
           <div className="flex items-center gap-1">
-            {heritageMobileSlides.map((slide, index) => (
+            {nightViewMobileSlides.map((slide, index) => (
               <button
                 key={slide.image}
                 type="button"
-                aria-label={`Go to heritage slide ${index + 1}`}
-                aria-current={activeHeritageSlide === index ? "step" : undefined}
-                onClick={() => setActiveHeritageSlide(index)}
+                aria-label={`Go to night view slide ${index + 1}`}
+                aria-current={activeNightSlide === index ? "step" : undefined}
+                onClick={() => setActiveNightSlide(index)}
                 className="flex h-3 w-3 items-center justify-center"
               >
                 <span
                   className={`h-1.5 w-1.5 rotate-45 border border-[#aa391c] transition-all duration-300 ${
-                    activeHeritageSlide === index
+                    activeNightSlide === index
                       ? "bg-[#aa391c] opacity-100"
                       : "bg-transparent opacity-50"
                   }`}
@@ -434,8 +437,8 @@ export default function ComfortPage() {
           <div className="flex items-center gap-3">
             <button
               type="button"
-              onClick={previousHeritageSlide}
-              aria-label="Previous heritage slide"
+              onClick={previousNightSlide}
+              aria-label="Previous night view slide"
               className="flex h-8 w-8 items-center justify-center"
             >
               <Image
@@ -450,8 +453,8 @@ export default function ComfortPage() {
 
             <button
               type="button"
-              onClick={nextHeritageSlide}
-              aria-label="Next heritage slide"
+              onClick={nextNightSlide}
+              aria-label="Next night view slide"
               className="flex h-8 w-8 items-center justify-center"
             >
               <Image
@@ -467,23 +470,22 @@ export default function ComfortPage() {
         </div>
       </section>
 
-      {/* A RENEWED LIVING HERITAGE SECTION */}
+      {/* COSMOS IN NATURAL DARKNESS SECTION */}
       <section className="w-full bg-[#f8f1e7] px-6 pt-[40px] pb-12 md:px-16 md:py-10 2xl:px-24 2xl:py-16 min-[1920px]:px-32 min-[1920px]:py-20">
         <div className="grid w-full grid-cols-1 items-start gap-[12px] md:grid-cols-2 md:gap-12 2xl:gap-16 min-[1920px]:gap-20">
           <h2 className="font-moulin text-[32px] font-medium leading-[1.15] tracking-tight text-[#555555] md:translate-x-8 2xl:text-[36px] min-[1920px]:translate-x-12 min-[1920px]:text-[40px]">
             <span className="block md:inline">Cosmos in Natural Darkness</span>
-            {/* <span className="block md:inline"> Heritage</span> */}
           </h2>
 
           <p className="font-neptune text-[16px] leading-[150%] tracking-wide text-[#555555] 2xl:text-[17px] min-[1920px]:text-lg">
-            The villagers, who practice Tibetan Buddhism, make offerings during nyi 'dzin and zla 'dzin, the solar and lunar eclipse, which are considered auspicious. Celestial bodies are also a part of local folk music; when a bride departs her home at dawn after a marriage ceremony, a song called Namlangs say karchen is sung which.
-            </p>
+            The villagers, who practice Tibetan Buddhism, make offerings during nyi &apos;dzin and zla &apos;dzin, the solar and lunar eclipse, which are considered auspicious. Celestial bodies are also a part of local folk music; when a bride departs her home at dawn after a marriage ceremony, a song called Namlangs say karchen is sung which.
+          </p>
         </div>
 
         <div className="mt-16 h-[1.5px] w-full bg-[#AA391C] md:hidden" />
       </section>
 
-      {/* FULL WIDTH HALL IMAGE (Same as Comfort background img setup) */}
+      {/* FULL WIDTH NIGHT VIEW IMAGE */}
       <section className="relative hidden w-full overflow-hidden md:block">
         <img
           src="/assets/climate/night-view.jpg"

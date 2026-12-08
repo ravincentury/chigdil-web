@@ -79,20 +79,31 @@ export default function CardCarousel({
     };
   }, [totalCards, paddingLeftPx, scrollRef]);
 
-  const getCardPosition = (item: HTMLElement) => {
-    const container = scrollRef.current;
-    if (!container) return 0;
+  const getMaxScrollLeft = (container: HTMLDivElement) => {
+    const isMobile = window.innerWidth < 768;
+    if (isMobile) {
+      return Math.max(0, container.scrollWidth - container.clientWidth);
+    }
 
-    return (
-      item.getBoundingClientRect().left -
-      container.getBoundingClientRect().left +
-      container.scrollLeft
-    );
+    const lastItem = container.children[totalCards - 1] as HTMLElement | undefined;
+    if (!lastItem) {
+      return Math.max(0, container.scrollWidth - container.clientWidth);
+    }
+
+    const lastItemRightEdge =
+      lastItem.offsetLeft + lastItem.offsetWidth + paddingLeftPx;
+    return Math.max(0, lastItemRightEdge - container.clientWidth);
   };
 
   const updateActiveIndex = () => {
     const container = scrollRef.current;
     if (!container) return;
+
+    const maxScroll = getMaxScrollLeft(container);
+    if (maxScroll > 0 && container.scrollLeft >= maxScroll - 2) {
+      setActiveIndexValue(Math.max(0, totalCards - 1));
+      return;
+    }
 
     const items = Array.from(container.children) as HTMLElement[];
     const isMobile = window.innerWidth < 768;
@@ -102,10 +113,10 @@ export default function CardCarousel({
     let closestDistance = Infinity;
 
     items.forEach((item, index) => {
-      const itemPos = getCardPosition(item);
+      const itemPos = item.offsetLeft;
       const distance = isMobile
         ? Math.abs(itemPos + item.offsetWidth / 2 - containerCenter)
-        : Math.abs(itemPos - container.scrollLeft);
+        : Math.abs(itemPos - paddingLeftPx - container.scrollLeft);
 
       if (distance < closestDistance) {
         closestDistance = distance;
@@ -120,13 +131,24 @@ export default function CardCarousel({
     const container = scrollRef.current;
     if (!container) return;
 
-    const item = container.children[index] as HTMLElement;
+    const clampedIndex = Math.max(0, Math.min(index, totalCards - 1));
+    const item = container.children[clampedIndex] as HTMLElement | undefined;
     if (!item) return;
 
+    const isMobile = window.innerWidth < 768;
+    const maxScroll = getMaxScrollLeft(container);
+
+    const rawTargetLeft = isMobile
+      ? item.offsetLeft
+      : item.offsetLeft - paddingLeftPx;
+
+    const clampedTargetLeft = Math.max(0, Math.min(rawTargetLeft, maxScroll));
+
     container.scrollTo({
-      left: getCardPosition(item),
+      left: clampedTargetLeft,
       behavior: "smooth",
     });
+    setActiveIndexValue(clampedIndex);
   };
 
   const handleIndicatorClick = (index: number) => {
@@ -151,7 +173,11 @@ export default function CardCarousel({
 
     if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
       event.preventDefault();
-      container.scrollLeft += event.deltaY;
+      const maxScroll = getMaxScrollLeft(container);
+      container.scrollLeft = Math.max(
+        0,
+        Math.min(container.scrollLeft + event.deltaY, maxScroll)
+      );
     }
   };
 
@@ -164,9 +190,8 @@ export default function CardCarousel({
         onWheel={handleWheel}
         style={{
           paddingLeft: `${paddingLeftPx}px`,
-          paddingRight: `${paddingLeftPx}px`,
         }}
-        className="flex w-full snap-x snap-mandatory gap-[12px] overflow-x-auto scroll-smooth scrollbar-hide md:snap-none md:gap-[32px]"
+        className="flex w-full snap-x snap-mandatory gap-[12px] overflow-x-auto scroll-smooth pr-6 scrollbar-hide md:snap-none md:gap-[32px] md:pr-0"
       >
         {cards.map((card, index) => (
           <div
