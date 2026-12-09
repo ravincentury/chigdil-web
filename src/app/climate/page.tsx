@@ -149,6 +149,12 @@ export default function ClimatePage() {
           className="h-full w-full object-cover object-center"
         />
 
+        {/* Gradient overlay behind white text for readability */}
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/55 via-black/30 to-transparent"
+          aria-hidden="true"
+        />
+
         <div
           className="pointer-events-none absolute inset-0 bg-[url('/assets/texture/texture.png')] bg-left bg-no-repeat opacity-[0.05]"
           aria-hidden="true"

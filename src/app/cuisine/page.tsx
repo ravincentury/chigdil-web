@@ -7,7 +7,7 @@ import CardSlider from "@/components/Cardslider";
 const comfortLines = [
   "Enjoy Ladakhi mak- mak (similar to momo) and paba, a multi-grain doughy",
   "bread served with thangthur, yogurt made from caper shoots. Savor hand-", 
-  "rolled barley noodle soups with peas and potatoes, buckwheat pancakes,", 
+  "rolled barley noodle soups with peas and potatoes, buckwheat pancakes,", 
   "and praku, pasta in a creamy walnut sauce with chuffa, a dry yak-milk  ",
   "cottage cheese."
 ];
@@ -36,7 +36,7 @@ const slides = [
 ];
 
 const heritageMobileSlides = [
-  { image: "/assets/climate/night-view-mb.jpg", alt: "Heritage slide 1" },
+  { image: "/assets/cuisine/gormo-mb.jpg", alt: "Heritage slide 1" },
   { image: "/assets/comfort/heritage-mobile-2.png", alt: "Heritage slide 2" },
   { image: "/assets/comfort/heritage-mobile-3.png", alt: "Heritage slide 3" },
   { image: "/assets/comfort/heritage-mobile-4.png", alt: "Heritage slide 4" },
@@ -46,15 +46,33 @@ const comfortCards = [
   { id: 1, name: "Zolak", image: "/assets/cards/cuisine/zolak.png" },
   { id: 2, name: "Zama", image: "/assets/cards/cuisine/zama.png" },
   { id: 3, name: "Duklungma", image: "/assets/cards/cuisine/duklunga.png" },
-  { id: 4, name: "Showcock", image: "/assets/cards/rewild/showcock.png" },
-  { id: 5, name: "Black-Billed Magpie", image: "/assets/cards/rewild/black-billed-magpie.png" },
-  { id: 6, name: "Robin Accentor", image: "/assets/cards/rewild/robin-accentor.png" },
-  { id: 7, name: "Chukor", image: "/assets/cards/rewild/chukor.png" },
-  { id: 8, name: "Chough", image: "/assets/cards/rewild/chough.png" },
-  { id: 9, name: "Wild Roses", image: "/assets/cards/rewild/wild-roses.png" },
-  { id: 10, name: "Lavendar", image: "/assets/cards/rewild/lavendar.png"},
-  { id: 11, name: "Caper", image: "/assets/cards/rewild/caper.png"},
-  { id: 12, name: "Crane's-Bill", image: "/assets/cards/rewild/crane's-bill.png"}
+  { id: 4, name: "Thagu", image: "/assets/cards/cuisine/thagu.png" },
+  { id: 5, name: "Zangbu", image: "/assets/cards/cuisine/zangbu.png" },
+  { id: 6, name: "Dikh", image: "/assets/cards/cuisine/dikh.png" },
+  { id: 7, name: "Thumbu", image: "/assets/cards/cuisine/thumbu.png" },
+  { id: 8, name: "Phepor", image: "/assets/cards/cuisine/phepor.png" },
+  { id: 9, name: "Phepor", image: "/assets/cards/cuisine/phepor-sampa.png" },
+  { id: 10, name: "Karu", image: "/assets/cards/cuisine/karu.png"},
+  { id: 11, name: "Thaali", image: "/assets/cards/cuisine/thaali.png"},
+  { id: 12, name: "Gormo", image: "/assets/cards/cuisine/gormo.png"},
+  { id: 13, name: "Shinkor", image: "/assets/cards/cuisine/shinkor.png"},
+  { id: 14, name: "Doltok", image: "/assets/cards/cuisine/doltok.png"},
+  { id: 15, name: "Zaru", image: "/assets/cards/cuisine/zaru.png"},
+  { id: 16, name: "Zaru", image: "/assets/cards/cuisine/zarus.png"},
+  { id: 17, name: "Seeti Cooker", image: "/assets/cards/cuisine/setti-cooker.png"},
+  { id: 18, name: "Mokhto", image: "/assets/cards/cuisine/mokhto.png"},
+  { id: 19, name: "Zem : Shukma", image: "/assets/cards/cuisine/zem-shukma.png"},
+  { id: 20, name: "Zem with tap", image: "/assets/cards/cuisine/zem-with-tap.png"},
+  { id: 21, name: "Dongmo", image: "/assets/cards/cuisine/dongmo.png"},
+  { id: 22, name: "Dongmo", image: "/assets/cards/cuisine/dongm-sampa.png"},
+  { id: 23, name: "Chachaks", image: "/assets/cards/cuisine/chachaks.png"},
+  { id: 24, name: "Thaap Chulha", image: "/assets/cards/cuisine/thaap-chulha.png"},
+  { id: 25, name: "Meslang", image: "/assets/cards/cuisine/meslang.png"},
+  { id: 26, name: "Chapskyan", image: "/assets/cards/cuisine/chapskyan.png"},
+  { id: 27, name: "Phepor", image: "/assets/cards/cuisine/golden-phepor.png"},
+  { id: 28, name: "Mane", image: "/assets/cards/cuisine/mane.png"},
+  { id: 29, name: "Mane", image: "/assets/cards/cuisine/manes.png"},
+  { id: 30, name: "Chanbar", image: "/assets/cards/cuisine/chanbar.png"}
 ];
 
 function getResponsivePaddingLeft(width: number): number {
