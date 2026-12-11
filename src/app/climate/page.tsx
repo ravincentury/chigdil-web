@@ -151,7 +151,7 @@ export default function ClimatePage() {
 
         {/* Gradient overlay behind white text for readability */}
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/55 via-black/30 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/40 via-black/20 to-transparent"
           aria-hidden="true"
         />
 
@@ -488,7 +488,7 @@ export default function ClimatePage() {
           </p>
         </div>
 
-        <div className="mt-16 h-[1.5px] w-full bg-[#AA391C] md:hidden" />
+        <div className="mt-20 h-[1.5px] w-full bg-[#AA391C] md:hidden" />
       </section>
 
       {/* FULL WIDTH NIGHT VIEW IMAGE */}

@@ -4,12 +4,23 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import CardSlider from "@/components/Cardslider";
 
-const comfortLines = [
+const craftLines = [
   "Enjoy Ladakhi mak- mak (similar to momo) and paba, a multi-grain doughy",
-  "bread served with thangthur, yogurt made from caper shoots. Savor hand-", 
-  "rolled barley noodle soups with peas and potatoes, buckwheat pancakes,", 
-  "and praku, pasta in a creamy walnut sauce with chuffa, a dry yak-milk  ",
-  "cottage cheese."
+  "bread served with thangthur, yogurt made from caper shoots. Savor hand-",
+  "rolled barley noodle soups with peas and potatoes, buckwheat pancakes,",
+  "and praku, pasta in a creamy walnut sauce with chuffa, a dry yak-milk  ",
+  "cottage cheese.",
+];
+
+const craftMobileLines = [
+  "Enjoy Ladakhi mak- mak (similar to momo)",
+  "and paba, a multi-grain doughy bread served",
+  "with thangthur, yogurt made from caper",
+  "shoots. Savor hand-rolled barley noodle",
+  "soups with peas and potatoes, buckwheat",
+  "pancakes, and praku, pasta in a creamy",
+  "walnut sauce with chuffa, a dry yak-milk",
+  "cottage cheese.",
 ];
 
 const slides = [
@@ -19,60 +30,57 @@ const slides = [
     title: "Ancient Futures",
   },
   {
-    image: "/assets/comfort/comfort2.png",
-    mobileImage: "/assets/comfort/comfort2-mobile.png",
+    image: "/assets/craft/craft2.png",
+    mobileImage: "/assets/craft/craft2-mobile.png",
     title: "",
   },
   {
-    image: "/assets/comfort/comfort3.png",
-    mobileImage: "/assets/comfort/comfort3-mobile.png",
+    image: "/assets/craft/craft3.png",
+    mobileImage: "/assets/craft/craft3-mobile.png",
     title: "",
   },
   {
-    image: "/assets/comfort/comfort4.png",
-    mobileImage: "/assets/comfort/comfort4-mobile.png",
+    image: "/assets/craft/craft4.png",
+    mobileImage: "/assets/craft/craft4-mobile.png",
     title: "",
   },
 ];
 
 const heritageMobileSlides = [
   { image: "/assets/craft/chhali-mb.jpg", alt: "Heritage slide 1" },
-  { image: "/assets/comfort/heritage-mobile-2.png", alt: "Heritage slide 2" },
-  { image: "/assets/comfort/heritage-mobile-3.png", alt: "Heritage slide 3" },
-  { image: "/assets/comfort/heritage-mobile-4.png", alt: "Heritage slide 4" },
+  { image: "/assets/craft/heritage-mobile-2.png", alt: "Heritage slide 2" },
+  { image: "/assets/craft/heritage-mobile-3.png", alt: "Heritage slide 3" },
+  { image: "/assets/craft/heritage-mobile-4.png", alt: "Heritage slide 4" },
 ];
 
-const comfortCards = [
+const craftCards = [
   { id: 1, name: "Phang", image: "/assets/cards/motifs/phang.png" },
   { id: 2, name: "Bagor", image: "/assets/cards/motifs/bagor.png" },
-  { id: 3, name: "Tugu", image: "/assets/cards/motis/tugu.png" },
-  { id: 4, name: "", image: "/assets/cards/cuisine/thagu.png" },
-  { id: 5, name: "Zangbu", image: "/assets/cards/cuisine/zangbu.png" },
-  { id: 6, name: "Dikh", image: "/assets/cards/cuisine/dikh.png" },
-  { id: 7, name: "Thumbu", image: "/assets/cards/cuisine/thumbu.png" },
-  { id: 8, name: "Phepor", image: "/assets/cards/cuisine/phepor.png" },
-  { id: 9, name: "Phepor", image: "/assets/cards/cuisine/phepor-sampa.png" },
-  { id: 10, name: "Karu", image: "/assets/cards/cuisine/karu.png"},
-  { id: 11, name: "Thaali", image: "/assets/cards/cuisine/thaali.png"},
-  { id: 12, name: "Gormo", image: "/assets/cards/cuisine/gormo.png"},
-  { id: 13, name: "Shinkor", image: "/assets/cards/cuisine/shinkor.png"},
-  { id: 14, name: "Doltok", image: "/assets/cards/cuisine/doltok.png"},
-  { id: 15, name: "Zaru", image: "/assets/cards/cuisine/zaru.png"},
-  { id: 16, name: "Zaru", image: "/assets/cards/cuisine/zarus.png"},
-  { id: 17, name: "Seeti Cooker", image: "/assets/cards/cuisine/setti-cooker.png"},
-  { id: 18, name: "Mokhto", image: "/assets/cards/cuisine/mokhto.png"},
-  { id: 19, name: "Zem : Shukma", image: "/assets/cards/cuisine/zem-shukma.png"},
-  { id: 20, name: "Zem with tap", image: "/assets/cards/cuisine/zem-with-tap.png"},
-  { id: 21, name: "Dongmo", image: "/assets/cards/cuisine/dongmo.png"},
-  { id: 22, name: "Dongmo", image: "/assets/cards/cuisine/dongm-sampa.png"},
-  { id: 23, name: "Chachaks", image: "/assets/cards/cuisine/chachaks.png"},
-  { id: 24, name: "Thaap Chulha", image: "/assets/cards/cuisine/thaap-chulha.png"},
-  { id: 25, name: "Meslang", image: "/assets/cards/cuisine/meslang.png"},
-  { id: 26, name: "Chapskyan", image: "/assets/cards/cuisine/chapskyan.png"},
-  { id: 27, name: "Phepor", image: "/assets/cards/cuisine/golden-phepor.png"},
-  { id: 28, name: "Mane", image: "/assets/cards/cuisine/mane.png"},
-  { id: 29, name: "Mane", image: "/assets/cards/cuisine/manes.png"},
-  { id: 30, name: "Chanbar", image: "/assets/cards/cuisine/chanbar.png"}
+  { id: 3, name: "Tugu", image: "/assets/cards/motifs/tugu.png" },
+  { id: 4, name: "Zolak", image: "/assets/cards/motifs/zolaks.png" },
+  { id: 5, name: "Zolak", image: "/assets/cards/motifs/zolak.png" },
+  { id: 6, name: "Tsepo", image: "/assets/cards/motifs/dikh.png" },
+  { id: 7, name: "Basketkey", image: "/assets/cards/motifs/basketkey.png" },
+  { id: 8, name: "Kshna", image: "/assets/cards/motifs/kshna.png" },
+  { id: 9, name: "Tung", image: "/assets/cards/motifs/tung.png" },
+  { id: 10, name: "Sago Namgo", image: "/assets/cards/motifs/sago-namgo.png" },
+  { id: 11, name: "Tarchen", image: "/assets/cards/motifs/tarchen.png" },
+  { id: 12, name: "Shubla", image: "/assets/cards/motifs/shubla.png" },
+  { id: 13, name: "Cow Skin", image: "/assets/cards/motifs/cow-skin.png" },
+  { id: 14, name: "Rucho", image: "/assets/cards/motifs/ruchp.png" },
+  { id: 15, name: "Chotpa", image: "/assets/cards/motifs/chotpa.png" },
+  { id: 16, name: "Dimokh", image: "/assets/cards/motifs/dimokh.png" },
+  { id: 17, name: "Thana", image: "/assets/cards/motifs/thana.png" },
+  { id: 18, name: "Chak", image: "/assets/cards/motifs/chak.png" },
+  { id: 19, name: "Bath", image: "/assets/cards/motifs/bath.png" },
+  { id: 20, name: "Belcha", image: "/assets/cards/motifs/belcha.png" },
+  { id: 21, name: "Pakha", image: "/assets/cards/motifs/pankha.png" },
+  { id: 22, name: "Kantop", image: "/assets/cards/motifs/kantop.png" },
+  { id: 23, name: "Pankha", image: "/assets/cards/motifs/pankha.png" },
+  { id: 24, name: "Docha-Ston-Dus", image: "/assets/cards/motifs/docha-ston-dus.png" },
+  { id: 25, name: "Docha-Ston-Dus", image: "/assets/cards/motifs/docha-ston-dus.png" },
+  { id: 26, name: "Kanuu", image: "/assets/cards/motifs/kanuu.png" },
+  { id: 27, name: "Phoks", image: "/assets/cards/motifs/phoks.png" },
 ];
 
 function getResponsivePaddingLeft(width: number): number {
@@ -85,7 +93,7 @@ function getResponsivePaddingLeft(width: number): number {
   return 24;
 }
 
-export default function ComfortPage() {
+export default function CraftPage() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [activeCardIndex, setActiveCardIndex] = useState(0);
   const [activeHeritageSlide, setActiveHeritageSlide] = useState(0);
@@ -116,7 +124,7 @@ export default function ComfortPage() {
   const scrollToMobileCard = (index: number) => {
     const container = mobileSliderRef.current;
     if (!container) return;
-    const clampedIndex = Math.max(0, Math.min(index, comfortCards.length - 1));
+    const clampedIndex = Math.max(0, Math.min(index, craftCards.length - 1));
     const item = container.children[clampedIndex] as HTMLElement | undefined;
     if (!item) return;
 
@@ -159,8 +167,13 @@ export default function ComfortPage() {
       <section className="relative hidden h-screen min-h-[650px] w-full overflow-hidden md:block 2xl:min-h-[850px] min-[1920px]:min-h-[1000px]">
         <img
           src={currentSlide.image}
-          alt={currentSlide.title || "Comfort slide"}
+          alt={currentSlide.title || "Craft slide"}
           className="h-full w-full object-cover object-center"
+        />
+
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-black/25 to-black/25"
+          aria-hidden="true"
         />
 
         <div
@@ -206,13 +219,13 @@ export default function ComfortPage() {
                     unoptimized
                     className="h-8 w-8 2xl:h-9 2xl:w-9 min-[1920px]:h-10 min-[1920px]:w-10"
                   />
-              </button>
+                </button>
               </div>
             </div>
 
             <div className="mt-2 max-w-[650px] translate-x-8 2xl:max-w-[760px] min-[1920px]:max-w-[820px] min-[1920px]:translate-x-12">
               <p className="font-neptune text-sm leading-[150%] 2xl:text-base min-[1920px]:text-[17px]">
-                {comfortLines.map((line, index) => (
+                {craftLines.map((line, index) => (
                   <span key={index} className="block">
                     {line}
                   </span>
@@ -243,7 +256,7 @@ export default function ComfortPage() {
           <img
             key={currentSlide.mobileImage || currentSlide.image}
             src={currentSlide.mobileImage || currentSlide.image}
-            alt={currentSlide.title || "Comfort slide"}
+            alt={currentSlide.title || "Craft slide"}
             className="h-auto w-full object-cover object-center"
           />
         </div>
@@ -299,12 +312,16 @@ export default function ComfortPage() {
             </div>
           </div>
 
-          <h1 className="mt-10 max-w-[260px] font-moulin text-[28px] font-medium leading-[120%] text-[#555555]">
+          <h1 className="mt-10 font-moulin text-[28px] font-medium leading-[120%] text-[#555555]">
             {currentSlide.title}
           </h1>
 
           <p className="mt-3 font-neptune text-[15px] leading-[1.6] text-[#555555]">
-            A window into a way of life where human and more-than-human worlds coexist, responsibility is shared while relieving individual burden, and selfhood is understood through care for others. Harmony is sought without denying moments of discord, and rules are respected while allowing space for disobedience—so the community can adapt and endure.
+            {craftMobileLines.map((line, index) => (
+              <span key={index} className="block">
+                {line}
+              </span>
+            ))}
           </p>
         </div>
       </section>
@@ -320,11 +337,12 @@ export default function ComfortPage() {
             </h2>
 
             <p className="font-neptune text-[16px] leading-[150%] tracking-wide text-[#555555] 2xl:text-[17px] min-[1920px]:text-lg">
-             ChigDil is a cooperative sanctuary with just nine elegant homestays set amidst the grandeur, beauty and spirituality of the Trans-Himalayas. In a society characterized by growing polarization, the community rotation system offers visitors a way to experience how to engage with opposites and the nuances between them to drive constructive change.            </p>
+              ChigDil is a cooperative sanctuary with just nine elegant homestays set amidst the grandeur, beauty and spirituality of the Trans-Himalayas. In a society characterized by growing polarization, the community rotation system offers visitors a way to experience how to engage with opposites and the nuances between them to drive constructive change.
+            </p>
           </div>
         </section>
 
-        {/* COMFORT CARDS SECTION */}
+        {/* CRAFT CARDS SECTION */}
         <section className="order-1 w-full overflow-x-clip pt-8 pb-2 md:order-2 md:pt-0 md:pb-16">
           <CardSlider
             paddingLeftPx={paddingLeftPx}
@@ -334,7 +352,7 @@ export default function ComfortPage() {
             arrowClassName="md:translate-x-[6px]"
             itemClassName="w-[min(330px,calc(100vw-56px))] shrink-0 md:w-[calc((50vw-136px)/2)] 2xl:w-[calc((50vw-160px)/2)] min-[1920px]:w-[calc((50vw-200px)/2)]"
           >
-            {comfortCards.map((card) => (
+            {craftCards.map((card) => (
               <div
                 key={card.id}
                 className="relative aspect-[268/426] w-full overflow-hidden"
@@ -352,7 +370,7 @@ export default function ComfortPage() {
           <div className="mt-5 px-6 md:hidden">
             <div className="flex w-full items-center justify-between">
               <div className="flex items-center gap-1">
-                {comfortCards.map((card, index) => (
+                {craftCards.map((card, index) => (
                   <button
                     key={card.id}
                     type="button"
@@ -393,7 +411,7 @@ export default function ComfortPage() {
                 <button
                   type="button"
                   onClick={handleMobileCardNext}
-                  disabled={activeCardIndex === comfortCards.length - 1}
+                  disabled={activeCardIndex === craftCards.length - 1}
                   aria-label="Next card"
                   className="flex h-8 w-8 items-center justify-center"
                 >
@@ -489,13 +507,14 @@ export default function ComfortPage() {
           </h2>
 
           <p className="font-neptune text-[16px] leading-[150%] tracking-wide text-[#555555] 2xl:text-[17px] min-[1920px]:text-lg">
-          ChigDil is a cooperative sanctuary with just nine elegant homestays set amidst the grandeur, beauty and spirituality of the Trans-Himalayas. In a society characterized by growing polarization, the community rotation system offers visitors a way to experience how to engage with opposites and the nuances between them to drive.          </p>
+            ChigDil is a cooperative sanctuary with just nine elegant homestays set amidst the grandeur, beauty and spirituality of the Trans-Himalayas. In a society characterized by growing polarization, the community rotation system offers visitors a way to experience how to engage with opposites and the nuances between them to drive.
+          </p>
         </div>
 
         <div className="mt-16 h-[1.5px] w-full bg-[#AA391C] md:hidden" />
       </section>
 
-      {/* FULL WIDTH HALL IMAGE (Same as Comfort background img setup) */}
+      {/* FULL WIDTH HALL IMAGE (Same as Craft background img setup) */}
       <section className="relative hidden w-full overflow-hidden md:block">
         <img
           src="/assets/craft/chhali.jpg"

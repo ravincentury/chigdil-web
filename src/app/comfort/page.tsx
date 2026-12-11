@@ -62,7 +62,6 @@ function getResponsivePaddingLeft(width: number): number {
   if (width >= 1024) return 96;
   if (width >= 768) return 96;
 
-  // मोबाइलमा कार्ड बीचमा बस्ने गरी साइड प्याडिङ
   const cardWidth = Math.min(377, width - 48);
   return Math.max(24, Math.round((width - cardWidth) / 2));
 }
@@ -145,6 +144,11 @@ export default function ComfortPage() {
           src={currentSlide.image}
           alt={currentSlide.title || "Comfort slide"}
           className="h-full w-full object-cover object-center"
+        />
+
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-black/25 to-black/25"
+          aria-hidden="true"
         />
 
         <div
@@ -234,17 +238,21 @@ export default function ComfortPage() {
 
         <div className="w-full px-6 pb-8 pt-6 text-left">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2">
               {slides.map((slide, index) => (
                 <button
                   key={slide.image}
                   type="button"
                   onClick={() => setActiveSlide(index)}
                   aria-label={`Go to slide ${index + 1}`}
-                  className={`h-2 w-2 rotate-45 ${
-                    activeSlide === index ? "bg-[#AA391C]" : "bg-[#AA391C]/50"
-                  }`}
-                />
+                  className="flex h-3 w-3 items-center justify-center"
+                >
+                  <span
+                    className={`h-2 w-2 rotate-45 transition-all duration-300 ${
+                      activeSlide === index ? "bg-[#AA391C]" : "bg-[#D9D9D9]/70"
+                    }`}
+                  />
+                </button>
               ))}
             </div>
 
@@ -336,7 +344,7 @@ export default function ComfortPage() {
           {/* Mobile Diamond Indicators + Arrows aligned with card width */}
           <div className="mt-5 md:hidden">
             <div className="mx-auto flex w-[min(377px,calc(100vw-48px))] items-center justify-between">
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-2">
                 {comfortCards.map((card, index) => (
                   <button
                     key={card.id}
@@ -347,10 +355,10 @@ export default function ComfortPage() {
                     className="flex h-3 w-3 items-center justify-center"
                   >
                     <span
-                      className={`h-1.5 w-1.5 rotate-45 border border-[#aa391c] transition-all duration-300 ${
+                      className={`h-2 w-2 rotate-45 transition-all duration-300 ${
                         activeCardIndex === index
-                          ? "bg-[#aa391c] opacity-100"
-                          : "bg-transparent opacity-50"
+                          ? "bg-[#aa391c]"
+                          : "bg-[#D9D9D9]/70"
                       }`}
                     />
                   </button>
@@ -408,7 +416,7 @@ export default function ComfortPage() {
         </div>
 
         <div className="mt-5 flex w-full items-center justify-between px-6">
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-2">
             {heritageMobileSlides.map((slide, index) => (
               <button
                 key={slide.image}
@@ -419,10 +427,10 @@ export default function ComfortPage() {
                 className="flex h-3 w-3 items-center justify-center"
               >
                 <span
-                  className={`h-1.5 w-1.5 rotate-45 border border-[#aa391c] transition-all duration-300 ${
+                  className={`h-2 w-2 rotate-45 transition-all duration-300 ${
                     activeHeritageSlide === index
-                      ? "bg-[#aa391c] opacity-100"
-                      : "bg-transparent opacity-50"
+                      ? "bg-[#aa391c]"
+                      : "bg-[#D9D9D9]/70"
                   }`}
                 />
               </button>
@@ -478,7 +486,7 @@ export default function ComfortPage() {
           </p>
         </div>
 
-        <div className="mt-20 h-[1.5px] w-full bg-[#AA391C] md:hidden" />
+        <div className="mx-auto mt-16 h-[1.5px] w-full max-w-[377px] bg-[#AA391C] sm:max-w-none md:hidden" />
       </section>
 
       {/* FULL WIDTH HALL IMAGE (Same as Comfort background img setup) */}

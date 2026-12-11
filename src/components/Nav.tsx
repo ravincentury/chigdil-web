@@ -17,11 +17,10 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
 
-  const isComfortPage = pathname === "/comfort";
+  const isDarkPage = pathname === "/comfort" || pathname === "/booking";
 
-  const textColor = isComfortPage ? "text-[#272727]" : "text-[#F8F1E7]";
-
-  const mobileMenuBg = isComfortPage ? "bg-[#F8F1E7]" : "bg-[#282522]";
+  const textColor = isDarkPage ? "text-[#272727]" : "text-[#F8F1E7]";
+  const mobileHeaderTextColor = menuOpen ? "text-[#272727]" : textColor;
 
   return (
     <header className="absolute top-0 left-0 z-50 w-full bg-transparent">
@@ -47,7 +46,7 @@ export default function Navbar() {
 
           {/* Brand Name */}
           <div
-            className={`-translate-y-7 flex h-[20px] w-[205px] shrink-0 items-center gap-1 whitespace-nowrap min-[840px]:h-auto min-[840px]:w-auto min-[840px]:-translate-y-12 ${textColor}`}
+            className={`-translate-y-7 flex h-[20px] w-[205px] shrink-0 items-center gap-1 whitespace-nowrap min-[840px]:h-auto min-[840px]:w-auto min-[840px]:-translate-y-12 ${mobileHeaderTextColor}`}
           >
             <span className="font-moulin text-[13px] font-medium leading-none min-[840px]:text-[16px]">
               ChigDil
@@ -103,7 +102,7 @@ export default function Navbar() {
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
-          className={`-translate-y-7 flex h-10 w-10 shrink-0 items-center justify-center text-3xl font-light leading-none min-[840px]:col-span-8 min-[840px]:justify-self-end min-[840px]:-translate-y-12 min-[961px]:hidden ${textColor}`}
+          className={`-translate-y-7 flex h-10 w-10 shrink-0 items-center justify-center text-4xl font-light leading-none min-[840px]:col-span-8 min-[840px]:justify-self-end min-[840px]:-translate-y-12 min-[961px]:hidden ${mobileHeaderTextColor}`}
         >
           {menuOpen ? "×" : "+"}
         </button>
@@ -112,7 +111,7 @@ export default function Navbar() {
       {/* Mobile / Tablet Fullscreen Menu (Up to 960px) */}
       <div
         aria-hidden={!menuOpen}
-        className={`fixed inset-0 z-40 flex min-h-screen w-full flex-col justify-center px-6 pt-24 pb-12 transition-opacity duration-700 ease-in-out min-[961px]:hidden ${mobileMenuBg} ${textColor} ${
+        className={`fixed inset-0 z-40 flex min-h-screen w-full flex-col justify-center bg-[#F8F1E7] px-6 pt-24 pb-12 text-[#272727] transition-opacity duration-700 ease-in-out min-[961px]:hidden ${
           menuOpen
             ? "pointer-events-auto opacity-100"
             : "pointer-events-none opacity-0"

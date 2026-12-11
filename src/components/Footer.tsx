@@ -125,8 +125,8 @@ export default function Footer() {
         </div>
 
         {/* BOTTOM ILLUSTRATIONS */}
-        <div className="max-md:mt-10 max-md:flex max-md:w-full max-md:items-end max-md:justify-between max-md:px-4">
-          <div className="max-md:w-[100px] max-md:shrink-0 md:absolute md:bottom-0 md:left-[4.5%] md:w-[110px] 2xl:w-[125px] min-[1920px]:w-[145px]">
+        <div className="max-md:mt-10 max-md:flex max-md:w-full max-md:flex-row-reverse max-md:items-end max-md:justify-between max-md:px-6">
+          <div className="max-md:w-[92px] max-md:shrink-0 max-md:translate-x-4 md:absolute md:bottom-0 md:left-[4.5%] md:w-[110px] 2xl:w-[125px] min-[1920px]:w-[145px]">
             <Image
               src="/assets/footer/flower.png"
               alt="Flower"
@@ -137,7 +137,7 @@ export default function Footer() {
             />
           </div>
 
-          <div className="max-md:mb-8 max-md:w-[66%] max-md:max-w-[255px] md:absolute md:left-[11.5%] md:top-[10%] md:w-[265px] 2xl:w-[290px] min-[1920px]:w-[320px]">
+          <div className="max-md:mb-6 max-md:w-[60%] max-md:max-w-[220px] md:absolute md:left-[11.5%] md:top-[10%] md:w-[265px] 2xl:w-[290px] min-[1920px]:w-[320px]">
             <Image
               src="/assets/footer/leopard.png"
               alt="Leopard"
