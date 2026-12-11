@@ -486,7 +486,7 @@ export default function ComfortPage() {
           </p>
         </div>
 
-        <div className="mx-auto mt-16 h-[1.5px] w-full max-w-[377px] bg-[#AA391C] sm:max-w-none md:hidden" />
+        <div className="mx-auto mt-16 h-[1px] w-full max-w-[377px] bg-[#AA391C] sm:max-w-none md:hidden" />
       </section>
 
       {/* FULL WIDTH HALL IMAGE (Same as Comfort background img setup) */}
