@@ -82,7 +82,7 @@ export default function Footer() {
 
           {/* WhatsApp, Instagram & Copyright */}
           <div className="max-md:mt-14 max-md:flex max-md:w-full max-md:items-end max-md:justify-between md:absolute md:right-16 md:top-[72%] md:flex md:w-[266.48px] md:items-end md:justify-between 2xl:right-24 min-[1920px]:right-32">
-            <div className="flex items-end gap-7 2xl:gap-8 min-[1920px]:gap-10">
+            <div className="flex items-end gap-5 2xl:gap-8 min-[1920px]:gap-10">
               <a
                 href="https://wa.me/919469451132"
                 target="_blank"

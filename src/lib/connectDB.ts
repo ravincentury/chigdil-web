@@ -1,33 +1,36 @@
-import mongoose from "mongoose"
+import mongoose from "mongoose";
 
-const mongodbUrl=process.env.MONGODB_URL
+const mongodbUrl = process.env.MONGODB_URL;
 
-if(!mongodbUrl){
-    throw new Error("Please add MONGODB_URL to .env")
+if (!mongodbUrl) {
+  throw new Error("Please add MONGODB_URL to .env");
 }
 
-let  cached = global.mongooseConn
+let cached = global.mongooseConn;
 
-if(!cached){
-    cached = global.mongooseConn = {conn : null, promise : null}
+if (!cached) {
+  cached = global.mongooseConn = { conn: null, promise: null };
 }
-
 
 const connectDb = async () => {
-    if(cached.conn){
-        return cached.conn
-    }
+  if (cached.conn) {
+    return cached.conn;
+  }
 
-    if(!cached.promise){
-        cached.promise = mongoose.connect(mongodbUrl).then(c => c.connection)
-    }
+  if (!cached.promise) {
+    cached.promise = mongoose.connect(mongodbUrl).then((mongooseInstance) => {
+      return mongooseInstance.connection;
+    });
+  }
 
-    try {
-        const conn = await cached.promise
-        return conn
-    } catch (error) {
-        console.log(error)
-    }
-}
+  try {
+    cached.conn = await cached.promise;
+    return cached.conn;
+  } catch (error) {
+    cached.promise = null;
+    console.error("MongoDB connection error:", error);
+    throw error;
+  }
+};
 
-export default connectDb
+export default connectDb;

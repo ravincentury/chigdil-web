@@ -1,17 +1,1191 @@
-import React from 'react'
+"use client";
 
-export default function BookingPage() {
-  return (
-    <main className='min-h-screen bg-[#f8f1e7] px-5 py-12 text-[#555] md:px-12 lg:px-20 lg:py-16' 
-    style={{backgroundImage:"url('/assets/book-your-stay/booked.jpg')"}}>
+import Image from "next/image";
+import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 
-      <div className='mx-auto max-w-[1400px]'>
-      <h1>
-        Book your stay
-      </h1>
-      </div>
+const TARIFFS_PDF_URL = "/assets/booking/tariffs.pdf";
+const LADAKH_CALENDAR_URL = "/assets/booking/ladakh-calendar.pdf";
+const LADAKH_MAP_URL =
+  "https://www.google.com/maps/search/?api=1&query=Leh+Ladakh";
 
-    </main>
-  )
+const SEASON_IMAGES = [
+  { src: "/assets/booking/season.jpg", alt: "Pick Your Season" },
+  { src: "/assets/booking/season-2.jpg", alt: "Trans-Himalayas Season" },
+];
+
+const mobileSeasonSlides = [
+  { src: "/assets/booking/season-mb.jpg", alt: "Pick Your Season 1" },
+  { src: "/assets/booking/season-2-mb.jpg", alt: "Pick Your Season 2" },
+  { src: "/assets/booking/season-3-mb.jpg", alt: "Pick Your Season 3" },
+  { src: "/assets/booking/season-4-mb.jpg", alt: "Pick Your Season 4" },
+];
+
+const stayIncludes = [
+  { label: "Breakfast", icon: "/assets/booking/breakfast.svg" },
+  { label: "Tea", icon: "/assets/booking/tea.svg" },
+  { label: "Snacks", icon: "/assets/booking/snacks.svg" },
+  { label: "Warmth", icon: "/assets/booking/warmth.svg" },
+  { label: "Healthcare", icon: "/assets/booking/healthcare.svg" },
+];
+
+const DAYS_OF_WEEK = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+const MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+const ROOM_OPTIONS = [
+  { label: "1", value: 1 },
+  { label: "2", value: 2 },
+  { label: "3", value: 3 },
+  { label: "4", value: 4 },
+  { label: "5", value: 5 },
+  { label: "6", value: 6 },
+  { label: "7", value: 7 },
+  { label: "8", value: 8 },
+  { label: "9", value: 9 },
+  { label: "10", value: 10 },
+  { label: "11", value: 11 },
+  { label: "12", value: 12 },
+];
+
+const INPUT_BASE_CLASS =
+  "w-full border-b border-[#AA391C] bg-transparent py-2.5 font-neptune text-[16px] text-[#555] placeholder:text-[#555] focus:border-[#AA391C] focus:outline-none [&:-webkit-autofill]:[-webkit-text-fill-color:#555] [&:-webkit-autofill]:[transition:background-color_9999s_ease-in-out_0s]";
+
+function startOfDay(date: Date): Date {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
 }
 
+function parseISODate(value: string): Date | null {
+  if (!value) return null;
+  const [y, m, d] = value.split("-").map(Number);
+  if (!y || !m || !d) return null;
+  return new Date(y, m - 1, d);
+}
+
+function toISODate(date: Date): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function isSameDay(a: Date | null, b: Date | null): boolean {
+  if (!a || !b) return false;
+  return (
+    a.getFullYear() === b.getFullYear() &&
+    a.getMonth() === b.getMonth() &&
+    a.getDate() === b.getDate()
+  );
+}
+
+function formatDisplayDate(value: string): string {
+  const parsed = parseISODate(value);
+  if (!parsed) return "";
+  return `${parsed.getDate()} ${MONTHS[parsed.getMonth()].slice(0, 3)} ${parsed.getFullYear()}`;
+}
+
+export default function BookingPage() {
+  const [today, setToday] = useState<Date | null>(null);
+  const [activeCalendar, setActiveCalendar] = useState<"checkIn" | "checkOut" | null>(null);
+  const [guestsOpen, setGuestsOpen] = useState(false);
+  const [roomsOpen, setRoomsOpen] = useState(false);
+  const [seasonIndex, setSeasonIndex] = useState(0);
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [statusMessage, setStatusMessage] = useState<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
+
+  const [viewYear, setViewYear] = useState<number>(2026);
+  const [viewMonth, setViewMonth] = useState<number>(0);
+
+  useEffect(() => {
+    const current = startOfDay(new Date());
+    setToday(current);
+    setViewYear(current.getFullYear());
+    setViewMonth(current.getMonth());
+  }, []);
+
+  const calendarWrapperRef = useRef<HTMLDivElement>(null);
+  const guestsWrapperRef = useRef<HTMLDivElement>(null);
+  const roomsWrapperRef = useRef<HTMLDivElement>(null);
+
+  const [adults, setAdults] = useState(0);
+  const [childrenCount, setChildrenCount] = useState(0);
+
+  const [formData, setFormData] = useState({
+    fullName: "",
+    email: "",
+    phone: "",
+    nationality: "",
+    checkIn: "",
+    checkOut: "",
+    rooms: 0,
+    message: "",
+  });
+
+  const checkInDate = useMemo(() => parseISODate(formData.checkIn), [formData.checkIn]);
+  const checkOutDate = useMemo(() => parseISODate(formData.checkOut), [formData.checkOut]);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      const target = e.target as Node;
+      if (
+        calendarWrapperRef.current &&
+        !calendarWrapperRef.current.contains(target)
+      ) {
+        setActiveCalendar(null);
+      }
+      if (guestsWrapperRef.current && !guestsWrapperRef.current.contains(target)) {
+        setGuestsOpen(false);
+      }
+      if (roomsWrapperRef.current && !roomsWrapperRef.current.contains(target)) {
+        setRoomsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const calendarDays = useMemo(() => {
+    const firstDayOfMonth = new Date(viewYear, viewMonth, 1).getDay();
+    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+    const cells: Array<Date | null> = [];
+    for (let i = 0; i < firstDayOfMonth; i++) {
+      cells.push(null);
+    }
+    for (let day = 1; day <= daysInMonth; day++) {
+      cells.push(new Date(viewYear, viewMonth, day));
+    }
+    return cells;
+  }, [viewYear, viewMonth]);
+
+  const openCalendar = (field: "checkIn" | "checkOut") => {
+    setGuestsOpen(false);
+    setRoomsOpen(false);
+    if (activeCalendar === field) {
+      setActiveCalendar(null);
+      return;
+    }
+    const baseDate =
+      field === "checkOut"
+        ? checkOutDate || checkInDate || today || new Date()
+        : checkInDate || today || new Date();
+    setViewYear(baseDate.getFullYear());
+    setViewMonth(baseDate.getMonth());
+    setActiveCalendar(field);
+  };
+
+  const handlePrevMonth = () => {
+    if (viewMonth === 0) {
+      setViewMonth(11);
+      setViewYear((y) => y - 1);
+    } else {
+      setViewMonth((m) => m - 1);
+    }
+  };
+
+  const handleNextMonth = () => {
+    if (viewMonth === 11) {
+      setViewMonth(0);
+      setViewYear((y) => y + 1);
+    } else {
+      setViewMonth((m) => m + 1);
+    }
+  };
+
+  const handleSelectDate = (date: Date) => {
+    if (today && date < today) return;
+
+    if (activeCalendar === "checkIn") {
+      const nextCheckIn = toISODate(date);
+      const shouldResetCheckOut = checkOutDate && date >= checkOutDate;
+      setFormData((prev) => ({
+        ...prev,
+        checkIn: nextCheckIn,
+        checkOut: shouldResetCheckOut ? "" : prev.checkOut,
+      }));
+      setActiveCalendar("checkOut");
+    } else if (activeCalendar === "checkOut") {
+      if (checkInDate && date <= checkInDate) {
+        setFormData((prev) => ({
+          ...prev,
+          checkIn: toISODate(date),
+          checkOut: "",
+        }));
+        return;
+      }
+      setFormData((prev) => ({
+        ...prev,
+        checkOut: toISODate(date),
+      }));
+      setActiveCalendar(null);
+    }
+  };
+
+  const totalGuests = adults + childrenCount;
+
+  const guestsSummary = useMemo(() => {
+    if (adults === 0 && childrenCount === 0) return "";
+    const parts: string[] = [];
+    if (adults > 0) parts.push(`${adults} ${adults === 1 ? "Adult" : "Adults"}`);
+    if (childrenCount > 0) {
+      parts.push(`${childrenCount} ${childrenCount === 1 ? "Child" : "Children"}`);
+    }
+    return parts.join(", ");
+  }, [adults, childrenCount]);
+
+  const selectedRoomLabel = useMemo(() => {
+    const found = ROOM_OPTIONS.find((opt) => opt.value === formData.rooms);
+    return found ? found.label : "";
+  }, [formData.rooms]);
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    setStatusMessage(null);
+
+    if (
+      !formData.fullName.trim() ||
+      !formData.email.trim() ||
+      !formData.phone.trim() ||
+      !formData.nationality.trim() ||
+      !formData.checkIn ||
+      !formData.checkOut ||
+      totalGuests < 1 ||
+      formData.rooms < 1
+    ) {
+      setStatusMessage({
+        type: "error",
+        text: "Please fill in all required fields (including dates, guests, and rooms).",
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const res = await fetch("/api/booking", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          fullName: formData.fullName.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.trim(),
+          nationality: formData.nationality.trim(),
+          guests: totalGuests,
+          checkIn: formData.checkIn,
+          checkOut: formData.checkOut,
+          rooms: formData.rooms,
+          message: formData.message.trim(),
+        }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        setStatusMessage({
+          type: "error",
+          text: data.message || "Failed to submit booking.",
+        });
+        return;
+      }
+
+      setStatusMessage({
+        type: "success",
+        text: data.message || "Booking submitted successfully!",
+      });
+
+      setFormData({
+        fullName: "",
+        email: "",
+        phone: "",
+        nationality: "",
+        checkIn: "",
+        checkOut: "",
+        rooms: 0,
+        message: "",
+      });
+      setAdults(0);
+      setChildrenCount(0);
+    } catch {
+      setStatusMessage({
+        type: "error",
+        text: "Network error while submitting booking. Please try again.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleViewTariffs = () => {
+    window.open(TARIFFS_PDF_URL, "_blank", "noopener,noreferrer");
+  };
+
+  const handleViewCalendar = () => {
+    window.open(LADAKH_CALENDAR_URL, "_blank", "noopener,noreferrer");
+  };
+
+  const handleViewMaps = () => {
+    window.open(LADAKH_MAP_URL, "_blank", "noopener,noreferrer");
+  };
+
+  return (
+    <main className="w-full bg-[#F8F1E7] text-[#555555]">
+      {/* TOP BOOKING SECTION WITH SEPARATE MOBILE & DESKTOP BACKGROUND */}
+      <section className="relative w-full pt-[180px] pb-16 md:pt-[220px] md:pb-24 2xl:pt-[240px] 2xl:pb-28">
+        {/* Mobile Background */}
+        <img
+          src="/assets/booking/booking-mb.jpg"
+          alt="Booking background"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center md:hidden"
+        />
+        {/* Desktop Background */}
+        <img
+          src="/assets/booking/booking.jpg"
+          alt="Booking background"
+          className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover object-center md:block"
+        />
+
+        {/* Container strictly aligned with Navbar Logo padding */}
+        <div className="relative z-10 w-full px-5 sm:px-22 min-[840px]:px-20 xl:px-22 2xl:px-29">
+          <div className="grid w-full grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-12 2xl:gap-16">
+            {/* LEFT COLUMN: BOOK YOUR STAY FORM */}
+            <div className="lg:col-span-7">
+              <h1 className="font-moulin text-[28px] font-medium leading-[120%] text-[#555] md:text-[32px] 2xl:text-[36px] min-[1920px]:text-[40px]">
+                Book Your Stay
+              </h1>
+
+              <form onSubmit={handleSubmit} className="mt-8 space-y-6">
+                <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
+                  {/* Full Name */}
+                  <div>
+                    <input
+                      id="fullName"
+                      name="fullName"
+                      type="text"
+                      placeholder="Full Name"
+                      autoComplete="name"
+                      value={formData.fullName}
+                      onChange={(e) =>
+                        setFormData({ ...formData, fullName: e.target.value })
+                      }
+                      className={INPUT_BASE_CLASS}
+                    />
+                  </div>
+
+                  {/* Email */}
+                  <div>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      placeholder="Email"
+                      autoComplete="email"
+                      value={formData.email}
+                      onChange={(e) =>
+                        setFormData({ ...formData, email: e.target.value })
+                      }
+                      className={INPUT_BASE_CLASS}
+                    />
+                  </div>
+
+                  {/* Phone */}
+                  <div>
+                    <input
+                      id="phone"
+                      name="phone"
+                      type="tel"
+                      placeholder="Phone"
+                      autoComplete="tel"
+                      value={formData.phone}
+                      onChange={(e) =>
+                        setFormData({ ...formData, phone: e.target.value })
+                      }
+                      className={INPUT_BASE_CLASS}
+                    />
+                  </div>
+
+                  {/* Nationality */}
+                  <div>
+                    <input
+                      id="nationality"
+                      name="nationality"
+                      type="text"
+                      placeholder="Nationality"
+                      value={formData.nationality}
+                      onChange={(e) =>
+                        setFormData({ ...formData, nationality: e.target.value })
+                      }
+                      className={INPUT_BASE_CLASS}
+                    />
+                  </div>
+
+                  {/* CUSTOM CHECK-IN & CHECK-OUT WITH 260px CALENDAR BOX */}
+                  <div
+                    ref={calendarWrapperRef}
+                    className="relative grid grid-cols-1 gap-x-8 gap-y-6 sm:col-span-2 sm:grid-cols-2"
+                  >
+                    {/* Check In */}
+                    <div>
+                      <button
+                        type="button"
+                        onClick={() => openCalendar("checkIn")}
+                        aria-expanded={activeCalendar === "checkIn"}
+                        className="block w-full border-b border-[#AA391C] bg-transparent py-2.5 text-left font-neptune text-[16px] focus:border-[#AA391C] focus:outline-none"
+                      >
+                        <span
+                          className={
+                            formData.checkIn
+                              ? "text-[#272727]"
+                              : "text-[#555555]"
+                          }
+                        >
+                          {formData.checkIn
+                            ? formatDisplayDate(formData.checkIn)
+                            : "Check In"}
+                        </span>
+                      </button>
+                    </div>
+
+                    {/* Check Out */}
+                    <div>
+                      <button
+                        type="button"
+                        onClick={() => openCalendar("checkOut")}
+                        aria-expanded={activeCalendar === "checkOut"}
+                        className="block w-full border-b border-[#AA391C] bg-transparent py-2.5 text-left font-neptune text-[16px] focus:border-[#AA391C] focus:outline-none"
+                      >
+                        <span
+                          className={
+                            formData.checkOut
+                              ? "text-[#272727]"
+                              : "text-[#555555]/80"
+                          }
+                        >
+                          {formData.checkOut
+                            ? formatDisplayDate(formData.checkOut)
+                            : "Check Out"}
+                        </span>
+                      </button>
+                    </div>
+
+                    {/* 260px Calendar Dropdown */}
+                    {activeCalendar && (
+                      <div
+                        className={`absolute top-full z-30 mt-2 w-[260px] max-w-full overflow-hidden border border-[#AA391C] bg-[#F8F1E7] p-3 shadow-lg ${
+                          activeCalendar === "checkOut"
+                            ? "left-0 sm:left-auto sm:right-0"
+                            : "left-0"
+                        }`}
+                      >
+                        {/* Month Header */}
+                        <div className="flex items-center justify-between border-b border-[#AA391C]/20 pb-2">
+                          <button
+                            type="button"
+                            onClick={handlePrevMonth}
+                            aria-label="Previous month"
+                            className="flex h-6 w-6 items-center justify-center transition-opacity hover:opacity-70"
+                          >
+                            <Image
+                              src="/assets/buttons/left-arrow.svg"
+                              alt="Previous"
+                              width={16}
+                              height={16}
+                              unoptimized
+                              className="h-3.5 w-3.5 object-contain"
+                            />
+                          </button>
+
+                          <span className="font-moulin text-xs font-medium text-[#272727]">
+                            {MONTHS[viewMonth]} {viewYear}
+                          </span>
+
+                          <button
+                            type="button"
+                            onClick={handleNextMonth}
+                            aria-label="Next month"
+                            className="flex h-6 w-6 items-center justify-center transition-opacity hover:opacity-70"
+                          >
+                            <Image
+                              src="/assets/buttons/right-arrow.svg"
+                              alt="Next"
+                              width={16}
+                              height={16}
+                              unoptimized
+                              className="h-3.5 w-3.5 object-contain"
+                            />
+                          </button>
+                        </div>
+
+                        {/* Sun, Mon... in Moulin */}
+                        <div className="mt-2 grid grid-cols-7 text-center">
+                          {DAYS_OF_WEEK.map((day) => (
+                            <div
+                              key={day}
+                              className="py-0.5 font-moulin text-[10px] font-medium text-[#AA391C]"
+                            >
+                              {day}
+                            </div>
+                          ))}
+                        </div>
+
+                        {/* Date numbers in Neptune */}
+                        <div className="mt-1 grid grid-cols-7 text-center">
+                          {calendarDays.map((date, index) => {
+                            if (!date) {
+                              return <div key={`empty-${index}`} className="h-7" />;
+                            }
+
+                            const isPast = today ? date < today : false
+                            const isBeforeCheckIn =
+                              activeCalendar === "checkOut" &&
+                              checkInDate !== null &&
+                              date <= checkInDate;
+                            const isDisabled = isPast || isBeforeCheckIn;
+
+                            const isStart = isSameDay(date, checkInDate);
+                            const isEnd = isSameDay(date, checkOutDate);
+                            const isSelected = isStart || isEnd;
+                            const isInRange =
+                              checkInDate &&
+                              checkOutDate &&
+                              date > checkInDate &&
+                              date < checkOutDate;
+
+                            return (
+                              <button
+                                key={date.toISOString()}
+                                type="button"
+                                disabled={isDisabled}
+                                onClick={() => handleSelectDate(date)}
+                                className={`flex h-7 items-center justify-center font-neptune text-[11px] transition-colors ${
+                                  isDisabled
+                                    ? "cursor-not-allowed text-[#555555]/30"
+                                    : isSelected
+                                      ? "bg-[#AA391C] font-medium text-[#F8F1E7]"
+                                      : isInRange
+                                        ? "bg-[#AA391C]/15 text-[#272727]"
+                                        : "text-[#272727] hover:bg-[#AA391C]/15"
+                                }`}
+                              >
+                                {date.getDate()}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* GUESTS CUSTOM DROPDOWN (260px) */}
+                  <div ref={guestsWrapperRef} className="relative">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveCalendar(null);
+                        setRoomsOpen(false);
+                        setGuestsOpen((prev) => !prev);
+                      }}
+                      aria-expanded={guestsOpen}
+                      className="flex w-full items-center justify-between border-b border-[#AA391C] bg-transparent py-2.5 text-left font-neptune text-[16px] focus:border-[#AA391C] focus:outline-none"
+                    >
+                      <span
+                        className={
+                          guestsSummary
+                            ? "text-[#272727]"
+                            : "text-[#555555]/80"
+                        }
+                      >
+                        {guestsSummary || "Guests"}
+                      </span>
+                      <Image
+                        src="/assets/booking/down-arrow.svg"
+                        alt=""
+                        aria-hidden="true"
+                        width={16}
+                        height={16}
+                        unoptimized
+                        className={`h-4 w-4 object-contain transition-transform duration-200 ${
+                          guestsOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+
+                    {guestsOpen && (
+                      <div className="absolute left-0 top-full z-30 mt-2 w-[260px] max-w-full overflow-hidden border border-[#AA391C]/60 bg-[#F8F1E7] p-3.5 shadow-lg">
+                        <div className="divide-y divide-[#AA391C]/20">
+                          {/* Adults Row */}
+                          <div className="flex items-center justify-between pb-3">
+                            <div>
+                              <p className="font-moulin text-sm font-medium text-[#272727]">
+                                Adults
+                              </p>
+                              <p className="mt-0.5 font-neptune text-xs text-[#555555]/80">
+                                Ages 12 or above
+                              </p>
+                            </div>
+
+                            <div className="flex items-center gap-2">
+                              {adults > 0 && (
+                                <button
+                                  type="button"
+                                  onClick={() => setAdults((a) => Math.max(0, a - 1))}
+                                  aria-label="Decrease adults"
+                                  className="flex h-6 w-6 items-center justify-center rounded-full border border-[#555555]/60 font-neptune text-xs text-[#272727] transition-colors hover:border-[#AA391C] hover:text-[#AA391C]"
+                                >
+                                  −
+                                </button>
+                              )}
+
+                              <span className="w-4 text-center font-neptune text-xs text-[#272727]">
+                                {adults}
+                              </span>
+
+                              <button
+                                type="button"
+                                onClick={() => setAdults((a) => Math.min(12, a + 1))}
+                                aria-label="Increase adults"
+                                className="flex h-6 w-6 items-center justify-center rounded-full border border-[#555555]/60 font-neptune text-xs text-[#272727] transition-colors hover:border-[#AA391C] hover:text-[#AA391C]"
+                              >
+                                +
+                              </button>
+                            </div>
+                          </div>
+
+                          {/* Children Row */}
+                          <div className="flex items-center justify-between pt-3">
+                            <div>
+                              <p className="font-moulin text-sm font-medium text-[#272727]">
+                                Children
+                              </p>
+                              <p className="mt-0.5 font-neptune text-xs text-[#555555]/80">
+                                Ages 2–12
+                              </p>
+                            </div>
+
+                            <div className="flex items-center gap-2">
+                              {childrenCount > 0 && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setChildrenCount((c) => Math.max(0, c - 1))
+                                  }
+                                  aria-label="Decrease children"
+                                  className="flex h-6 w-6 items-center justify-center rounded-full border border-[#555555]/60 font-neptune text-xs text-[#272727] transition-colors hover:border-[#AA391C] hover:text-[#AA391C]"
+                                >
+                                  −
+                                </button>
+                              )}
+
+                              <span className="w-4 text-center font-neptune text-xs text-[#272727]">
+                                {childrenCount}
+                              </span>
+
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setChildrenCount((c) => Math.min(10, c + 1))
+                                }
+                                aria-label="Increase children"
+                                className="flex h-6 w-6 items-center justify-center rounded-full border border-[#555555]/60 font-neptune text-xs text-[#272727] transition-colors hover:border-[#AA391C] hover:text-[#AA391C]"
+                              >
+                                +
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* ROOMS CUSTOM DROPDOWN */}
+                  <div ref={roomsWrapperRef} className="relative">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveCalendar(null);
+                        setGuestsOpen(false);
+                        setRoomsOpen((prev) => !prev);
+                      }}
+                      aria-expanded={roomsOpen}
+                      className="flex w-full items-center justify-between border-b border-[#AA391C] bg-transparent py-2.5 text-left font-neptune text-[16px] focus:border-[#AA391C] focus:outline-none"
+                    >
+                      <span
+                        className={
+                          selectedRoomLabel
+                            ? "text-[#272727]"
+                            : "text-[#555555]/80"
+                        }
+                      >
+                        {selectedRoomLabel || "Rooms"}
+                      </span>
+                      <Image
+                        src="/assets/booking/down-arrow.svg"
+                        alt=""
+                        aria-hidden="true"
+                        width={16}
+                        height={16}
+                        unoptimized
+                        className={`h-4 w-4 object-contain transition-transform duration-200 ${
+                          roomsOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+
+                    {roomsOpen && (
+                      <div className="absolute left-0 top-full z-30 mt-2 w-full overflow-hidden border border-[#AA391C]/60 bg-[#F8F1E7] py-1.5 shadow-lg">
+                        {ROOM_OPTIONS.map((option) => (
+                          <button
+                            key={option.value}
+                            type="button"
+                            onClick={() => {
+                              setFormData((prev) => ({
+                                ...prev,
+                                rooms: option.value,
+                              }));
+                              setRoomsOpen(false);
+                            }}
+                            className={`block w-full px-4 py-2 text-left font-neptune text-sm transition-colors ${
+                              formData.rooms === option.value
+                                ? "bg-[#AA391C]/15 font-medium text-[#AA391C]"
+                                : "text-[#272727] hover:bg-[#AA391C]/10"
+                            }`}
+                          >
+                            {option.label}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Message */}
+                <div>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows={4}
+                    placeholder="Message"
+                    value={formData.message}
+                    onChange={(e) =>
+                      setFormData({ ...formData, message: e.target.value })
+                    }
+                    className="w-full border border-[#AA391C] bg-transparent p-3.5 font-neptune text-[16px] text-[#555] placeholder:text-[#555]/ focus:border-[#AA391C] focus:outline-none"
+                  />
+                </div>
+
+                {/* SUBMIT BUTTON SVG */}
+<div className="pt-2">
+  {/* Desktop Button */}
+  <button
+    type="submit"
+    disabled={isSubmitting}
+    aria-label="Submit booking request"
+    className="hidden cursor-pointer items-center justify-center transition-opacity hover:opacity-80 disabled:opacity-50 md:inline-flex"
+  >
+    <Image
+      src={
+        statusMessage?.type === "success"
+          ? "/assets/booking/submitted.svg"
+          : "/assets/booking/submit.svg"
+      }
+      alt={statusMessage?.type === "success" ? "Submitted" : "Submit"}
+      width={180}
+      height={48}
+      unoptimized
+      className="h-auto w-auto object-contain"
+    />
+  </button>
+
+  {/* Mobile Button */}
+  <button
+    type="submit"
+    disabled={isSubmitting}
+    aria-label="Submit booking request"
+    className="flex w-full cursor-pointer items-center justify-center transition-opacity hover:opacity-80 disabled:opacity-50 md:hidden"
+  >
+    <Image
+      src={
+        statusMessage?.type === "success"
+          ? "/assets/booking/submitted.svg"
+          : "/assets/booking/submit-mb.svg"
+      }
+      alt={statusMessage?.type === "success" ? "Submitted" : "Submit"}
+      width={377}
+      height={52}
+      unoptimized
+      className="h-auto w-full object-contain"
+    />
+  </button>
+
+  {statusMessage && (
+    <p
+      className={`mt-3 text-center font-neptune text-xs sm:text-sm md:text-left ${
+        statusMessage.type === "success"
+          ? "text-[#272727]"
+          : "text-[#AA391C]"
+      }`}
+    >
+      {statusMessage.text}
+    </p>
+  )}
+</div>
+              </form>
+            </div>
+
+ {/* RIGHT COLUMN: BOOKING REQUEST BOX (TRANSPARENT) */}
+<div className="relative bg-transparent lg:col-span-5">
+  <div className="relative z-10 flex flex-col justify-between px-0 py-6 sm:p-9">
+    <div>
+      <h2 className="font-moulin text-[20px] font-medium text-[#555]">
+        Booking Request
+      </h2>
+
+      <ul className="mt-3 list-disc space-y-1.5 pl-5 font-neptune text-[12px] leading-[150%] text-[#555] sm:text-sm">
+        <li>An extra bed can be accommodated upon request.</li>
+        <li>For booking from request updates, please check in advance.</li>
+        <li>We are open from April to October beginning of April.</li>
+      </ul>
+
+      <h3 className="mt-7 font-moulin text-[18px] font-medium text-[#555]">
+        Your Stay Includes
+      </h3>
+
+      {/* Aligned with Booking Request left edge */}
+      <div className="mt-4 grid grid-cols-5 gap-2 text-center">
+        {stayIncludes.map((item) => (
+          <div
+            key={item.label}
+            className="flex flex-col items-center gap-1.5"
+          >
+            <Image
+              src={item.icon}
+              alt={item.label}
+              width={32}
+              height={32}
+              unoptimized
+              className="h-7 w-7 object-contain sm:h-8 sm:w-8"
+            />
+            <span className="font-neptune text-[10px] leading-tight text-[#555555] sm:text-[11px]">
+              {item.label}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {/* VIEW TARIFFS TEXT-ONLY BUTTON ALIGNED WITH BOOKING REQUEST */}
+    <div className="mt-15 flex justify-start">
+      <button
+        type="button"
+        onClick={handleViewTariffs}
+        className="cursor-pointer bg-transparent p-0 text-left font-moulin text-[14px] uppercase tracking-wider text-[#C13122] underline-offset-4 transition-opacity hover:opacity-70"
+      >
+        View Tariffs
+      </button>
+    </div>
+  </div>
+</div>
+          </div>
+        </div>
+      </section>
+
+
+
+
+{/* MOBILE SEASON ORDER: Image Slider on Top -> Text Below */}
+<div className="md:hidden">
+  {/* MOBILE SEASON SLIDER */}
+  <section className="w-full bg-[#F8F1E7] pt-0 pb-6">
+    <div className="relative w-full overflow-hidden">
+      <img
+        key={mobileSeasonSlides[seasonIndex % mobileSeasonSlides.length]?.src}
+        src={
+          mobileSeasonSlides[seasonIndex % mobileSeasonSlides.length]?.src ||
+          "/assets/booking/season-mb.jpg"
+        }
+        alt={
+          mobileSeasonSlides[seasonIndex % mobileSeasonSlides.length]?.alt ||
+          "Pick Your Season"
+        }
+        className="block h-auto w-full object-cover object-center"
+      />
+    </div>
+
+    <div className="mt-6 flex w-full items-center justify-between px-5">
+      <div className="flex items-center gap-2">
+        {mobileSeasonSlides.map((slide, index) => (
+          <button
+            key={slide.src}
+            type="button"
+            aria-label={`Go to season slide ${index + 1}`}
+            aria-current={
+              seasonIndex % mobileSeasonSlides.length === index
+                ? "step"
+                : undefined
+            }
+            onClick={() => setSeasonIndex(index)}
+            className="flex h-3 w-3 items-center justify-center"
+          >
+            <span
+              className={`h-2 w-2 rotate-45 transition-all duration-300 ${
+                seasonIndex % mobileSeasonSlides.length === index
+                  ? "bg-[#AA391C]"
+                  : "bg-[#D9D9D9]/70"
+              }`}
+            />
+          </button>
+        ))}
+      </div>
+
+      <div className="flex items-center gap-1.5">
+        <button
+          type="button"
+          onClick={() =>
+            setSeasonIndex((prev) =>
+              prev === 0 ? mobileSeasonSlides.length - 1 : prev - 1
+            )
+          }
+          aria-label="Previous season image"
+          className="flex h-8 w-8 items-center justify-center"
+        >
+          <Image
+            src="/assets/buttons/left-arrow.svg"
+            alt="Previous Arrow"
+            width={48}
+            height={48}
+            unoptimized
+            className="h-6 w-6 object-contain"
+          />
+        </button>
+
+        <button
+          type="button"
+          onClick={() =>
+            setSeasonIndex((prev) =>
+              prev === mobileSeasonSlides.length - 1 ? 0 : prev + 1
+            )
+          }
+          aria-label="Next season image"
+          className="flex h-8 w-8 items-center justify-center"
+        >
+          <Image
+            src="/assets/buttons/right-arrow.svg"
+            alt="Next Arrow"
+            width={48}
+            height={48}
+            unoptimized
+            className="h-6 w-6 object-contain"
+          />
+        </button>
+      </div>
+    </div>
+  </section>
+
+  {/* MOBILE PICK YOUR SEASON TEXT */}
+  <section className="w-full bg-[#F8F1E7] px-5 pt-2 pb-10">
+    <div className="grid w-full grid-cols-1 items-start gap-4">
+      <h2 className="font-moulin text-[28px] font-medium leading-[120%] text-[#555555]">
+        Pick Your Season
+      </h2>
+
+      <div className="w-full">
+        <p className="w-full font-neptune text-[16px] leading-[150%] tracking-wide text-[#555555]">
+          ChigDil is a cooperative sanctuary with just nine elegant homestays set amidst the grandeur, beauty and spirituality of the Trans-Himalayas. In a society characterized by growing polarization, the community rotation system offers visitors a way to experience how to engage with opposites and the nuances between them to drive constructive change.
+        </p>
+
+        <div className="mt-6">
+          <button
+            type="button"
+            onClick={handleViewCalendar}
+            className="bg-transparent p-0 font-neptune text-[16px] uppercase tracking-wider text-[#AA391C] underline-offset-4 transition-opacity hover:opacity-70"
+          >
+            View Calendar
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+      {/* DESKTOP PICK YOUR SEASON SECTION */}
+      <section className="hidden w-full bg-[#F8F1E7] md:block min-[840px]:px-20 min-[840px]:pt-20 min-[840px]:pb-14 xl:px-22 2xl:px-29 2xl:pt-24 2xl:pb-16">
+        <div className="grid w-full grid-cols-1 items-start gap-4 md:grid-cols-2 md:gap-12 2xl:gap-16 min-[1920px]:gap-20">
+          <h2 className="font-moulin text-[28px] font-medium leading-[120%] text-[#555555] md:text-[32px] md:leading-[150%] 2xl:text-[36px] min-[1920px]:text-[40px]">
+            Pick Your Season
+          </h2>
+
+          <div className="w-full">
+            <p className="w-full font-neptune text-[16px] leading-[150%] tracking-wide text-[#555555] md:text-[16px] 2xl:text-[17px] min-[1920px]:text-lg">
+              ChigDil is a cooperative sanctuary with just nine elegant homestays set amidst the grandeur, beauty and spirituality of the Trans-Himalayas. In a society characterized by growing polarization, the community rotation system offers visitors a way to experience how to engage with opposites and the nuances between them to drive constructive change.
+            </p>
+
+            <div className="mt-6">
+              <button
+                type="button"
+                onClick={handleViewCalendar}
+                className="bg-transparent p-0 font-neptune text-16 uppercase tracking-wider text-[#AA391C] underline-offset-4 transition-opacity hover:opacity-70"
+              >
+                View Calendar
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* DESKTOP SEASON FULL-WIDTH IMAGE WITH ARROWS */}
+      <section className="relative hidden w-full overflow-hidden bg-[#F8F1E7] md:block">
+        <img
+          src={
+            SEASON_IMAGES[seasonIndex % SEASON_IMAGES.length]?.src ||
+            "/assets/booking/season.jpg"
+          }
+          alt={
+            SEASON_IMAGES[seasonIndex % SEASON_IMAGES.length]?.alt ||
+            "Pick Your Season"
+          }
+          className="h-full w-full object-cover object-center"
+        />
+
+        {/* Previous Arrow */}
+        <button
+          type="button"
+          onClick={() =>
+            setSeasonIndex((prev) =>
+              prev === 0 ? SEASON_IMAGES.length - 1 : prev - 1
+            )
+          }
+          aria-label="Previous season image"
+          className="absolute left-8 top-1/2 z-10 -translate-y-1/2 transition-opacity hover:opacity-75 2xl:left-12"
+        >
+          <Image
+            src="/assets/buttons/left.svg"
+            alt="Previous"
+            width={48}
+            height={48}
+            unoptimized
+            className="h-8 w-8 2xl:h-9 2xl:w-9 min-[1920px]:h-10 min-[1920px]:w-10"
+          />
+        </button>
+
+        {/* Next Arrow */}
+        <button
+          type="button"
+          onClick={() =>
+            setSeasonIndex((prev) =>
+              prev === SEASON_IMAGES.length - 1 ? 0 : prev + 1
+            )
+          }
+          aria-label="Next season image"
+          className="absolute right-8 top-1/2 z-10 -translate-y-1/2 transition-opacity hover:opacity-75 2xl:right-12"
+        >
+          <Image
+            src="/assets/buttons/right.svg"
+            alt="Next"
+            width={48}
+            height={48}
+            unoptimized
+            className="h-8 w-8 2xl:h-9 2xl:w-9 min-[1920px]:h-10 min-[1920px]:w-10"
+          />
+        </button>
+      </section>
+
+{/* MOBILE ORDER: Map Image on Top -> To The Sun and Snow Text Below */}
+      <div className="md:hidden">
+        {/* 1. MOBILE SUN AND SNOW IMAGE (ON TOP) */}
+        <section className="relative w-full overflow-hidden bg-[#F8F1E7] pt-8">
+          <img
+            src="/assets/booking/map-mb.jpg"
+            alt="To The Sun and Snow"
+            className="block h-auto w-full object-cover object-center"
+          />
+        </section>
+
+        {/* 2. MOBILE TO THE SUN AND SNOW TEXT (BELOW IMAGE) */}
+        <section className="w-full bg-[#F8F1E7] px-5 pt-6 pb-12 sm:px-22">
+          <div className="grid w-full grid-cols-1 items-start gap-4">
+            <h2 className="font-moulin text-[28px] font-medium leading-[120%] text-[#555]">
+              To The Sun and Snow
+            </h2>
+
+            <div className="w-full">
+              <div className="w-full space-y-1 font-neptune text-[15px] leading-[150%] tracking-wide text-[#555]">
+                <p>
+                  Fly into Leh Airport (IXU), Ladakh, the closest airport to Chigdil. From Leh, the property is approximately a 60-minute scenic drive away.
+                </p>
+                <p>– From Delhi ~ 1.5 hours by flight</p>
+                <p>– From Chandigarh ~ 1 hour by flight</p>
+                <p>– From Manali ~ 16 hours by road</p>
+              </div>
+
+              <div className="mt-4">
+                <button
+                  type="button"
+                  onClick={handleViewMaps}
+                  className="bg-transparent p-0 font-moulin text-xs uppercase tracking-wider text-[#AA391C] underline-offset-4 transition-opacity hover:opacity-70"
+                >
+                  View Maps
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* DESKTOP TO THE SUN AND SNOW SECTION */}
+      <section className="hidden w-full bg-[#F8F1E7] md:block min-[840px]:px-20 min-[840px]:pt-20 min-[840px]:pb-16 xl:px-22 2xl:px-29 2xl:pt-24 2xl:pb-20">
+        <div className="grid w-full grid-cols-1 items-start gap-4 md:grid-cols-2 md:gap-12 2xl:gap-16 min-[1920px]:gap-20">
+          <h2 className="font-moulin text-[28px] font-medium leading-[120%] text-[#555] md:text-[32px] md:leading-[150%] 2xl:text-[36px] min-[1920px]:text-[40px]">
+            To The Sun and Snow
+          </h2>
+
+          <div className="w-full">
+            <div className="w-full space-y-1 font-neptune text-[15px] leading-[150%] tracking-wide text-[#555] md:text-[14px] 2xl:text-[17px] min-[1920px]:text-lg">
+              <p>
+                Fly into Leh Airport (IXU), Ladakh, the closest airport to Chigdil. From Leh, the property is approximately a 60-minute scenic drive away.
+              </p>
+              <p>– From Delhi ~ 1.5 hours by flight</p>
+              <p>– From Chandigarh ~ 1 hour by flight</p>
+              <p>– From Manali ~ 16 hours by road</p>
+            </div>
+
+            <div className="mt-1">
+              <button
+                type="button"
+                onClick={handleViewMaps}
+                className="bg-transparent p-0 font-moulin text-xs uppercase tracking-wider text-[#AA391C] underline-offset-4 transition-opacity hover:opacity-70"
+              >
+                View Maps
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* DESKTOP SUN AND SNOW FULL-WIDTH IMAGE */}
+      <section className="relative hidden w-full overflow-hidden bg-[#F8F1E7] md:block">
+        <img
+          src="/assets/booking/map.jpg"
+          alt="To The Sun and Snow"
+          className="h-full w-full object-cover object-center"
+        />
+      </section>
+      <div className="mx-auto mt-16 h-[0.5px] mb-4 w-full max-w-[377px] bg-[#AA391C] sm:max-w-none md:hidden"></div>
+    </main>
+  );
+}
