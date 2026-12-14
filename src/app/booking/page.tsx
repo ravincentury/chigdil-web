@@ -945,61 +945,61 @@ export default function BookingPage() {
               </form>
             </div>
 
-            {/* RIGHT COLUMN: BOOKING REQUEST BOX (TRANSPARENT) */}
-            <div className="relative bg-transparent lg:col-span-5">
-              <div className="relative z-10 flex flex-col justify-between px-0 py-6 md:p-0 md:pt-2">
-                <div>
-                  <h2 className="font-moulin text-[20px] font-medium text-[#555]">
-                    Booking Request
-                  </h2>
+  {/* RIGHT COLUMN: BOOKING REQUEST BOX (TRANSPARENT) */}
+<div className="relative bg-transparent lg:col-span-5">
+  <div className="relative z-10 flex flex-col justify-between px-0 py-6 md:p-0 md:pt-2">
+    <div className="text-left">
+      <h2 className="font-moulin text-[20px] font-medium text-[#555]">
+        Booking Request
+      </h2>
 
-                  <ul className="mt-3 list-disc space-y-1.5 pl-5 font-neptune text-[12px] leading-[150%] text-[#555] sm:text-sm">
-                    <li>An extra bed can be accommodated upon request.</li>
-                    <li>
-                      For booking from request updates, please check in advance.
-                    </li>
-                    <li>We are open from April to October beginning of April.</li>
-                  </ul>
+      <ul className="mt-3 list-disc space-y-1.5 pl-3.5 font-neptune text-[12px] leading-[150%] text-[#555] sm:text-sm md:list-inside md:pl-0">
+        <li>An extra bed can be accommodated upon request.</li>
+        <li>
+          For booking from request updates, please check in advance.
+        </li>
+        <li>We are open from April to October beginning of April.</li>
+      </ul>
 
-                  <h3 className="mt-7 font-moulin text-[18px] font-medium text-[#555]">
-                    Your Stay Includes
-                  </h3>
+      <h3 className="mt-7 font-moulin text-[18px] font-medium text-[#555]">
+        Your Stay Includes
+      </h3>
 
-                  {/* Aligned with Booking Request left edge */}
-                  <div className="mt-4 grid grid-cols-5 gap-2 text-center">
-                    {stayIncludes.map((item) => (
-                      <div
-                        key={item.label}
-                        className="flex flex-col items-center gap-1.5"
-                      >
-                        <Image
-                          src={item.icon}
-                          alt={item.label}
-                          width={32}
-                          height={32}
-                          unoptimized
-                          className="h-7 w-7 object-contain sm:h-8 sm:w-8"
-                        />
-                        <span className="font-neptune text-[10px] leading-tight text-[#555555] sm:text-[11px]">
-                          {item.label}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+      {/* Mobile: Left-aligned | Desktop: Left-aligned with Booking Request */}
+      <div className="mt-4 grid grid-cols-5 gap-2 text-left">
+        {stayIncludes.map((item) => (
+          <div
+            key={item.label}
+            className="flex flex-col items-start gap-1.5"
+          >
+            <Image
+              src={item.icon}
+              alt={item.label}
+              width={32}
+              height={32}
+              unoptimized
+              className="h-7 w-7 object-contain sm:h-8 sm:w-8"
+            />
+            <span className="font-neptune text-[10px] leading-tight text-[#555555] sm:text-[11px]">
+              {item.label}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
 
-                {/* VIEW TARIFFS TEXT-ONLY BUTTON ALIGNED WITH BOOKING REQUEST */}
-                <div className="mt-10 flex justify-start">
-                  <button
-                    type="button"
-                    onClick={handleViewTariffs}
-                    className="cursor-pointer bg-transparent p-0 text-left font-moulin text-[14px] uppercase tracking-wider text-[#C13122] underline-offset-4 transition-opacity hover:opacity-70"
-                  >
-                    View Tariffs
-                  </button>
-                </div>
-              </div>
-            </div>
+    {/* VIEW TARIFFS: Left on mobile, Right on desktop */}
+    <div className="mt-13 flex justify-start md:justify-end pr-4 xl:pr-8 2xl:pr-12">
+      <button
+        type="button"
+        onClick={handleViewTariffs}
+        className="cursor-pointer bg-transparent p-0 text-left font-moulin text-[14px] uppercase tracking-wider text-[#C13122] underline-offset-4 transition-opacity hover:opacity-70 md:text-right"
+      >
+        View Tariffs
+      </button>
+    </div>
+  </div>
+</div>
           </div>
         </div>
       </section>
@@ -1025,7 +1025,7 @@ export default function BookingPage() {
       />
     </div>
 
-    <div className="mt-6 flex w-full items-center justify-between px-5">
+    <div className="mt-6 flex w-full items-center justify-between px-7">
       <div className="flex items-center gap-2">
         {mobileSeasonSlides.map((slide, index) => (
           <button
@@ -1096,7 +1096,7 @@ export default function BookingPage() {
   </section>
 
   {/* MOBILE PICK YOUR SEASON TEXT */}
-  <section className="w-full bg-[#F8F1E7] px-5 pt-2 pb-10">
+  <section className="w-full bg-[#F8F1E7] px-7 pt-2 pb-10">
     <div className="grid w-full grid-cols-1 items-start gap-4">
       <h2 className="font-moulin text-[28px] font-medium leading-[120%] text-[#555555]">
         Pick Your Season
@@ -1121,92 +1121,92 @@ export default function BookingPage() {
   </section>
 </div>
 
-      {/* DESKTOP PICK YOUR SEASON SECTION */}
-      <section className="hidden w-full bg-[#F8F1E7] md:block min-[840px]:px-20 min-[840px]:pt-20 min-[840px]:pb-14 xl:px-22 2xl:px-29 2xl:pt-24 2xl:pb-16">
-        <div className="grid w-full grid-cols-1 items-start gap-4 md:grid-cols-2 md:gap-12 2xl:gap-16 min-[1920px]:gap-20">
-          <h2 className="font-moulin text-[28px] font-medium leading-[120%] text-[#555555] md:text-[32px] md:leading-[150%] 2xl:text-[36px] min-[1920px]:text-[40px]">
-            Pick Your Season
-          </h2>
+{/* DESKTOP PICK YOUR SEASON SECTION */}
+<section className="hidden w-full bg-[#F8F1E7] md:block md:px-16 md:pt-20 md:pb-14 2xl:px-24 2xl:pt-24 2xl:pb-16 min-[1920px]:px-32">
+  <div className="grid w-full grid-cols-1 items-start gap-4 md:grid-cols-2 md:gap-12 2xl:gap-16 min-[1920px]:gap-20">
+    <h2 className="font-moulin text-[28px] font-medium leading-[120%] text-[#555555] md:translate-x-8 md:text-[32px] md:leading-[150%] 2xl:text-[36px] min-[1920px]:translate-x-12 min-[1920px]:text-[40px]">
+      Pick Your Season
+    </h2>
 
-          <div className="w-full">
-            <p className="w-full font-neptune text-[16px] leading-[150%] tracking-wide text-[#555555] md:text-[16px] 2xl:text-[17px] min-[1920px]:text-lg">
-              ChigDil is a cooperative sanctuary with just nine elegant homestays set amidst the grandeur, beauty and spirituality of the Trans-Himalayas. In a society characterized by growing polarization, the community rotation system offers visitors a way to experience how to engage with opposites and the nuances between them to drive constructive change.
-            </p>
+    <div className="w-full">
+      <p className="w-full font-neptune text-[16px] leading-[150%] tracking-wide text-[#555555] md:text-[16px] 2xl:text-[17px] min-[1920px]:text-lg">
+        ChigDil is a cooperative sanctuary with just nine elegant homestays set amidst the grandeur, beauty and spirituality of the Trans-Himalayas. In a society characterized by growing polarization, the community rotation system offers visitors a way to experience how to engage with opposites and the nuances between them to drive constructive change.
+      </p>
 
-            <div className="mt-6">
-              <button
-                type="button"
-                onClick={handleViewCalendar}
-                className="bg-transparent p-0 font-neptune text-16 uppercase tracking-wider text-[#AA391C] underline-offset-4 transition-opacity hover:opacity-70"
-              >
-                View Calendar
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* DESKTOP SEASON FULL-WIDTH IMAGE WITH ARROWS */}
-      <section className="relative hidden w-full overflow-hidden bg-[#F8F1E7] md:block">
-        <img
-          src={
-            SEASON_IMAGES[seasonIndex % SEASON_IMAGES.length]?.src ||
-            "/assets/booking/season.jpg"
-          }
-          alt={
-            SEASON_IMAGES[seasonIndex % SEASON_IMAGES.length]?.alt ||
-            "Pick Your Season"
-          }
-          className="h-full w-full object-cover object-center"
-        />
-
-        {/* Previous Arrow */}
+      <div className="mt-6">
         <button
           type="button"
-          onClick={() =>
-            setSeasonIndex((prev) =>
-              prev === 0 ? SEASON_IMAGES.length - 1 : prev - 1
-            )
-          }
-          aria-label="Previous season image"
-          className="absolute left-8 top-1/2 z-10 -translate-y-1/2 transition-opacity hover:opacity-75 2xl:left-12"
+          onClick={handleViewCalendar}
+          className="bg-transparent p-0  font-neptune text-[16px] uppercase tracking-wider text-[#AA391C] underline-offset-4 transition-opacity hover:opacity-70"
         >
-          <Image
-            src="/assets/buttons/left.svg"
-            alt="Previous"
-            width={48}
-            height={48}
-            unoptimized
-            className="h-8 w-8 2xl:h-9 2xl:w-9 min-[1920px]:h-10 min-[1920px]:w-10"
-          />
+          View Calendar
         </button>
+      </div>
+    </div>
+  </div>
+</section>
 
-        {/* Next Arrow */}
-        <button
-          type="button"
-          onClick={() =>
-            setSeasonIndex((prev) =>
-              prev === SEASON_IMAGES.length - 1 ? 0 : prev + 1
-            )
-          }
-          aria-label="Next season image"
-          className="absolute right-8 top-1/2 z-10 -translate-y-1/2 transition-opacity hover:opacity-75 2xl:right-12"
-        >
-          <Image
-            src="/assets/buttons/right.svg"
-            alt="Next"
-            width={48}
-            height={48}
-            unoptimized
-            className="h-8 w-8 2xl:h-9 2xl:w-9 min-[1920px]:h-10 min-[1920px]:w-10"
-          />
-        </button>
-      </section>
+{/* DESKTOP SEASON FULL-WIDTH IMAGE WITH ARROWS */}
+<section className="relative hidden w-full overflow-hidden bg-[#F8F1E7] md:block">
+  <img
+    src={
+      SEASON_IMAGES[seasonIndex % SEASON_IMAGES.length]?.src ||
+      "/assets/booking/season.jpg"
+    }
+    alt={
+      SEASON_IMAGES[seasonIndex % SEASON_IMAGES.length]?.alt ||
+      "Pick Your Season"
+    }
+    className="h-full w-full object-cover object-center"
+  />
+
+  {/* Previous Arrow */}
+  <button
+    type="button"
+    onClick={() =>
+      setSeasonIndex((prev) =>
+        prev === 0 ? SEASON_IMAGES.length - 1 : prev - 1
+      )
+    }
+    aria-label="Previous season image"
+    className="absolute left-8 top-1/2 z-10 -translate-y-1/2 transition-opacity hover:opacity-75 2xl:left-12"
+  >
+    <Image
+      src="/assets/buttons/left.svg"
+      alt="Previous"
+      width={48}
+      height={48}
+      unoptimized
+      className="h-8 w-8 2xl:h-9 2xl:w-9 min-[1920px]:h-10 min-[1920px]:w-10"
+    />
+  </button>
+
+  {/* Next Arrow */}
+  <button
+    type="button"
+    onClick={() =>
+      setSeasonIndex((prev) =>
+        prev === SEASON_IMAGES.length - 1 ? 0 : prev + 1
+      )
+    }
+    aria-label="Next season image"
+    className="absolute right-8 top-1/2 z-10 -translate-y-1/2 transition-opacity hover:opacity-75 2xl:right-12"
+  >
+    <Image
+      src="/assets/buttons/right.svg"
+      alt="Next"
+      width={48}
+      height={48}
+      unoptimized
+      className="h-8 w-8 2xl:h-9 2xl:w-9 min-[1920px]:h-10 min-[1920px]:w-10"
+    />
+  </button>
+</section>
 
 {/* MOBILE ORDER: Map Image on Top -> To The Sun and Snow Text Below */}
       <div className="md:hidden">
         {/* 1. MOBILE SUN AND SNOW IMAGE (ON TOP) */}
-        <section className="relative w-full overflow-hidden bg-[#F8F1E7] pt-8">
+        <section className="relative w-full overflow-hidden bg-[#F8F1E7] pt-2">
           <img
             src="/assets/booking/map-mb.jpg"
             alt="To The Sun and Snow"
@@ -1215,7 +1215,7 @@ export default function BookingPage() {
         </section>
 
         {/* 2. MOBILE TO THE SUN AND SNOW TEXT (BELOW IMAGE) */}
-        <section className="w-full bg-[#F8F1E7] px-5 pt-6 pb-12 sm:px-22">
+        <section className="w-full bg-[#F8F1E7] px-7 pt-6 pb-8 mt-10">
           <div className="grid w-full grid-cols-1 items-start gap-4">
             <h2 className="font-moulin text-[28px] font-medium leading-[120%] text-[#555]">
               To The Sun and Snow
@@ -1231,49 +1231,52 @@ export default function BookingPage() {
                 <p>– From Manali ~ 16 hours by road</p>
               </div>
 
-              <div className="mt-4">
+              <div className="mt-6">
                 <button
                   type="button"
                   onClick={handleViewMaps}
-                  className="bg-transparent p-0 font-moulin text-xs uppercase tracking-wider text-[#AA391C] underline-offset-4 transition-opacity hover:opacity-70"
+                  className="bg-transparent p-0 font-moulin text-xs uppercase tracking-wider text-[#C13122] underline-offset-4 transition-opacity hover:opacity-70"
                 >
                   View Maps
                 </button>
               </div>
             </div>
           </div>
+
+          {/* Mobile bottom divider line aligned with px-7 */}
+          <div className="mt-20 h-[0.5px] w-full bg-[#AA391C] md:hidden" />
         </section>
       </div>
 
-      {/* DESKTOP TO THE SUN AND SNOW SECTION */}
-      <section className="hidden w-full bg-[#F8F1E7] md:block min-[840px]:px-20 min-[840px]:pt-20 min-[840px]:pb-16 xl:px-22 2xl:px-29 2xl:pt-24 2xl:pb-20">
-        <div className="grid w-full grid-cols-1 items-start gap-4 md:grid-cols-2 md:gap-12 2xl:gap-16 min-[1920px]:gap-20">
-          <h2 className="font-moulin text-[28px] font-medium leading-[120%] text-[#555] md:text-[32px] md:leading-[150%] 2xl:text-[36px] min-[1920px]:text-[40px]">
-            To The Sun and Snow
-          </h2>
+{/* DESKTOP TO THE SUN AND SNOW SECTION */}
+<section className="hidden w-full bg-[#F8F1E7] md:block md:px-16 md:pt-20 md:pb-16 2xl:px-24 2xl:pt-24 2xl:pb-20 min-[1920px]:px-32">
+  <div className="grid w-full grid-cols-1 items-start gap-4 md:grid-cols-2 md:gap-12 2xl:gap-16 min-[1920px]:gap-20">
+    <h2 className="font-moulin text-[28px] font-medium leading-[120%] text-[#555] md:translate-x-8 md:text-[32px] md:leading-[150%] 2xl:text-[36px] min-[1920px]:translate-x-12 min-[1920px]:text-[40px]">
+      To The Sun and Snow
+    </h2>
 
-          <div className="w-full">
-            <div className="w-full space-y-1 font-neptune text-[15px] leading-[150%] tracking-wide text-[#555] md:text-[14px] 2xl:text-[17px] min-[1920px]:text-lg">
-              <p>
-                Fly into Leh Airport (IXU), Ladakh, the closest airport to Chigdil. From Leh, the property is approximately a 60-minute scenic drive away.
-              </p>
-              <p>– From Delhi ~ 1.5 hours by flight</p>
-              <p>– From Chandigarh ~ 1 hour by flight</p>
-              <p>– From Manali ~ 16 hours by road</p>
-            </div>
+    <div className="w-full">
+      <div className="w-full space-y-1 font-neptune text-[15px] leading-[150%] tracking-wide text-[#555] md:text-[14px] 2xl:text-[17px] min-[1920px]:text-lg">
+        <p>
+          Fly into Leh Airport (IXU), Ladakh, the closest airport to Chigdil. From Leh, the property is approximately a 60-minute scenic drive away.
+        </p>
+        <p>– From Delhi ~ 1.5 hours by flight</p>
+        <p>– From Chandigarh ~ 1 hour by flight</p>
+        <p>– From Manali ~ 16 hours by road</p>
+      </div>
 
-            <div className="mt-1">
-              <button
-                type="button"
-                onClick={handleViewMaps}
-                className="bg-transparent p-0 font-moulin text-xs uppercase tracking-wider text-[#AA391C] underline-offset-4 transition-opacity hover:opacity-70"
-              >
-                View Maps
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
+      <div className="mt-4">
+        <button
+          type="button"
+          onClick={handleViewMaps}
+          className="bg-transparent p-0 font-moulin text-xs uppercase tracking-wider text-[#AA391C] underline-offset-4 transition-opacity hover:opacity-70"
+        >
+          View Maps
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
 
       {/* DESKTOP SUN AND SNOW FULL-WIDTH IMAGE */}
       <section className="relative hidden w-full overflow-hidden bg-[#F8F1E7] md:block">
@@ -1282,8 +1285,9 @@ export default function BookingPage() {
           alt="To The Sun and Snow"
           className="h-full w-full object-cover object-center"
         />
+        {/* Mobile bottom divider line aligned with px-7 */}
+          <div className="mt-20 h-[1px] w-full bg-[#AA391C] md:hidden" />
       </section>
-      <div className="mx-auto mt-16 h-[0.5px] mb-4 w-full max-w-[377px] bg-[#AA391C] sm:max-w-none md:hidden"></div>
     </main>
   );
 }
