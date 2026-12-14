@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const navLinks = [
   { label: "Comfort", href: "/comfort" },
@@ -22,8 +22,23 @@ export default function Navbar() {
   const textColor = isDarkPage ? "text-[#272727]" : "text-[#F8F1E7]";
   const mobileHeaderTextColor = menuOpen ? "text-[#272727]" : textColor;
 
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [menuOpen]);
+
   return (
-    <header className="absolute top-0 left-0 z-50 w-full bg-transparent">
+    <header
+      className={`${
+        menuOpen ? "fixed" : "absolute"
+      } top-0 left-0 z-50 w-full bg-transparent`}
+    >
       <nav className="relative z-50 flex min-h-[100px] w-full items-center justify-between px-5 sm:px-22 min-[840px]:grid min-[840px]:grid-cols-12 min-[840px]:px-20 xl:px-22 2xl:px-29">
         {/* Logo + Brand */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 min-[840px]:col-span-4">
@@ -46,18 +61,20 @@ export default function Navbar() {
 
           {/* Brand Name */}
           <div
-            className={`-translate-y-7 flex h-[20px] w-[205px] shrink-0 items-center gap-1 whitespace-nowrap min-[840px]:h-auto min-[840px]:w-auto min-[840px]:-translate-y-12 ${mobileHeaderTextColor}`}
+            className={`-translate-y-7 flex shrink-0 flex-col items-start gap-0.5 whitespace-nowrap min-[840px]:h-auto min-[840px]:w-auto min-[840px]:flex-row min-[840px]:items-center min-[840px]:gap-1 min-[840px]:-translate-y-12 ${mobileHeaderTextColor}`}
           >
-            <span className="font-moulin text-[13px] font-medium leading-none min-[840px]:text-[16px]">
-              ChigDil
-            </span>
+            <div className="flex items-center gap-1">
+              <span className="font-moulin text-[13px] font-medium leading-none min-[840px]:text-[16px]">
+                ChigDil
+              </span>
 
-            <span
-              aria-hidden="true"
-              className="font-moulin -translate-y-0.5 text-[6px] leading-none min-[840px]:-translate-y-1 min-[840px]:text-[7px]"
-            >
-              ◆
-            </span>
+              <span
+                aria-hidden="true"
+                className="hidden font-moulin -translate-y-0.5 text-[6px] leading-none min-[840px]:inline-block min-[840px]:-translate-y-1 min-[840px]:text-[7px]"
+              >
+                ◆
+              </span>
+            </div>
 
             <span className="font-moulin text-[13px] font-normal leading-none min-[840px]:text-[16px]">
               Rumbak Homestays
@@ -102,7 +119,7 @@ export default function Navbar() {
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
-          className={`-translate-y-7 flex h-10 w-10 shrink-0 items-center justify-center text-4xl font-light leading-none min-[840px]:col-span-8 min-[840px]:justify-self-end min-[840px]:-translate-y-12 min-[961px]:hidden ${mobileHeaderTextColor}`}
+          className={`-translate-y-7 flex h-10 w-10 shrink-0 items-center justify-center text-6xl font-light leading-none min-[840px]:col-span-8 min-[840px]:justify-self-end min-[840px]:-translate-y-12 min-[961px]:hidden ${mobileHeaderTextColor}`}
         >
           {menuOpen ? "×" : "+"}
         </button>
@@ -126,7 +143,7 @@ export default function Navbar() {
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
                 aria-current={isActive ? "page" : undefined}
-                className={`w-full border-b-2 border-[#AA391C] py-4 font-neptune text-[24px] ${
+                className={`w-full border-b-1 border-[#AA391C] py-4 font-neptune text-[24px] ${
                   isActive ? "font-bold" : "font-normal"
                 }`}
               >
@@ -139,7 +156,7 @@ export default function Navbar() {
             href="/booking"
             onClick={() => setMenuOpen(false)}
             aria-current={pathname === "/booking" ? "page" : undefined}
-            className={`w-full border-b-2 border-[#AA391C] py-4 font-neptune text-[24px] ${
+            className={`w-full border-b-1 border-[#AA391C] py-4 font-neptune text-[24px] ${
               pathname === "/booking" ? "font-bold" : "font-normal"
             }`}
           >

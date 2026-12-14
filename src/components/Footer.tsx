@@ -82,7 +82,7 @@ export default function Footer() {
 
           {/* WhatsApp, Instagram & Copyright */}
           <div className="max-md:mt-14 max-md:flex max-md:w-full max-md:items-end max-md:justify-between md:absolute md:right-16 md:top-[72%] md:flex md:w-[266.48px] md:items-end md:justify-between 2xl:right-24 min-[1920px]:right-32">
-            <div className="flex items-end gap-5 2xl:gap-8 min-[1920px]:gap-10">
+            <div className="flex items-end gap-3 2xl:gap-8 min-[1920px]:gap-8">
               <a
                 href="https://wa.me/919469451132"
                 target="_blank"
@@ -126,7 +126,7 @@ export default function Footer() {
 
         {/* BOTTOM ILLUSTRATIONS */}
         <div className="max-md:mt-10 max-md:flex max-md:w-full max-md:flex-row-reverse max-md:items-end max-md:justify-between max-md:px-6">
-          <div className="max-md:w-[92px] max-md:shrink-0 max-md:translate-x-4 md:absolute md:bottom-0 md:left-[4.5%] md:w-[110px] 2xl:w-[125px] min-[1920px]:w-[145px]">
+          <div className="max-md:w-[150px] max-md:shrink-0 max-md:translate-x-4 md:absolute md:bottom-0 md:left-[4.5%] md:w-[110px] 2xl:w-[125px] min-[1920px]:w-[145px]">
             <Image
               src="/assets/footer/flower.png"
               alt="Flower"

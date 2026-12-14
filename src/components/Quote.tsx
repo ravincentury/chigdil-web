@@ -16,9 +16,9 @@ export default function Quote() {
             <span className="block md:inline"> unique traditions.”</span>
           </p>
 
-          <p className="mt-[8px] font-neptune text-[12px] leading-[140%] text-[#555] sm:text-[13px] md:mt-1.5 md:text-sm 2xl:text-base min-[1920px]:text-lg">
-            — Tsering Motup Siddho
-          </p>
+         <p className="mt-[8px] text-right font-neptune text-[12px] leading-[140%] text-[#555] sm:text-[13px] md:mt-1.5 md:text-left md:text-sm 2xl:text-base min-[1920px]:text-lg">
+  — Tsering Motup Siddho
+</p>
         </div>
 
         {/* Book Your Stay */}

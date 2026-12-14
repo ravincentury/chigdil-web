@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import CardSlider from "@/components/Cardslider";
 
+const MOBILE_MAX_INDICATORS = 4;
+
 const craftLines = [
   "Enjoy Ladakhi mak- mak (similar to momo) and paba, a multi-grain doughy",
   "bread served with thangthur, yogurt made from caper shoots. Savor hand-",
@@ -44,6 +46,13 @@ const slides = [
     mobileImage: "/assets/craft/craft4-mobile.png",
     title: "",
   },
+];
+
+const heritageDesktopSlides = [
+  { image: "/assets/craft/chhali.jpg", alt: "Chhali slide 1" },
+  { image: "/assets/craft/craft2.png", alt: "Chhali slide 2" },
+  { image: "/assets/craft/craft3.png", alt: "Chhali slide 3" },
+  { image: "/assets/craft/craft4.png", alt: "Chhali slide 4" },
 ];
 
 const heritageMobileSlides = [
@@ -90,18 +99,40 @@ function getResponsivePaddingLeft(width: number): number {
   if (width >= 1280) return 96;
   if (width >= 1024) return 96;
   if (width >= 768) return 96;
-  return 24;
+
+  const cardWidth = Math.min(377, width - 56);
+  return Math.max(28, Math.round((width - cardWidth) / 2));
 }
 
 export default function CraftPage() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [activeCardIndex, setActiveCardIndex] = useState(0);
   const [activeHeritageSlide, setActiveHeritageSlide] = useState(0);
+  const [activeDesktopHeritageSlide, setActiveDesktopHeritageSlide] = useState(0);
   const [paddingLeftPx, setPaddingLeftPx] = useState<number>(96);
   const mobileSliderRef = useRef<HTMLDivElement>(null);
 
-  const currentSlide = slides[activeSlide];
-  const currentHeritageSlide = heritageMobileSlides[activeHeritageSlide];
+  const currentSlide = slides[activeSlide % slides.length];
+  const currentHeritageSlide =
+    heritageMobileSlides[activeHeritageSlide % heritageMobileSlides.length];
+  const currentDesktopHeritageSlide =
+    heritageDesktopSlides[
+      activeDesktopHeritageSlide % heritageDesktopSlides.length
+    ];
+
+  const totalCraftCards = craftCards.length;
+  const mobileIndicatorCount = Math.min(totalCraftCards, MOBILE_MAX_INDICATORS);
+  const maxCraftCardIndex = Math.max(totalCraftCards - 1, 1);
+
+  const activeMobileDotIndex =
+    totalCraftCards <= mobileIndicatorCount
+      ? activeCardIndex
+      : Math.min(
+          mobileIndicatorCount - 1,
+          Math.round(
+            (activeCardIndex / maxCraftCardIndex) * (mobileIndicatorCount - 1)
+          )
+        );
 
   useEffect(() => {
     const handleResize = () => {
@@ -128,17 +159,32 @@ export default function CraftPage() {
     const item = container.children[clampedIndex] as HTMLElement | undefined;
     if (!item) return;
 
-    const targetLeft =
+    const itemCenter =
       item.getBoundingClientRect().left -
       container.getBoundingClientRect().left +
-      container.scrollLeft -
-      paddingLeftPx;
+      container.scrollLeft +
+      item.offsetWidth / 2;
+
+    const targetLeft = itemCenter - container.clientWidth / 2;
 
     container.scrollTo({
       left: Math.max(0, targetLeft),
       behavior: "smooth",
     });
     setActiveCardIndex(clampedIndex);
+  };
+
+  const handleMobileDotClick = (dotIndex: number) => {
+    const targetCardIndex =
+      totalCraftCards <= mobileIndicatorCount
+        ? dotIndex
+        : mobileIndicatorCount === 1
+          ? 0
+          : Math.round(
+              (dotIndex / (mobileIndicatorCount - 1)) * (totalCraftCards - 1)
+            );
+
+    scrollToMobileCard(targetCardIndex);
   };
 
   const handleMobileCardPrev = () => {
@@ -158,6 +204,18 @@ export default function CraftPage() {
   const nextHeritageSlide = () => {
     setActiveHeritageSlide((prev) =>
       prev === heritageMobileSlides.length - 1 ? 0 : prev + 1
+    );
+  };
+
+  const previousDesktopHeritageSlide = () => {
+    setActiveDesktopHeritageSlide((prev) =>
+      prev === 0 ? heritageDesktopSlides.length - 1 : prev - 1
+    );
+  };
+
+  const nextDesktopHeritageSlide = () => {
+    setActiveDesktopHeritageSlide((prev) =>
+      prev === heritageDesktopSlides.length - 1 ? 0 : prev + 1
     );
   };
 
@@ -235,7 +293,7 @@ export default function CraftPage() {
               <div className="mt-10 flex items-center gap-2.5 2xl:mt-12 min-[1920px]:mt-14">
                 {slides.map((slide, index) => (
                   <button
-                    key={slide.image}
+                    key={`desktop-slide-${index}`}
                     type="button"
                     onClick={() => setActiveSlide(index)}
                     aria-label={`Go to slide ${index + 1}`}
@@ -254,66 +312,72 @@ export default function CraftPage() {
       <section className="w-full bg-[#F8F1E7] md:hidden">
         <div className="relative w-full overflow-hidden">
           <img
-            key={currentSlide.mobileImage || currentSlide.image}
+            key={`mobile-hero-img-${activeSlide}`}
             src={currentSlide.mobileImage || currentSlide.image}
             alt={currentSlide.title || "Craft slide"}
-            className="h-auto w-full object-cover object-center"
+            className="block h-auto w-full object-cover object-center"
           />
         </div>
 
-        <div className="w-full px-6 pb-8 pt-6 text-left">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              {slides.map((slide, index) => (
-                <button
-                  key={slide.image}
-                  type="button"
-                  onClick={() => setActiveSlide(index)}
-                  aria-label={`Go to slide ${index + 1}`}
-                  className={`h-2 w-2 rotate-45 ${
-                    activeSlide === index ? "bg-[#AA391C]" : "bg-[#AA391C]/50"
+        {/* Dots & Arrows — px-7 alignment */}
+        <div className="mt-6 flex w-full items-center justify-between px-7">
+          <div className="flex items-center gap-2">
+            {slides.map((slide, index) => (
+              <button
+                key={`mobile-slide-${index}`}
+                type="button"
+                onClick={() => setActiveSlide(index)}
+                aria-label={`Go to slide ${index + 1}`}
+                aria-current={activeSlide === index ? "step" : undefined}
+                className="flex h-3 w-3 items-center justify-center"
+              >
+                <span
+                  className={`h-2 w-2 rotate-45 transition-all duration-300 ${
+                    activeSlide === index ? "bg-[#AA391C]" : "bg-[#D9D9D9]/70"
                   }`}
                 />
-              ))}
-            </div>
-
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={previousSlide}
-                aria-label="Previous slide"
-                className="flex h-8 w-8 items-center justify-center"
-              >
-                <Image
-                  src="/assets/buttons/left-arrow.svg"
-                  alt="Previous Arrow"
-                  width={48}
-                  height={48}
-                  unoptimized
-                  className="h-6 w-6 object-contain"
-                />
               </button>
-
-              <button
-                type="button"
-                onClick={nextSlide}
-                aria-label="Next slide"
-                className="flex h-8 w-8 items-center justify-center"
-              >
-                <Image
-                  src="/assets/buttons/right-arrow.svg"
-                  alt="Next Arrow"
-                  width={48}
-                  height={48}
-                  unoptimized
-                  className="h-6 w-6 object-contain"
-                />
-              </button>
-            </div>
+            ))}
           </div>
 
-          <h1 className="mt-10 font-moulin text-[28px] font-medium leading-[120%] text-[#555555]">
-            {currentSlide.title}
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={previousSlide}
+              aria-label="Previous slide"
+              className="flex h-8 w-8 items-center justify-center"
+            >
+              <Image
+                src="/assets/buttons/left-arrow.svg"
+                alt="Previous Arrow"
+                width={48}
+                height={48}
+                unoptimized
+                className="h-6 w-6 object-contain"
+              />
+            </button>
+
+            <button
+              type="button"
+              onClick={nextSlide}
+              aria-label="Next slide"
+              className="flex h-8 w-8 items-center justify-center"
+            >
+              <Image
+                src="/assets/buttons/right-arrow.svg"
+                alt="Next Arrow"
+                width={48}
+                height={48}
+                unoptimized
+                className="h-6 w-6 object-contain"
+              />
+            </button>
+          </div>
+        </div>
+
+        <div className="w-full px-7 pb-8 pt-8 text-left">
+          <h1 className="max-w-[260px] font-moulin text-[28px] font-medium leading-[120%] text-[#555555]">
+            {currentSlide.title || "Ancient Futures"}
           </h1>
 
           <p className="mt-3 font-neptune text-[15px] leading-[1.6] text-[#555555]">
@@ -326,14 +390,13 @@ export default function CraftPage() {
         </div>
       </section>
 
-      {/* CONNECT + CARDS WRAPPER (Mobile: Cards first, Desktop: Text first) */}
+      {/* MOTIFS, METAPHORS, MYTHOLOGY + CARDS WRAPPER (Mobile: Cards first, Desktop: Text first) */}
       <div className="flex w-full flex-col bg-[#f8f1e7]">
-        {/* CONNECT TEXT SECTION */}
-        <section className="order-2 w-full px-6 pt-5 pb-12 md:order-1 md:px-16 md:pt-24 md:pb-12 2xl:px-24 2xl:pt-28 2xl:pb-14 min-[1920px]:px-32 min-[1920px]:pt-32 min-[1920px]:pb-16">
+        {/* MOTIFS TEXT SECTION */}
+        <section className="order-2 w-full px-7 pt-5 pb-12 md:order-1 md:px-16 md:pt-24 md:pb-12 2xl:px-24 2xl:pt-28 2xl:pb-14 min-[1920px]:px-32 min-[1920px]:pt-32 min-[1920px]:pb-16">
           <div className="grid w-full grid-cols-1 items-start gap-3 md:grid-cols-2 md:gap-12 2xl:gap-16 min-[1920px]:gap-20">
             <h2 className="font-moulin text-[28px] font-medium leading-[120%] text-[#555555] md:translate-x-8 md:text-[32px] md:leading-[150%] 2xl:text-[36px] min-[1920px]:translate-x-12 min-[1920px]:text-[40px]">
-              <span className="block md:inline">Motifs, Metaphors, Mythology</span>{" "}
-              {/* <span className="block md:inline">Legends</span> */}
+              <span className="block md:inline">Motifs, Metaphors, Mythology</span>
             </h2>
 
             <p className="font-neptune text-[16px] leading-[150%] tracking-wide text-[#555555] 2xl:text-[17px] min-[1920px]:text-lg">
@@ -350,81 +413,81 @@ export default function CraftPage() {
             activeIndex={activeCardIndex}
             onActiveIndexChange={setActiveCardIndex}
             arrowClassName="md:translate-x-[6px]"
-            itemClassName="w-[min(330px,calc(100vw-56px))] shrink-0 md:w-[calc((50vw-136px)/2)] 2xl:w-[calc((50vw-160px)/2)] min-[1920px]:w-[calc((50vw-200px)/2)]"
+            itemClassName="w-[min(377px,calc(100vw-56px))] shrink-0 md:w-[calc((50vw-136px)/2)] 2xl:w-[calc((50vw-160px)/2)] min-[1920px]:w-[calc((50vw-200px)/2)]"
           >
             {craftCards.map((card) => (
               <div
                 key={card.id}
-                className="relative aspect-[268/426] w-full overflow-hidden"
+                className="relative w-full overflow-hidden md:aspect-[268/426]"
               >
                 <img
                   src={card.image}
                   alt={card.name}
-                  className="h-full w-full object-cover"
+                  className="h-auto w-full object-contain md:h-full md:object-cover"
                 />
               </div>
             ))}
           </CardSlider>
 
-          {/* Mobile Diamond Indicators + Arrows aligned with page px-6 */}
-          <div className="mt-5 px-6 md:hidden">
-            <div className="flex w-full items-center justify-between">
-              <div className="flex items-center gap-1">
-                {craftCards.map((card, index) => (
+          {/* Mobile Diamond Indicators (Max 4) + Arrows — aligned with px-7 */}
+          <div className="mt-6 flex w-full items-center justify-between px-7 md:hidden">
+            <div className="flex items-center gap-2">
+              {Array.from({ length: mobileIndicatorCount }).map((_, index) => {
+                const isActive = activeMobileDotIndex === index;
+
+                return (
                   <button
-                    key={card.id}
+                    key={`mobile-card-indicator-${index}`}
                     type="button"
-                    aria-label={`Go to card ${index + 1}`}
-                    aria-current={activeCardIndex === index ? "step" : undefined}
-                    onClick={() => scrollToMobileCard(index)}
+                    aria-label={`Go to card section ${index + 1}`}
+                    aria-current={isActive ? "step" : undefined}
+                    onClick={() => handleMobileDotClick(index)}
                     className="flex h-3 w-3 items-center justify-center"
                   >
                     <span
-                      className={`h-1.5 w-1.5 rotate-45 border border-[#aa391c] transition-all duration-300 ${
-                        activeCardIndex === index
-                          ? "bg-[#aa391c] opacity-100"
-                          : "bg-transparent opacity-50"
+                      className={`h-2 w-2 rotate-45 transition-all duration-300 ${
+                        isActive ? "bg-[#aa391c]" : "bg-[#D9D9D9]/70"
                       }`}
                     />
                   </button>
-                ))}
-              </div>
+                );
+              })}
+            </div>
 
-              <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={handleMobileCardPrev}
-                  disabled={activeCardIndex === 0}
-                  aria-label="Previous card"
-                  className="flex h-8 w-8 items-center justify-center"
-                >
-                  <Image
-                    src="/assets/buttons/left-arrow.svg"
-                    alt="Previous Arrow"
-                    width={48}
-                    height={48}
-                    unoptimized
-                    className="h-6 w-6 object-contain"
-                  />
-                </button>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={handleMobileCardPrev}
+                disabled={activeCardIndex === 0}
+                aria-label="Previous card"
+                className="flex h-8 w-8 items-center justify-center"
+              >
+                <Image
+                  src="/assets/buttons/left-arrow.svg"
+                  alt="Previous Arrow"
+                  width={48}
+                  height={48}
+                  unoptimized
+                  className="h-6 w-6 object-contain"
+                />
+              </button>
 
-                <button
-                  type="button"
-                  onClick={handleMobileCardNext}
-                  disabled={activeCardIndex === craftCards.length - 1}
-                  aria-label="Next card"
-                  className="flex h-8 w-8 items-center justify-center"
-                >
-                  <Image
-                    src="/assets/buttons/right-arrow.svg"
-                    alt="Next Arrow"
-                    width={48}
-                    height={48}
-                    unoptimized
-                    className="h-6 w-6 object-contain"
-                  />
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={handleMobileCardNext}
+                disabled={activeCardIndex === craftCards.length - 1}
+                aria-label="Next card"
+                className="flex h-8 w-8 items-center justify-center"
+              >
+                <Image
+                  src="/assets/buttons/right-arrow.svg"
+                  alt="Next Arrow"
+                  width={48}
+                  height={48}
+                  unoptimized
+                  className="h-6 w-6 object-contain"
+                />
+              </button>
             </div>
           </div>
         </section>
@@ -434,17 +497,19 @@ export default function CraftPage() {
       <section className="w-full bg-[#f8f1e7] pt-6 md:hidden">
         <div className="relative w-full overflow-hidden">
           <img
+            key={`mobile-heritage-img-${activeHeritageSlide}`}
             src={currentHeritageSlide.image}
             alt={currentHeritageSlide.alt}
-            className="h-auto w-full object-cover"
+            className="block h-auto w-full object-cover"
           />
         </div>
 
-        <div className="mt-5 flex w-full items-center justify-between px-6">
-          <div className="flex items-center gap-1">
+        {/* Dots & Arrows — px-7 alignment */}
+        <div className="mt-6 flex w-full items-center justify-between px-7">
+          <div className="flex items-center gap-2">
             {heritageMobileSlides.map((slide, index) => (
               <button
-                key={slide.image}
+                key={`mobile-heritage-${index}`}
                 type="button"
                 aria-label={`Go to heritage slide ${index + 1}`}
                 aria-current={activeHeritageSlide === index ? "step" : undefined}
@@ -452,17 +517,17 @@ export default function CraftPage() {
                 className="flex h-3 w-3 items-center justify-center"
               >
                 <span
-                  className={`h-1.5 w-1.5 rotate-45 border border-[#aa391c] transition-all duration-300 ${
+                  className={`h-2 w-2 rotate-45 transition-all duration-300 ${
                     activeHeritageSlide === index
-                      ? "bg-[#aa391c] opacity-100"
-                      : "bg-transparent opacity-50"
+                      ? "bg-[#aa391c]"
+                      : "bg-[#D9D9D9]/70"
                   }`}
                 />
               </button>
             ))}
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={previousHeritageSlide}
@@ -498,12 +563,11 @@ export default function CraftPage() {
         </div>
       </section>
 
-      {/* A RENEWED LIVING HERITAGE SECTION */}
-      <section className="w-full bg-[#f8f1e7] px-6 pt-[40px] pb-12 md:px-16 md:py-10 2xl:px-24 2xl:py-16 min-[1920px]:px-32 min-[1920px]:py-20">
+      {/* MAKE YOUR OWN CHHALI SECTION */}
+      <section className="w-full bg-[#f8f1e7] px-7 pt-[40px] pb-6 md:px-16 md:py-10 2xl:px-24 2xl:py-16 min-[1920px]:px-32 min-[1920px]:py-20">
         <div className="grid w-full grid-cols-1 items-start gap-[12px] md:grid-cols-2 md:gap-12 2xl:gap-16 min-[1920px]:gap-20">
           <h2 className="font-moulin text-[32px] font-medium leading-[1.15] tracking-tight text-[#555555] md:translate-x-8 2xl:text-[36px] min-[1920px]:translate-x-12 min-[1920px]:text-[40px]">
             <span className="block md:inline">Make Your Own Chhali</span>
-            {/* <span className="block md:inline"> Heritage</span> */}
           </h2>
 
           <p className="font-neptune text-[16px] leading-[150%] tracking-wide text-[#555555] 2xl:text-[17px] min-[1920px]:text-lg">
@@ -511,19 +575,20 @@ export default function CraftPage() {
           </p>
         </div>
 
-        <div className="mt-16 h-[1.5px] w-full bg-[#AA391C] md:hidden" />
+        <div className="mt-14 h-[0.5px] w-full bg-[#AA391C] md:hidden" />
       </section>
 
-      {/* FULL WIDTH HALL IMAGE (Same as Craft background img setup) */}
+      {/* FULL WIDTH CHHALI IMAGE */}
       <section className="relative hidden w-full overflow-hidden md:block">
         <img
-          src="/assets/craft/chhali.jpg"
-          alt="night image"
+          src={currentDesktopHeritageSlide.image}
+          alt={currentDesktopHeritageSlide.alt}
           className="h-full w-full object-cover object-center"
         />
 
         <button
           type="button"
+          onClick={previousDesktopHeritageSlide}
           aria-label="Previous"
           className="absolute left-8 top-1/2 z-10 -translate-y-1/2 2xl:left-12"
         >
@@ -539,6 +604,7 @@ export default function CraftPage() {
 
         <button
           type="button"
+          onClick={nextDesktopHeritageSlide}
           aria-label="Next"
           className="absolute right-8 top-1/2 z-10 -translate-y-1/2 2xl:right-12"
         >

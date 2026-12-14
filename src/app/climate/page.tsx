@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import CardSlider from "@/components/Cardslider";
 
+const MOBILE_MAX_INDICATORS = 4;
+
 const climateLines = [
   "A window into a way of life where human and more-than-human worlds",
   "coexist, responsibility is shared while relieving individual burden, and",
@@ -20,19 +22,26 @@ const slides = [
   },
   {
     image: "/assets/comfort/comfort2.png",
-    mobileImage: "/assets/comfort/comfort2-mobile.png",
+    mobileImage: "/assets/climate/comfort-mb.jpg",
     title: "",
   },
   {
     image: "/assets/comfort/comfort3.png",
-    mobileImage: "/assets/comfort/comfort3-mobile.png",
+    mobileImage: "/assets/climate/climatr.jpg",
     title: "",
   },
   {
     image: "/assets/comfort/comfort4.png",
-    mobileImage: "/assets/comfort/comfort4-mobile.png",
+    mobileImage: "/assets/climate/climate-mb.png",
     title: "",
   },
+];
+
+const nightViewDesktopSlides = [
+  { image: "/assets/climate/night-view.jpg", alt: "Night view slide 1" },
+  { image: "/assets/comfort/comfort2.png", alt: "Night view slide 2" },
+  { image: "/assets/comfort/comfort3.png", alt: "Night view slide 3" },
+  { image: "/assets/comfort/comfort4.png", alt: "Night view slide 4" },
 ];
 
 const nightViewMobileSlides = [
@@ -65,19 +74,37 @@ function getResponsivePaddingLeft(width: number): number {
   if (width >= 1024) return 96;
   if (width >= 768) return 96;
 
-  const cardWidth = Math.min(377, width - 48);
-  return Math.max(24, Math.round((width - cardWidth) / 2));
+  const cardWidth = Math.min(377, width - 56);
+  return Math.max(28, Math.round((width - cardWidth) / 2));
 }
 
 export default function ClimatePage() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [activeCardIndex, setActiveCardIndex] = useState(0);
   const [activeNightSlide, setActiveNightSlide] = useState(0);
+  const [activeDesktopNightSlide, setActiveDesktopNightSlide] = useState(0);
   const [paddingLeftPx, setPaddingLeftPx] = useState<number>(96);
   const mobileSliderRef = useRef<HTMLDivElement>(null);
 
-  const currentSlide = slides[activeSlide];
-  const currentNightSlide = nightViewMobileSlides[activeNightSlide];
+  const currentSlide = slides[activeSlide % slides.length];
+  const currentNightSlide =
+    nightViewMobileSlides[activeNightSlide % nightViewMobileSlides.length];
+  const currentDesktopNightSlide =
+    nightViewDesktopSlides[activeDesktopNightSlide % nightViewDesktopSlides.length];
+
+  const totalClimateCards = climateCards.length;
+  const mobileIndicatorCount = Math.min(totalClimateCards, MOBILE_MAX_INDICATORS);
+  const maxClimateCardIndex = Math.max(totalClimateCards - 1, 1);
+
+  const activeMobileDotIndex =
+    totalClimateCards <= mobileIndicatorCount
+      ? activeCardIndex
+      : Math.min(
+          mobileIndicatorCount - 1,
+          Math.round(
+            (activeCardIndex / maxClimateCardIndex) * (mobileIndicatorCount - 1)
+          )
+        );
 
   useEffect(() => {
     const handleResize = () => {
@@ -119,6 +146,19 @@ export default function ClimatePage() {
     setActiveCardIndex(clampedIndex);
   };
 
+  const handleMobileDotClick = (dotIndex: number) => {
+    const targetCardIndex =
+      totalClimateCards <= mobileIndicatorCount
+        ? dotIndex
+        : mobileIndicatorCount === 1
+          ? 0
+          : Math.round(
+              (dotIndex / (mobileIndicatorCount - 1)) * (totalClimateCards - 1)
+            );
+
+    scrollToMobileCard(targetCardIndex);
+  };
+
   const handleMobileCardPrev = () => {
     scrollToMobileCard(activeCardIndex - 1);
   };
@@ -136,6 +176,18 @@ export default function ClimatePage() {
   const nextNightSlide = () => {
     setActiveNightSlide((prev) =>
       prev === nightViewMobileSlides.length - 1 ? 0 : prev + 1
+    );
+  };
+
+  const previousDesktopNightSlide = () => {
+    setActiveDesktopNightSlide((prev) =>
+      prev === 0 ? nightViewDesktopSlides.length - 1 : prev - 1
+    );
+  };
+
+  const nextDesktopNightSlide = () => {
+    setActiveDesktopNightSlide((prev) =>
+      prev === nightViewDesktopSlides.length - 1 ? 0 : prev + 1
     );
   };
 
@@ -214,7 +266,7 @@ export default function ClimatePage() {
               <div className="mt-10 flex items-center gap-2.5 2xl:mt-12 min-[1920px]:mt-14">
                 {slides.map((slide, index) => (
                   <button
-                    key={slide.image}
+                    key={`desktop-slide-${index}`}
                     type="button"
                     onClick={() => setActiveSlide(index)}
                     aria-label={`Go to slide ${index + 1}`}
@@ -233,65 +285,71 @@ export default function ClimatePage() {
       <section className="w-full bg-[#F8F1E7] md:hidden">
         <div className="relative w-full overflow-hidden">
           <img
-            key={currentSlide.mobileImage || currentSlide.image}
+            key={`mobile-hero-img-${activeSlide}`}
             src={currentSlide.mobileImage || currentSlide.image}
             alt={currentSlide.title || "Climate slide"}
-            className="h-auto w-full object-cover object-center"
+            className="block h-auto w-full object-cover object-center"
           />
         </div>
 
-        <div className="w-full px-6 pb-8 pt-6 text-left">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              {slides.map((slide, index) => (
-                <button
-                  key={slide.image}
-                  type="button"
-                  onClick={() => setActiveSlide(index)}
-                  aria-label={`Go to slide ${index + 1}`}
-                  className={`h-2 w-2 rotate-45 ${
-                    activeSlide === index ? "bg-[#AA391C]" : "bg-[#AA391C]/50"
+        {/* Dots & Arrows — px-7 alignment */}
+        <div className="mt-6 flex w-full items-center justify-between px-7">
+          <div className="flex items-center gap-2">
+            {slides.map((slide, index) => (
+              <button
+                key={`mobile-slide-${index}`}
+                type="button"
+                onClick={() => setActiveSlide(index)}
+                aria-label={`Go to slide ${index + 1}`}
+                aria-current={activeSlide === index ? "step" : undefined}
+                className="flex h-3 w-3 items-center justify-center"
+              >
+                <span
+                  className={`h-2 w-2 rotate-45 transition-all duration-300 ${
+                    activeSlide === index ? "bg-[#AA391C]" : "bg-[#D9D9D9]/70"
                   }`}
                 />
-              ))}
-            </div>
-
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={previousSlide}
-                aria-label="Previous slide"
-                className="flex h-8 w-8 items-center justify-center"
-              >
-                <Image
-                  src="/assets/buttons/left-arrow.svg"
-                  alt="Previous Arrow"
-                  width={48}
-                  height={48}
-                  unoptimized
-                  className="h-6 w-6 object-contain"
-                />
               </button>
-
-              <button
-                type="button"
-                onClick={nextSlide}
-                aria-label="Next slide"
-                className="flex h-8 w-8 items-center justify-center"
-              >
-                <Image
-                  src="/assets/buttons/right-arrow.svg"
-                  alt="Next Arrow"
-                  width={48}
-                  height={48}
-                  unoptimized
-                  className="h-6 w-6 object-contain"
-                />
-              </button>
-            </div>
+            ))}
           </div>
 
-          <h1 className="mt-10 max-w-[260px] font-moulin text-[28px] font-medium leading-[120%] text-[#555555]">
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={previousSlide}
+              aria-label="Previous slide"
+              className="flex h-8 w-8 items-center justify-center"
+            >
+              <Image
+                src="/assets/buttons/left-arrow.svg"
+                alt="Previous Arrow"
+                width={48}
+                height={48}
+                unoptimized
+                className="h-6 w-6 object-contain"
+              />
+            </button>
+
+            <button
+              type="button"
+              onClick={nextSlide}
+              aria-label="Next slide"
+              className="flex h-8 w-8 items-center justify-center"
+            >
+              <Image
+                src="/assets/buttons/right-arrow.svg"
+                alt="Next Arrow"
+                width={48}
+                height={48}
+                unoptimized
+                className="h-6 w-6 object-contain"
+              />
+            </button>
+          </div>
+        </div>
+
+        <div className="w-full px-7 pb-8 pt-8 text-left">
+          <h1 className="max-w-[260px] font-moulin text-[28px] font-medium leading-[120%] text-[#555555]">
             {currentSlide.title}
           </h1>
 
@@ -304,7 +362,7 @@ export default function ClimatePage() {
       {/* REWILD + CARDS WRAPPER (Mobile: Cards first, Desktop: Text first) */}
       <div className="flex w-full flex-col bg-[#f8f1e7]">
         {/* REWILD TEXT SECTION */}
-        <section className="order-2 w-full px-6 pt-5 pb-12 md:order-1 md:px-16 md:pt-24 md:pb-12 2xl:px-24 2xl:pt-28 2xl:pb-14 min-[1920px]:px-32 min-[1920px]:pt-32 min-[1920px]:pb-16">
+        <section className="order-2 w-full px-7 pt-5 pb-12 md:order-1 md:px-16 md:pt-24 md:pb-12 2xl:px-24 2xl:pt-28 2xl:pb-14 min-[1920px]:px-32 min-[1920px]:pt-32 min-[1920px]:pb-16">
           <div className="grid w-full grid-cols-1 items-start gap-3 md:grid-cols-2 md:gap-12 2xl:gap-16 min-[1920px]:gap-20">
             <h2 className="font-moulin text-[28px] font-medium leading-[120%] text-[#555555] md:translate-x-8 md:text-[32px] md:leading-[150%] 2xl:text-[36px] min-[1920px]:translate-x-12 min-[1920px]:text-[40px]">
               <span className="block md:inline">Rewild</span>
@@ -328,81 +386,81 @@ export default function ClimatePage() {
             activeIndex={activeCardIndex}
             onActiveIndexChange={setActiveCardIndex}
             arrowClassName="md:translate-x-[6px]"
-            itemClassName="w-[min(377px,calc(100vw-48px))] shrink-0 md:w-[calc((50vw-136px)/2)] 2xl:w-[calc((50vw-160px)/2)] min-[1920px]:w-[calc((50vw-200px)/2)]"
+            itemClassName="w-[min(377px,calc(100vw-56px))] shrink-0 md:w-[calc((50vw-136px)/2)] 2xl:w-[calc((50vw-160px)/2)] min-[1920px]:w-[calc((50vw-200px)/2)]"
           >
             {climateCards.map((card) => (
               <div
                 key={card.id}
-                className="relative aspect-[268/426] w-full overflow-hidden"
+                className="relative w-full overflow-hidden md:aspect-[268/426]"
               >
                 <img
                   src={card.image}
                   alt={card.name}
-                  className="h-full w-full object-cover"
+                  className="h-auto w-full object-contain md:h-full md:object-cover"
                 />
               </div>
             ))}
           </CardSlider>
 
-          {/* Mobile Diamond Indicators + Arrows aligned with card width */}
-          <div className="mt-5 md:hidden">
-            <div className="mx-auto flex w-[min(377px,calc(100vw-48px))] items-center justify-between">
-              <div className="flex items-center gap-1">
-                {climateCards.map((card, index) => (
+          {/* Mobile Diamond Indicators (Max 4) + Arrows — aligned with px-7 */}
+          <div className="mt-6 flex w-full items-center justify-between px-7 md:hidden">
+            <div className="flex items-center gap-2">
+              {Array.from({ length: mobileIndicatorCount }).map((_, index) => {
+                const isActive = activeMobileDotIndex === index;
+
+                return (
                   <button
-                    key={card.id}
+                    key={`mobile-card-indicator-${index}`}
                     type="button"
-                    aria-label={`Go to card ${index + 1}`}
-                    aria-current={activeCardIndex === index ? "step" : undefined}
-                    onClick={() => scrollToMobileCard(index)}
+                    aria-label={`Go to card section ${index + 1}`}
+                    aria-current={isActive ? "step" : undefined}
+                    onClick={() => handleMobileDotClick(index)}
                     className="flex h-3 w-3 items-center justify-center"
                   >
                     <span
-                      className={`h-1.5 w-1.5 rotate-45 border border-[#aa391c] transition-all duration-300 ${
-                        activeCardIndex === index
-                          ? "bg-[#aa391c] opacity-100"
-                          : "bg-transparent opacity-50"
+                      className={`h-2 w-2 rotate-45 transition-all duration-300 ${
+                        isActive ? "bg-[#aa391c]" : "bg-[#D9D9D9]/70"
                       }`}
                     />
                   </button>
-                ))}
-              </div>
+                );
+              })}
+            </div>
 
-              <div className="flex translate-x-[4px] items-center gap-3">
-                <button
-                  type="button"
-                  onClick={handleMobileCardPrev}
-                  disabled={activeCardIndex === 0}
-                  aria-label="Previous card"
-                  className="flex h-8 w-8 items-center justify-center"
-                >
-                  <Image
-                    src="/assets/buttons/left-arrow.svg"
-                    alt="Previous Arrow"
-                    width={48}
-                    height={48}
-                    unoptimized
-                    className="h-6 w-6 object-contain"
-                  />
-                </button>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={handleMobileCardPrev}
+                disabled={activeCardIndex === 0}
+                aria-label="Previous card"
+                className="flex h-8 w-8 items-center justify-center"
+              >
+                <Image
+                  src="/assets/buttons/left-arrow.svg"
+                  alt="Previous Arrow"
+                  width={48}
+                  height={48}
+                  unoptimized
+                  className="h-6 w-6 object-contain"
+                />
+              </button>
 
-                <button
-                  type="button"
-                  onClick={handleMobileCardNext}
-                  disabled={activeCardIndex === climateCards.length - 1}
-                  aria-label="Next card"
-                  className="flex h-8 w-8 items-center justify-center"
-                >
-                  <Image
-                    src="/assets/buttons/right-arrow.svg"
-                    alt="Next Arrow"
-                    width={48}
-                    height={48}
-                    unoptimized
-                    className="h-6 w-6 object-contain"
-                  />
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={handleMobileCardNext}
+                disabled={activeCardIndex === climateCards.length - 1}
+                aria-label="Next card"
+                className="flex h-8 w-8 items-center justify-center"
+              >
+                <Image
+                  src="/assets/buttons/right-arrow.svg"
+                  alt="Next Arrow"
+                  width={48}
+                  height={48}
+                  unoptimized
+                  className="h-6 w-6 object-contain"
+                />
+              </button>
             </div>
           </div>
         </section>
@@ -412,17 +470,19 @@ export default function ClimatePage() {
       <section className="w-full bg-[#f8f1e7] pt-6 md:hidden">
         <div className="relative w-full overflow-hidden">
           <img
+            key={`mobile-night-img-${activeNightSlide}`}
             src={currentNightSlide.image}
             alt={currentNightSlide.alt}
-            className="h-auto w-full object-cover"
+            className="block h-auto w-full object-cover"
           />
         </div>
 
-        <div className="mt-5 flex w-full items-center justify-between px-6">
-          <div className="flex items-center gap-1">
+        {/* Dots & Arrows — px-7 alignment */}
+        <div className="mt-6 flex w-full items-center justify-between px-7">
+          <div className="flex items-center gap-2">
             {nightViewMobileSlides.map((slide, index) => (
               <button
-                key={slide.image}
+                key={`mobile-night-${index}`}
                 type="button"
                 aria-label={`Go to night view slide ${index + 1}`}
                 aria-current={activeNightSlide === index ? "step" : undefined}
@@ -430,17 +490,17 @@ export default function ClimatePage() {
                 className="flex h-3 w-3 items-center justify-center"
               >
                 <span
-                  className={`h-1.5 w-1.5 rotate-45 border border-[#aa391c] transition-all duration-300 ${
+                  className={`h-2 w-2 rotate-45 transition-all duration-300 ${
                     activeNightSlide === index
-                      ? "bg-[#aa391c] opacity-100"
-                      : "bg-transparent opacity-50"
+                      ? "bg-[#aa391c]"
+                      : "bg-[#D9D9D9]/70"
                   }`}
                 />
               </button>
             ))}
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={previousNightSlide}
@@ -477,7 +537,7 @@ export default function ClimatePage() {
       </section>
 
       {/* COSMOS IN NATURAL DARKNESS SECTION */}
-      <section className="w-full bg-[#f8f1e7] px-6 pt-[40px] pb-12 md:px-16 md:py-10 2xl:px-24 2xl:py-16 min-[1920px]:px-32 min-[1920px]:py-20">
+      <section className="w-full bg-[#f8f1e7] px-7 pt-[40px] pb-6 md:px-16 md:py-10 2xl:px-24 2xl:py-16 min-[1920px]:px-32 min-[1920px]:py-20">
         <div className="grid w-full grid-cols-1 items-start gap-[12px] md:grid-cols-2 md:gap-12 2xl:gap-16 min-[1920px]:gap-20">
           <h2 className="font-moulin text-[32px] font-medium leading-[1.15] tracking-tight text-[#555555] md:translate-x-8 2xl:text-[36px] min-[1920px]:translate-x-12 min-[1920px]:text-[40px]">
             <span className="block md:inline">Cosmos in Natural Darkness</span>
@@ -488,19 +548,20 @@ export default function ClimatePage() {
           </p>
         </div>
 
-        <div className="mt-20 h-[1.5px] w-full bg-[#AA391C] md:hidden" />
+        <div className="mt-14 h-[0.5px] w-full bg-[#AA391C] md:hidden" />
       </section>
 
       {/* FULL WIDTH NIGHT VIEW IMAGE */}
       <section className="relative hidden w-full overflow-hidden md:block">
         <img
-          src="/assets/climate/night-view.jpg"
-          alt="night image"
+          src={currentDesktopNightSlide.image}
+          alt={currentDesktopNightSlide.alt}
           className="h-full w-full object-cover object-center"
         />
 
         <button
           type="button"
+          onClick={previousDesktopNightSlide}
           aria-label="Previous"
           className="absolute left-8 top-1/2 z-10 -translate-y-1/2 2xl:left-12"
         >
@@ -516,6 +577,7 @@ export default function ClimatePage() {
 
         <button
           type="button"
+          onClick={nextDesktopNightSlide}
           aria-label="Next"
           className="absolute right-8 top-1/2 z-10 -translate-y-1/2 2xl:right-12"
         >

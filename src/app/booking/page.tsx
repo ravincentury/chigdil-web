@@ -953,13 +953,31 @@ export default function BookingPage() {
         Booking Request
       </h2>
 
-      <ul className="mt-3 list-disc space-y-1.5 pl-3.5 font-neptune text-[12px] leading-[150%] text-[#555] sm:text-sm md:list-inside md:pl-0">
-        <li>An extra bed can be accommodated upon request.</li>
-        <li>
-          For booking from request updates, please check in advance.
-        </li>
-        <li>We are open from April to October beginning of April.</li>
-      </ul>
+      <ul className="mt-3 list-none space-y-1.5 pl-0 font-neptune text-[12px] leading-[150%] text-[#555] sm:text-sm">
+  <li className="flex items-start gap-2">
+    <span
+      aria-hidden="true"
+      className="mt-[6px] h-[2.45px] w-[2.45px] shrink-0 rotate-45 bg-[#555] sm:mt-[7px]"
+    />
+    <span>An extra bed can be accommodated upon request.</span>
+  </li>
+  <li className="flex items-start gap-2">
+    <span
+      aria-hidden="true"
+      className="mt-[6px] h-[2.45px] w-[2.45px] shrink-0 rotate-45 bg-[#555] sm:mt-[7px]"
+    />
+    <span>
+      For booking from request updates, please check in advance.
+    </span>
+  </li>
+  <li className="flex items-start gap-2">
+    <span
+      aria-hidden="true"
+      className="mt-[6px] h-[2.45px] w-[2.45px] shrink-0 rotate-45 bg-[#555] sm:mt-[7px]"
+    />
+    <span>We are open from April to October beginning of April.</span>
+  </li>
+</ul>
 
       <h3 className="mt-7 font-moulin text-[18px] font-medium text-[#555]">
         Your Stay Includes

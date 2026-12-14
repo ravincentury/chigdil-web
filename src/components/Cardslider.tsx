@@ -4,6 +4,8 @@ import { Children, useEffect, useRef, useState } from "react";
 import type { ReactNode, RefObject, WheelEvent } from "react";
 import Image from "next/image";
 
+const MAX_INDICATORS = 4;
+
 type CardCarouselProps = {
   children: ReactNode;
   itemClassName?: string;
@@ -31,6 +33,9 @@ export default function CardCarousel({
 
   const [internalActiveIndex, setInternalActiveIndex] = useState(0);
   const [arrowRight, setArrowRight] = useState<number | null>(null);
+  const [isMobile, setIsMobile] = useState<boolean>(() =>
+    typeof window !== "undefined" ? window.innerWidth < 768 : false
+  );
 
   const activeIndex = controlledActiveIndex ?? internalActiveIndex;
 
@@ -43,6 +48,26 @@ export default function CardCarousel({
 
   const cards = Children.toArray(children);
   const totalCards = cards.length;
+  const indicatorCount = Math.min(totalCards, MAX_INDICATORS);
+  const maxCardIndex = Math.max(totalCards - 1, 1);
+
+  const activeDotIndex =
+    totalCards <= indicatorCount
+      ? activeIndex
+      : Math.min(
+          indicatorCount - 1,
+          Math.round((activeIndex / maxCardIndex) * (indicatorCount - 1))
+        );
+
+  useEffect(() => {
+    const checkViewport = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+
+    checkViewport();
+    window.addEventListener("resize", checkViewport);
+    return () => window.removeEventListener("resize", checkViewport);
+  }, []);
 
   useEffect(() => {
     const updateArrowPosition = () => {
@@ -95,7 +120,7 @@ export default function CardCarousel({
     if (!container) return;
 
     const items = Array.from(container.children) as HTMLElement[];
-    const isMobile = window.innerWidth < 768;
+    const mobileView = window.innerWidth < 768;
     const containerCenter = container.scrollLeft + container.clientWidth / 2;
 
     let closestIndex = 0;
@@ -103,7 +128,7 @@ export default function CardCarousel({
 
     items.forEach((item, index) => {
       const itemPos = getCardPosition(item);
-      const distance = isMobile
+      const distance = mobileView
         ? Math.abs(itemPos + item.offsetWidth / 2 - containerCenter)
         : Math.abs(itemPos - container.scrollLeft);
 
@@ -120,21 +145,27 @@ export default function CardCarousel({
     const container = scrollRef.current;
     if (!container) return;
 
-    const item = container.children[index] as HTMLElement;
+    const clampedIndex = Math.max(0, Math.min(index, totalCards - 1));
+    const item = container.children[clampedIndex] as HTMLElement;
     if (!item) return;
 
+    setActiveIndexValue(clampedIndex);
     container.scrollTo({
       left: getCardPosition(item),
       behavior: "smooth",
     });
   };
 
-  const handleIndicatorClick = (index: number) => {
-    if (onSelectCard) {
-      onSelectCard(index);
-    } else {
-      scrollToCard(index);
-    }
+  const handleIndicatorClick = (dotIndex: number) => {
+    const targetCardIndex =
+      totalCards <= indicatorCount
+        ? dotIndex
+        : indicatorCount === 1
+          ? 0
+          : Math.round((dotIndex / (indicatorCount - 1)) * (totalCards - 1));
+
+    scrollToCard(targetCardIndex);
+    onSelectCard?.(targetCardIndex);
   };
 
   const scrollPrevious = () => {
@@ -155,6 +186,10 @@ export default function CardCarousel({
     }
   };
 
+  const endGapPx = isMobile
+    ? 30
+    : Math.max(18, Math.round(paddingLeftPx * 0.7));
+
   return (
     <div ref={rootRef} className="relative w-full">
       {/* Cards Slider */}
@@ -164,7 +199,7 @@ export default function CardCarousel({
         onWheel={handleWheel}
         style={{
           paddingLeft: `${paddingLeftPx}px`,
-          paddingRight: `${paddingLeftPx}px`,
+          paddingRight: `${endGapPx}px`,
         }}
         className="flex w-full snap-x snap-mandatory gap-[12px] overflow-x-auto scroll-smooth scrollbar-hide md:snap-none md:gap-[32px]"
       >
@@ -180,29 +215,33 @@ export default function CardCarousel({
 
       {/* Desktop Bottom Controls Area */}
       <div className="relative mt-6 hidden h-10 w-full md:block">
-        {/* Diamond Indicators */}
+        {/* Diamond Indicators (Max 4) */}
         <div
           style={{ left: `${paddingLeftPx}px` }}
-          className="absolute top-0 flex items-center gap-1"
+          className="absolute top-0 flex items-center gap-2"
         >
-          {cards.map((_, index) => (
-            <button
-              key={index}
-              type="button"
-              aria-label={`Go to card ${index + 1}`}
-              aria-current={activeIndex === index ? "step" : undefined}
-              onClick={() => handleIndicatorClick(index)}
-              className="flex h-3 w-3 items-center justify-center"
-            >
-              <span
-                className={`h-1.5 w-1.5 rotate-45 border border-[#aa391c] transition-all duration-300 ${
-                  activeIndex === index
-                    ? "bg-[#aa391c] opacity-100"
-                    : "bg-transparent opacity-50"
-                }`}
-              />
-            </button>
-          ))}
+          {Array.from({ length: indicatorCount }).map((_, index) => {
+            const isActive = activeDotIndex === index;
+
+            return (
+              <button
+                key={`carousel-indicator-${index}`}
+                type="button"
+                aria-label={`Go to slide section ${index + 1}`}
+                aria-current={isActive ? "step" : undefined}
+                onClick={() => handleIndicatorClick(index)}
+                className="flex h-3 w-3 items-center justify-center"
+              >
+                <span
+                  className={`h-1.5 w-1.5 rotate-45 border border-[#aa391c] transition-all duration-300 ${
+                    isActive
+                      ? "bg-[#aa391c] opacity-100"
+                      : "bg-transparent opacity-50"
+                  }`}
+                />
+              </button>
+            );
+          })}
         </div>
 
         {/* Arrow Buttons (Desktop only) */}
