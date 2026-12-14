@@ -346,7 +346,7 @@ export default function BookingPage() {
 
   return (
     <main className="w-full bg-[#F8F1E7] text-[#555555]">
-      {/* TOP BOOKING SECTION WITH SEPARATE MOBILE & DESKTOP BACKGROUND */}
+     {/* TOP BOOKING SECTION WITH SEPARATE MOBILE & DESKTOP BACKGROUND */}
       <section className="relative w-full pt-[180px] pb-16 md:pt-[220px] md:pb-24 2xl:pt-[240px] 2xl:pb-28">
         {/* Mobile Background */}
         <img
@@ -361,9 +361,9 @@ export default function BookingPage() {
           className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover object-center md:block"
         />
 
-        {/* Container strictly aligned with Navbar Logo padding */}
-        <div className="relative z-10 w-full px-5 sm:px-22 min-[840px]:px-20 xl:px-22 2xl:px-29">
-          <div className="grid w-full grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-12 2xl:gap-16">
+        {/* Container aligned with Logo & ComfortPage on both Mobile & Desktop */}
+        <div className="relative z-10 w-full px-7 md:px-16 2xl:px-24 min-[1920px]:px-32">
+          <div className="grid w-full grid-cols-1 items-start gap-12 md:translate-x-8 lg:grid-cols-12 lg:gap-12 2xl:gap-16 min-[1920px]:translate-x-12">
             {/* LEFT COLUMN: BOOK YOUR STAY FORM */}
             <div className="lg:col-span-7">
               <h1 className="font-moulin text-[28px] font-medium leading-[120%] text-[#555] md:text-[32px] 2xl:text-[36px] min-[1920px]:text-[40px]">
@@ -435,283 +435,372 @@ export default function BookingPage() {
                     />
                   </div>
 
-                  {/* CUSTOM CHECK-IN & CHECK-OUT WITH 260px CALENDAR BOX */}
-                  <div
-                    ref={calendarWrapperRef}
-                    className="relative grid grid-cols-1 gap-x-8 gap-y-6 sm:col-span-2 sm:grid-cols-2"
-                  >
-                    {/* Check In */}
-                    <div>
-                      <button
-                        type="button"
-                        onClick={() => openCalendar("checkIn")}
-                        aria-expanded={activeCalendar === "checkIn"}
-                        className="block w-full border-b border-[#AA391C] bg-transparent py-2.5 text-left font-neptune text-[16px] focus:border-[#AA391C] focus:outline-none"
-                      >
-                        <span
-                          className={
-                            formData.checkIn
-                              ? "text-[#272727]"
-                              : "text-[#555555]"
-                          }
-                        >
-                          {formData.checkIn
-                            ? formatDisplayDate(formData.checkIn)
-                            : "Check In"}
-                        </span>
-                      </button>
-                    </div>
+                 {/* CUSTOM CHECK-IN & CHECK-OUT (Matches exact line width on mobile & large screens) */}
+<div
+  ref={calendarWrapperRef}
+  className="grid grid-cols-1 gap-x-8 gap-y-6 sm:col-span-2 sm:grid-cols-2"
+>
+  {/* Check In */}
+  <div className="relative">
+    <button
+      type="button"
+      onClick={() => openCalendar("checkIn")}
+      aria-expanded={activeCalendar === "checkIn"}
+      className="block w-full border-b border-[#AA391C] bg-transparent py-2.5 text-left font-neptune text-[16px] focus:border-[#AA391C] focus:outline-none"
+    >
+      <span
+        className={
+          formData.checkIn ? "text-[#272727]" : "text-[#555555]"
+        }
+      >
+        {formData.checkIn
+          ? formatDisplayDate(formData.checkIn)
+          : "Check In"}
+      </span>
+    </button>
 
-                    {/* Check Out */}
-                    <div>
-                      <button
-                        type="button"
-                        onClick={() => openCalendar("checkOut")}
-                        aria-expanded={activeCalendar === "checkOut"}
-                        className="block w-full border-b border-[#AA391C] bg-transparent py-2.5 text-left font-neptune text-[16px] focus:border-[#AA391C] focus:outline-none"
-                      >
-                        <span
-                          className={
-                            formData.checkOut
-                              ? "text-[#272727]"
-                              : "text-[#555555]/80"
-                          }
-                        >
-                          {formData.checkOut
-                            ? formatDisplayDate(formData.checkOut)
-                            : "Check Out"}
-                        </span>
-                      </button>
-                    </div>
+    {activeCalendar === "checkIn" && (
+      <div className="absolute left-0 top-full z-30 mt-2 w-full overflow-hidden border border-[#AA391C] bg-[#F8F1E7] p-3.5 shadow-lg sm:p-4 2xl:p-5">
+        {/* Month Header */}
+        <div className="flex items-center justify-between border-b border-[#AA391C]/20 pb-2 2xl:pb-2.5">
+          <button
+            type="button"
+            onClick={handlePrevMonth}
+            aria-label="Previous month"
+            className="flex h-6 w-6 items-center justify-center transition-opacity hover:opacity-70 sm:h-7 sm:w-7"
+          >
+            <Image
+              src="/assets/buttons/left-arrow.svg"
+              alt="Previous"
+              width={16}
+              height={16}
+              unoptimized
+              className="h-3.5 w-3.5 object-contain sm:h-4 sm:w-4"
+            />
+          </button>
 
-                    {/* 260px Calendar Dropdown */}
-                    {activeCalendar && (
-                      <div
-                        className={`absolute top-full z-30 mt-2 w-[260px] max-w-full overflow-hidden border border-[#AA391C] bg-[#F8F1E7] p-3 shadow-lg ${
-                          activeCalendar === "checkOut"
-                            ? "left-0 sm:left-auto sm:right-0"
-                            : "left-0"
-                        }`}
-                      >
-                        {/* Month Header */}
-                        <div className="flex items-center justify-between border-b border-[#AA391C]/20 pb-2">
-                          <button
-                            type="button"
-                            onClick={handlePrevMonth}
-                            aria-label="Previous month"
-                            className="flex h-6 w-6 items-center justify-center transition-opacity hover:opacity-70"
-                          >
-                            <Image
-                              src="/assets/buttons/left-arrow.svg"
-                              alt="Previous"
-                              width={16}
-                              height={16}
-                              unoptimized
-                              className="h-3.5 w-3.5 object-contain"
-                            />
-                          </button>
+          <span className="font-moulin text-xs font-medium text-[#272727] sm:text-sm 2xl:text-[15px]">
+            {MONTHS[viewMonth]} {viewYear}
+          </span>
 
-                          <span className="font-moulin text-xs font-medium text-[#272727]">
-                            {MONTHS[viewMonth]} {viewYear}
-                          </span>
+          <button
+            type="button"
+            onClick={handleNextMonth}
+            aria-label="Next month"
+            className="flex h-6 w-6 items-center justify-center transition-opacity hover:opacity-70 sm:h-7 sm:w-7"
+          >
+            <Image
+              src="/assets/buttons/right-arrow.svg"
+              alt="Next"
+              width={16}
+              height={16}
+              unoptimized
+              className="h-3.5 w-3.5 object-contain sm:h-4 sm:w-4"
+            />
+          </button>
+        </div>
 
-                          <button
-                            type="button"
-                            onClick={handleNextMonth}
-                            aria-label="Next month"
-                            className="flex h-6 w-6 items-center justify-center transition-opacity hover:opacity-70"
-                          >
-                            <Image
-                              src="/assets/buttons/right-arrow.svg"
-                              alt="Next"
-                              width={16}
-                              height={16}
-                              unoptimized
-                              className="h-3.5 w-3.5 object-contain"
-                            />
-                          </button>
-                        </div>
+        {/* Sun, Mon... in Moulin */}
+        <div className="mt-2 grid grid-cols-7 text-center">
+          {DAYS_OF_WEEK.map((day) => (
+            <div
+              key={day}
+              className="py-0.5 font-moulin text-[10px] font-medium text-[#AA391C] sm:text-[11px] 2xl:text-xs"
+            >
+              {day}
+            </div>
+          ))}
+        </div>
 
-                        {/* Sun, Mon... in Moulin */}
-                        <div className="mt-2 grid grid-cols-7 text-center">
-                          {DAYS_OF_WEEK.map((day) => (
-                            <div
-                              key={day}
-                              className="py-0.5 font-moulin text-[10px] font-medium text-[#AA391C]"
-                            >
-                              {day}
-                            </div>
-                          ))}
-                        </div>
+        {/* Date numbers in Neptune */}
+        <div className="mt-1 grid grid-cols-7 gap-y-0.5 text-center">
+          {calendarDays.map((date, index) => {
+            if (!date) {
+              return (
+                <div
+                  key={`empty-${index}`}
+                  className="h-8 sm:h-8 2xl:h-9"
+                />
+              );
+            }
 
-                        {/* Date numbers in Neptune */}
-                        <div className="mt-1 grid grid-cols-7 text-center">
-                          {calendarDays.map((date, index) => {
-                            if (!date) {
-                              return <div key={`empty-${index}`} className="h-7" />;
-                            }
+            const isPast = today ? date < today : false;
+            const isStart = isSameDay(date, checkInDate);
+            const isEnd = isSameDay(date, checkOutDate);
+            const isSelected = isStart || isEnd;
+            const isInRange =
+              checkInDate &&
+              checkOutDate &&
+              date > checkInDate &&
+              date < checkOutDate;
 
-                            const isPast = today ? date < today : false
-                            const isBeforeCheckIn =
-                              activeCalendar === "checkOut" &&
-                              checkInDate !== null &&
-                              date <= checkInDate;
-                            const isDisabled = isPast || isBeforeCheckIn;
+            return (
+              <button
+                key={date.toISOString()}
+                type="button"
+                disabled={isPast}
+                onClick={() => handleSelectDate(date)}
+                className={`flex h-8 items-center justify-center font-neptune text-xs transition-colors sm:h-8 2xl:h-9 2xl:text-[13px] ${
+                  isPast
+                    ? "cursor-not-allowed text-[#555555]/30"
+                    : isSelected
+                      ? "bg-[#AA391C] font-medium text-[#F8F1E7]"
+                      : isInRange
+                        ? "bg-[#AA391C]/15 text-[#272727]"
+                        : "text-[#272727] hover:bg-[#AA391C]/15"
+                }`}
+              >
+                {date.getDate()}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    )}
+  </div>
 
-                            const isStart = isSameDay(date, checkInDate);
-                            const isEnd = isSameDay(date, checkOutDate);
-                            const isSelected = isStart || isEnd;
-                            const isInRange =
-                              checkInDate &&
-                              checkOutDate &&
-                              date > checkInDate &&
-                              date < checkOutDate;
+  {/* Check Out */}
+  <div className="relative">
+    <button
+      type="button"
+      onClick={() => openCalendar("checkOut")}
+      aria-expanded={activeCalendar === "checkOut"}
+      className="block w-full border-b border-[#AA391C] bg-transparent py-2.5 text-left font-neptune text-[16px] focus:border-[#AA391C] focus:outline-none"
+    >
+      <span
+        className={
+          formData.checkOut ? "text-[#272727]" : "text-[#555555]/80"
+        }
+      >
+        {formData.checkOut
+          ? formatDisplayDate(formData.checkOut)
+          : "Check Out"}
+      </span>
+    </button>
 
-                            return (
-                              <button
-                                key={date.toISOString()}
-                                type="button"
-                                disabled={isDisabled}
-                                onClick={() => handleSelectDate(date)}
-                                className={`flex h-7 items-center justify-center font-neptune text-[11px] transition-colors ${
-                                  isDisabled
-                                    ? "cursor-not-allowed text-[#555555]/30"
-                                    : isSelected
-                                      ? "bg-[#AA391C] font-medium text-[#F8F1E7]"
-                                      : isInRange
-                                        ? "bg-[#AA391C]/15 text-[#272727]"
-                                        : "text-[#272727] hover:bg-[#AA391C]/15"
-                                }`}
-                              >
-                                {date.getDate()}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    )}
-                  </div>
+    {activeCalendar === "checkOut" && (
+      <div className="absolute left-0 top-full z-30 mt-2 w-full overflow-hidden border border-[#AA391C] bg-[#F8F1E7] p-3.5 shadow-lg sm:p-4 2xl:p-5">
+        {/* Month Header */}
+        <div className="flex items-center justify-between border-b border-[#AA391C]/20 pb-2 2xl:pb-2.5">
+          <button
+            type="button"
+            onClick={handlePrevMonth}
+            aria-label="Previous month"
+            className="flex h-6 w-6 items-center justify-center transition-opacity hover:opacity-70 sm:h-7 sm:w-7"
+          >
+            <Image
+              src="/assets/buttons/left-arrow.svg"
+              alt="Previous"
+              width={16}
+              height={16}
+              unoptimized
+              className="h-3.5 w-3.5 object-contain sm:h-4 sm:w-4"
+            />
+          </button>
 
-                  {/* GUESTS CUSTOM DROPDOWN (260px) */}
-                  <div ref={guestsWrapperRef} className="relative">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setActiveCalendar(null);
-                        setRoomsOpen(false);
-                        setGuestsOpen((prev) => !prev);
-                      }}
-                      aria-expanded={guestsOpen}
-                      className="flex w-full items-center justify-between border-b border-[#AA391C] bg-transparent py-2.5 text-left font-neptune text-[16px] focus:border-[#AA391C] focus:outline-none"
-                    >
-                      <span
-                        className={
-                          guestsSummary
-                            ? "text-[#272727]"
-                            : "text-[#555555]/80"
-                        }
-                      >
-                        {guestsSummary || "Guests"}
-                      </span>
-                      <Image
-                        src="/assets/booking/down-arrow.svg"
-                        alt=""
-                        aria-hidden="true"
-                        width={16}
-                        height={16}
-                        unoptimized
-                        className={`h-4 w-4 object-contain transition-transform duration-200 ${
-                          guestsOpen ? "rotate-180" : ""
-                        }`}
-                      />
-                    </button>
+          <span className="font-moulin text-xs font-medium text-[#272727] sm:text-sm 2xl:text-[15px]">
+            {MONTHS[viewMonth]} {viewYear}
+          </span>
 
-                    {guestsOpen && (
-                      <div className="absolute left-0 top-full z-30 mt-2 w-[260px] max-w-full overflow-hidden border border-[#AA391C]/60 bg-[#F8F1E7] p-3.5 shadow-lg">
-                        <div className="divide-y divide-[#AA391C]/20">
-                          {/* Adults Row */}
-                          <div className="flex items-center justify-between pb-3">
-                            <div>
-                              <p className="font-moulin text-sm font-medium text-[#272727]">
-                                Adults
-                              </p>
-                              <p className="mt-0.5 font-neptune text-xs text-[#555555]/80">
-                                Ages 12 or above
-                              </p>
-                            </div>
+          <button
+            type="button"
+            onClick={handleNextMonth}
+            aria-label="Next month"
+            className="flex h-6 w-6 items-center justify-center transition-opacity hover:opacity-70 sm:h-7 sm:w-7"
+          >
+            <Image
+              src="/assets/buttons/right-arrow.svg"
+              alt="Next"
+              width={16}
+              height={16}
+              unoptimized
+              className="h-3.5 w-3.5 object-contain sm:h-4 sm:w-4"
+            />
+          </button>
+        </div>
 
-                            <div className="flex items-center gap-2">
-                              {adults > 0 && (
-                                <button
-                                  type="button"
-                                  onClick={() => setAdults((a) => Math.max(0, a - 1))}
-                                  aria-label="Decrease adults"
-                                  className="flex h-6 w-6 items-center justify-center rounded-full border border-[#555555]/60 font-neptune text-xs text-[#272727] transition-colors hover:border-[#AA391C] hover:text-[#AA391C]"
-                                >
-                                  −
-                                </button>
-                              )}
+        {/* Sun, Mon... in Moulin */}
+        <div className="mt-2 grid grid-cols-7 text-center">
+          {DAYS_OF_WEEK.map((day) => (
+            <div
+              key={day}
+              className="py-0.5 font-moulin text-[10px] font-medium text-[#AA391C] sm:text-[11px] 2xl:text-xs"
+            >
+              {day}
+            </div>
+          ))}
+        </div>
 
-                              <span className="w-4 text-center font-neptune text-xs text-[#272727]">
-                                {adults}
-                              </span>
+        {/* Date numbers in Neptune */}
+        <div className="mt-1 grid grid-cols-7 gap-y-0.5 text-center">
+          {calendarDays.map((date, index) => {
+            if (!date) {
+              return (
+                <div
+                  key={`empty-${index}`}
+                  className="h-8 sm:h-8 2xl:h-9"
+                />
+              );
+            }
 
-                              <button
-                                type="button"
-                                onClick={() => setAdults((a) => Math.min(12, a + 1))}
-                                aria-label="Increase adults"
-                                className="flex h-6 w-6 items-center justify-center rounded-full border border-[#555555]/60 font-neptune text-xs text-[#272727] transition-colors hover:border-[#AA391C] hover:text-[#AA391C]"
-                              >
-                                +
-                              </button>
-                            </div>
-                          </div>
+            const isPast = today ? date < today : false;
+            const isBeforeCheckIn =
+              checkInDate !== null && date <= checkInDate;
+            const isDisabled = isPast || isBeforeCheckIn;
 
-                          {/* Children Row */}
-                          <div className="flex items-center justify-between pt-3">
-                            <div>
-                              <p className="font-moulin text-sm font-medium text-[#272727]">
-                                Children
-                              </p>
-                              <p className="mt-0.5 font-neptune text-xs text-[#555555]/80">
-                                Ages 2–12
-                              </p>
-                            </div>
+            const isStart = isSameDay(date, checkInDate);
+            const isEnd = isSameDay(date, checkOutDate);
+            const isSelected = isStart || isEnd;
+            const isInRange =
+              checkInDate &&
+              checkOutDate &&
+              date > checkInDate &&
+              date < checkOutDate;
 
-                            <div className="flex items-center gap-2">
-                              {childrenCount > 0 && (
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    setChildrenCount((c) => Math.max(0, c - 1))
-                                  }
-                                  aria-label="Decrease children"
-                                  className="flex h-6 w-6 items-center justify-center rounded-full border border-[#555555]/60 font-neptune text-xs text-[#272727] transition-colors hover:border-[#AA391C] hover:text-[#AA391C]"
-                                >
-                                  −
-                                </button>
-                              )}
+            return (
+              <button
+                key={date.toISOString()}
+                type="button"
+                disabled={isDisabled}
+                onClick={() => handleSelectDate(date)}
+                className={`flex h-8 items-center justify-center font-neptune text-xs transition-colors sm:h-8 2xl:h-9 2xl:text-[13px] ${
+                  isDisabled
+                    ? "cursor-not-allowed text-[#555555]/30"
+                    : isSelected
+                      ? "bg-[#AA391C] font-medium text-[#F8F1E7]"
+                      : isInRange
+                        ? "bg-[#AA391C]/15 text-[#272727]"
+                        : "text-[#272727] hover:bg-[#AA391C]/15"
+                }`}
+              >
+                {date.getDate()}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    )}
+  </div>
+</div>
 
-                              <span className="w-4 text-center font-neptune text-xs text-[#272727]">
-                                {childrenCount}
-                              </span>
+                {/* GUESTS CUSTOM DROPDOWN (Matches exact underline width on mobile & large screens) */}
+<div ref={guestsWrapperRef} className="relative">
+  <button
+    type="button"
+    onClick={() => {
+      setActiveCalendar(null);
+      setRoomsOpen(false);
+      setGuestsOpen((prev) => !prev);
+    }}
+    aria-expanded={guestsOpen}
+    className="flex w-full items-center justify-between border-b border-[#AA391C] bg-transparent py-2.5 text-left font-neptune text-[16px] focus:border-[#AA391C] focus:outline-none"
+  >
+    <span
+      className={
+        guestsSummary ? "text-[#272727]" : "text-[#555555]/80"
+      }
+    >
+      {guestsSummary || "Guests"}
+    </span>
+    <Image
+      src="/assets/booking/down-arrow.svg"
+      alt=""
+      aria-hidden="true"
+      width={16}
+      height={16}
+      unoptimized
+      className={`h-4 w-4 object-contain transition-transform duration-200 ${
+        guestsOpen ? "rotate-180" : ""
+      }`}
+    />
+  </button>
 
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  setChildrenCount((c) => Math.min(10, c + 1))
-                                }
-                                aria-label="Increase children"
-                                className="flex h-6 w-6 items-center justify-center rounded-full border border-[#555555]/60 font-neptune text-xs text-[#272727] transition-colors hover:border-[#AA391C] hover:text-[#AA391C]"
-                              >
-                                +
-                              </button>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                  </div>
+  {guestsOpen && (
+    <div className="absolute left-0 top-full z-30 mt-2 w-full overflow-hidden border border-[#AA391C]/60 bg-[#F8F1E7] p-3.5 shadow-lg sm:p-4 2xl:p-5">
+      <div className="divide-y divide-[#AA391C]/20">
+        {/* Adults Row */}
+        <div className="flex items-center justify-between pb-3 2xl:pb-3.5">
+          <div>
+            <p className="font-moulin text-sm font-medium text-[#272727] 2xl:text-[15px]">
+              Adults
+            </p>
+            <p className="mt-0.5 font-neptune text-xs text-[#555555]/80">
+              Ages 12 or above
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2 sm:gap-2.5">
+            {adults > 0 && (
+              <button
+                type="button"
+                onClick={() => setAdults((a) => Math.max(0, a - 1))}
+                aria-label="Decrease adults"
+                className="flex h-6 w-6 items-center justify-center rounded-full border border-[#555555]/60 font-neptune text-xs text-[#272727] transition-colors hover:border-[#AA391C] hover:text-[#AA391C] sm:h-7 sm:w-7"
+              >
+                −
+              </button>
+            )}
+
+            <span className="w-4 text-center font-neptune text-xs text-[#272727] sm:text-sm">
+              {adults}
+            </span>
+
+            <button
+              type="button"
+              onClick={() => setAdults((a) => Math.min(12, a + 1))}
+              aria-label="Increase adults"
+              className="flex h-6 w-6 items-center justify-center rounded-full border border-[#555555]/60 font-neptune text-xs text-[#272727] transition-colors hover:border-[#AA391C] hover:text-[#AA391C] sm:h-7 sm:w-7"
+            >
+              +
+            </button>
+          </div>
+        </div>
+
+        {/* Children Row */}
+        <div className="flex items-center justify-between pt-3 2xl:pt-3.5">
+          <div>
+            <p className="font-moulin text-sm font-medium text-[#272727] 2xl:text-[15px]">
+              Children
+            </p>
+            <p className="mt-0.5 font-neptune text-xs text-[#555555]/80">
+              Ages 2–12
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2 sm:gap-2.5">
+            {childrenCount > 0 && (
+              <button
+                type="button"
+                onClick={() =>
+                  setChildrenCount((c) => Math.max(0, c - 1))
+                }
+                aria-label="Decrease children"
+                className="flex h-6 w-6 items-center justify-center rounded-full border border-[#555555]/60 font-neptune text-xs text-[#272727] transition-colors hover:border-[#AA391C] hover:text-[#AA391C] sm:h-7 sm:w-7"
+              >
+                −
+              </button>
+            )}
+
+            <span className="w-4 text-center font-neptune text-xs text-[#272727] sm:text-sm">
+              {childrenCount}
+            </span>
+
+            <button
+              type="button"
+              onClick={() =>
+                setChildrenCount((c) => Math.min(10, c + 1))
+              }
+              aria-label="Increase children"
+              className="flex h-6 w-6 items-center justify-center rounded-full border border-[#555555]/60 font-neptune text-xs text-[#272727] transition-colors hover:border-[#AA391C] hover:text-[#AA391C] sm:h-7 sm:w-7"
+            >
+              +
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  )}
+</div>
 
                   {/* ROOMS CUSTOM DROPDOWN */}
                   <div ref={roomsWrapperRef} className="relative">
@@ -785,126 +874,135 @@ export default function BookingPage() {
                     onChange={(e) =>
                       setFormData({ ...formData, message: e.target.value })
                     }
-                    className="w-full border border-[#AA391C] bg-transparent p-3.5 font-neptune text-[16px] text-[#555] placeholder:text-[#555]/ focus:border-[#AA391C] focus:outline-none"
+                    className="w-full border border-[#AA391C] bg-transparent p-3.5 font-neptune text-[16px] text-[#555] placeholder:text-[#555555]/70 focus:border-[#AA391C] focus:outline-none"
                   />
                 </div>
 
                 {/* SUBMIT BUTTON SVG */}
-<div className="pt-2">
-  {/* Desktop Button */}
-  <button
-    type="submit"
-    disabled={isSubmitting}
-    aria-label="Submit booking request"
-    className="hidden cursor-pointer items-center justify-center transition-opacity hover:opacity-80 disabled:opacity-50 md:inline-flex"
-  >
-    <Image
-      src={
-        statusMessage?.type === "success"
-          ? "/assets/booking/submitted.svg"
-          : "/assets/booking/submit.svg"
-      }
-      alt={statusMessage?.type === "success" ? "Submitted" : "Submit"}
-      width={180}
-      height={48}
-      unoptimized
-      className="h-auto w-auto object-contain"
-    />
-  </button>
+                <div className="pt-2">
+                  {/* Desktop Button */}
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    aria-label="Submit booking request"
+                    className="hidden cursor-pointer items-center justify-center transition-opacity hover:opacity-80 disabled:opacity-50 md:inline-flex"
+                  >
+                    <Image
+                      src={
+                        statusMessage?.type === "success"
+                          ? "/assets/booking/submitted.svg"
+                          : "/assets/booking/submit.svg"
+                      }
+                      alt={
+                        statusMessage?.type === "success"
+                          ? "Submitted"
+                          : "Submit"
+                      }
+                      width={180}
+                      height={48}
+                      unoptimized
+                      className="h-auto w-auto object-contain"
+                    />
+                  </button>
 
-  {/* Mobile Button */}
-  <button
-    type="submit"
-    disabled={isSubmitting}
-    aria-label="Submit booking request"
-    className="flex w-full cursor-pointer items-center justify-center transition-opacity hover:opacity-80 disabled:opacity-50 md:hidden"
-  >
-    <Image
-      src={
-        statusMessage?.type === "success"
-          ? "/assets/booking/submitted.svg"
-          : "/assets/booking/submit-mb.svg"
-      }
-      alt={statusMessage?.type === "success" ? "Submitted" : "Submit"}
-      width={377}
-      height={52}
-      unoptimized
-      className="h-auto w-full object-contain"
-    />
-  </button>
+                  {/* Mobile Button */}
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    aria-label="Submit booking request"
+                    className="flex w-full cursor-pointer items-center justify-center transition-opacity hover:opacity-80 disabled:opacity-50 md:hidden"
+                  >
+                    <Image
+                      src={
+                        statusMessage?.type === "success"
+                          ? "/assets/booking/submitted.svg"
+                          : "/assets/booking/submit-mb.svg"
+                      }
+                      alt={
+                        statusMessage?.type === "success"
+                          ? "Submitted"
+                          : "Submit"
+                      }
+                      width={377}
+                      height={52}
+                      unoptimized
+                      className="h-auto w-full object-contain"
+                    />
+                  </button>
 
-  {statusMessage && (
-    <p
-      className={`mt-3 text-center font-neptune text-xs sm:text-sm md:text-left ${
-        statusMessage.type === "success"
-          ? "text-[#272727]"
-          : "text-[#AA391C]"
-      }`}
-    >
-      {statusMessage.text}
-    </p>
-  )}
-</div>
+                  {statusMessage && (
+                    <p
+                      className={`mt-3 text-center font-neptune text-xs sm:text-sm md:text-left ${
+                        statusMessage.type === "success"
+                          ? "text-[#272727]"
+                          : "text-[#AA391C]"
+                      }`}
+                    >
+                      {statusMessage.text}
+                    </p>
+                  )}
+                </div>
               </form>
             </div>
 
- {/* RIGHT COLUMN: BOOKING REQUEST BOX (TRANSPARENT) */}
-<div className="relative bg-transparent lg:col-span-5">
-  <div className="relative z-10 flex flex-col justify-between px-0 py-6 sm:p-9">
-    <div>
-      <h2 className="font-moulin text-[20px] font-medium text-[#555]">
-        Booking Request
-      </h2>
+            {/* RIGHT COLUMN: BOOKING REQUEST BOX (TRANSPARENT) */}
+            <div className="relative bg-transparent lg:col-span-5">
+              <div className="relative z-10 flex flex-col justify-between px-0 py-6 md:p-0 md:pt-2">
+                <div>
+                  <h2 className="font-moulin text-[20px] font-medium text-[#555]">
+                    Booking Request
+                  </h2>
 
-      <ul className="mt-3 list-disc space-y-1.5 pl-5 font-neptune text-[12px] leading-[150%] text-[#555] sm:text-sm">
-        <li>An extra bed can be accommodated upon request.</li>
-        <li>For booking from request updates, please check in advance.</li>
-        <li>We are open from April to October beginning of April.</li>
-      </ul>
+                  <ul className="mt-3 list-disc space-y-1.5 pl-5 font-neptune text-[12px] leading-[150%] text-[#555] sm:text-sm">
+                    <li>An extra bed can be accommodated upon request.</li>
+                    <li>
+                      For booking from request updates, please check in advance.
+                    </li>
+                    <li>We are open from April to October beginning of April.</li>
+                  </ul>
 
-      <h3 className="mt-7 font-moulin text-[18px] font-medium text-[#555]">
-        Your Stay Includes
-      </h3>
+                  <h3 className="mt-7 font-moulin text-[18px] font-medium text-[#555]">
+                    Your Stay Includes
+                  </h3>
 
-      {/* Aligned with Booking Request left edge */}
-      <div className="mt-4 grid grid-cols-5 gap-2 text-center">
-        {stayIncludes.map((item) => (
-          <div
-            key={item.label}
-            className="flex flex-col items-center gap-1.5"
-          >
-            <Image
-              src={item.icon}
-              alt={item.label}
-              width={32}
-              height={32}
-              unoptimized
-              className="h-7 w-7 object-contain sm:h-8 sm:w-8"
-            />
-            <span className="font-neptune text-[10px] leading-tight text-[#555555] sm:text-[11px]">
-              {item.label}
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
+                  {/* Aligned with Booking Request left edge */}
+                  <div className="mt-4 grid grid-cols-5 gap-2 text-center">
+                    {stayIncludes.map((item) => (
+                      <div
+                        key={item.label}
+                        className="flex flex-col items-center gap-1.5"
+                      >
+                        <Image
+                          src={item.icon}
+                          alt={item.label}
+                          width={32}
+                          height={32}
+                          unoptimized
+                          className="h-7 w-7 object-contain sm:h-8 sm:w-8"
+                        />
+                        <span className="font-neptune text-[10px] leading-tight text-[#555555] sm:text-[11px]">
+                          {item.label}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
 
-    {/* VIEW TARIFFS TEXT-ONLY BUTTON ALIGNED WITH BOOKING REQUEST */}
-    <div className="mt-15 flex justify-start">
-      <button
-        type="button"
-        onClick={handleViewTariffs}
-        className="cursor-pointer bg-transparent p-0 text-left font-moulin text-[14px] uppercase tracking-wider text-[#C13122] underline-offset-4 transition-opacity hover:opacity-70"
-      >
-        View Tariffs
-      </button>
-    </div>
-  </div>
-</div>
+                {/* VIEW TARIFFS TEXT-ONLY BUTTON ALIGNED WITH BOOKING REQUEST */}
+                <div className="mt-10 flex justify-start">
+                  <button
+                    type="button"
+                    onClick={handleViewTariffs}
+                    className="cursor-pointer bg-transparent p-0 text-left font-moulin text-[14px] uppercase tracking-wider text-[#C13122] underline-offset-4 transition-opacity hover:opacity-70"
+                  >
+                    View Tariffs
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
-
 
 
 
