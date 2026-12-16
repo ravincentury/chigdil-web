@@ -23,17 +23,17 @@ const slides = [
   {
     image: "/assets/comfort/comfort2.png",
     mobileImage: "/assets/climate/comfort-mb.jpg",
-    title: "",
+    title: "Trek With Senses",
   },
   {
     image: "/assets/comfort/comfort3.png",
     mobileImage: "/assets/climate/climatr.jpg",
-    title: "",
+    title: "Trek With Senses",
   },
   {
     image: "/assets/comfort/comfort4.png",
     mobileImage: "/assets/climate/climate-mb.png",
-    title: "",
+    title: "Trek With Senses",
   },
 ];
 
@@ -292,7 +292,7 @@ export default function ClimatePage() {
           />
         </div>
 
-        {/* Dots & Arrows — px-7 alignment */}
+        {/* Diamond indicator & Arrows — px-7 alignment */}
         <div className="mt-6 flex w-full items-center justify-between px-7">
           <div className="flex items-center gap-2">
             {slides.map((slide, index) => (
@@ -551,7 +551,7 @@ export default function ClimatePage() {
         <div className="mt-14 h-[0.5px] w-full bg-[#AA391C] md:hidden" />
       </section>
 
-      {/* FULL WIDTH NIGHT VIEW IMAGE */}
+      {/*NIGHT VIEW IMAGE */}
       <section className="relative hidden w-full overflow-hidden md:block">
         <img
           src={currentDesktopNightSlide.image}

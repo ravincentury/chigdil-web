@@ -34,17 +34,17 @@ const slides = [
   {
     image: "/assets/care/care2.png",
     mobileImage: "/assets/care/care2-mobile.png",
-    title: "",
+    title: "Agriculture",
   },
   {
     image: "/assets/care/care3.png",
     mobileImage: "/assets/care/care3-mobile.png",
-    title: "",
+    title: "Agriculture",
   },
   {
     image: "/assets/care/care4.png",
     mobileImage: "/assets/care/care4-mobile.png",
-    title: "",
+    title: "Agriculture",
   },
 ];
 
@@ -71,7 +71,7 @@ const careCards = [
   { id: 6, name: "Mantur", image: "/assets/cards/amchi/mantur.png" },
   { id: 7, name: "Maitil", image: "/assets/cards/amchi/maitil.png" },
   { id: 8, name: "Merdan", image: "/assets/cards/amchi/merdan.png" },
-  { id: 9, name: "Mambu", image: "/assets/cards/amchi/mambu.png" },
+  { id: 9, name: "Mambu", image: "/assets/cards/amchi/mambun.png" },
 ];
 
 function getResponsivePaddingLeft(width: number): number {

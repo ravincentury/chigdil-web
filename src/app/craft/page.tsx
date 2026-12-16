@@ -34,17 +34,17 @@ const slides = [
   {
     image: "/assets/craft/craft2.png",
     mobileImage: "/assets/craft/craft2-mobile.png",
-    title: "",
+    title: "Ancient Futures",
   },
   {
     image: "/assets/craft/craft3.png",
     mobileImage: "/assets/craft/craft3-mobile.png",
-    title: "",
+    title: "Ancient Futures",
   },
   {
     image: "/assets/craft/craft4.png",
     mobileImage: "/assets/craft/craft4-mobile.png",
-    title: "",
+    title: "Ancient Futures",
   },
 ];
 
@@ -68,15 +68,15 @@ const craftCards = [
   { id: 3, name: "Tugu", image: "/assets/cards/motifs/tugu.png" },
   { id: 4, name: "Zolak", image: "/assets/cards/motifs/zolaks.png" },
   { id: 5, name: "Zolak", image: "/assets/cards/motifs/zolak.png" },
-  { id: 6, name: "Tsepo", image: "/assets/cards/motifs/dikh.png" },
-  { id: 7, name: "Basketkey", image: "/assets/cards/motifs/basketkey.png" },
+  { id: 6, name: "Tsepo", image: "/assets/cards/motifs/tsepo.png" },
+  { id: 7, name: "Basketkry", image: "/assets/cards/motifs/basketry.png" },
   { id: 8, name: "Kshna", image: "/assets/cards/motifs/kshna.png" },
   { id: 9, name: "Tung", image: "/assets/cards/motifs/tung.png" },
   { id: 10, name: "Sago Namgo", image: "/assets/cards/motifs/sago-namgo.png" },
   { id: 11, name: "Tarchen", image: "/assets/cards/motifs/tarchen.png" },
   { id: 12, name: "Shubla", image: "/assets/cards/motifs/shubla.png" },
   { id: 13, name: "Cow Skin", image: "/assets/cards/motifs/cow-skin.png" },
-  { id: 14, name: "Rucho", image: "/assets/cards/motifs/ruchp.png" },
+  { id: 14, name: "Rucho", image: "/assets/cards/motifs/rucho.png" },
   { id: 15, name: "Chotpa", image: "/assets/cards/motifs/chotpa.png" },
   { id: 16, name: "Dimokh", image: "/assets/cards/motifs/dimokh.png" },
   { id: 17, name: "Thana", image: "/assets/cards/motifs/thana.png" },
@@ -87,7 +87,7 @@ const craftCards = [
   { id: 22, name: "Kantop", image: "/assets/cards/motifs/kantop.png" },
   { id: 23, name: "Pankha", image: "/assets/cards/motifs/pankha.png" },
   { id: 24, name: "Docha-Ston-Dus", image: "/assets/cards/motifs/docha-ston-dus.png" },
-  { id: 25, name: "Docha-Ston-Dus", image: "/assets/cards/motifs/docha-ston-dus.png" },
+  { id: 25, name: "Docha-Ston-Dus", image: "/assets/cards/motifs/docha-ston-duss.png" },
   { id: 26, name: "Kanuu", image: "/assets/cards/motifs/kanuu.png" },
   { id: 27, name: "Phoks", image: "/assets/cards/motifs/phoks.png" },
 ];

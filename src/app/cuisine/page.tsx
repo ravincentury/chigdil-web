@@ -34,17 +34,17 @@ const slides = [
   {
     image: "/assets/cuisine/cuisine2.png",
     mobileImage: "/assets/cuisine/cuisine2-mobile.png",
-    title: "",
+    title: "The World in a Gormo",
   },
   {
     image: "/assets/cuisine/cuisine3.png",
     mobileImage: "/assets/cuisine/cuisine3-mobile.png",
-    title: "",
+    title: "The World in a Gormo",
   },
   {
     image: "/assets/cuisine/cuisine4.png",
     mobileImage: "/assets/cuisine/cuisine4-mobile.png",
-    title: "",
+    title: "The World in a Gormo",
   },
 ];
 
