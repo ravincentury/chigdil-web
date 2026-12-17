@@ -9,16 +9,19 @@ export default function Quote() {
       <div className="mx-auto flex w-full max-w-[377px] flex-col justify-between sm:max-w-none md:flex-row md:items-center md:gap-6">
         {/* Quote Text */}
         <div className="w-full text-left md:w-auto md:flex-1 md:max-w-[650px] md:translate-x-8 2xl:max-w-[760px] min-[1920px]:max-w-[850px] min-[1920px]:translate-x-12">
-          <p className="font-moulin-italic text-[14px] font-medium leading-[155%] text-[#555] sm:text-[15px] md:text-[16px] md:leading-[150%] 2xl:text-[18px] min-[1920px]:text-[20px]">
-            <span className="block md:inline">
+          <p className="font-moulin-italic text-[12.5px] font-medium leading-[155%] tracking-[-0.01em] text-[#555] min-[375px]:text-[13px] sm:text-[15px] sm:tracking-normal md:text-[16px] md:leading-[150%] 2xl:text-[18px] min-[1920px]:text-[20px]">
+            <span className="block whitespace-nowrap md:inline md:whitespace-normal">
               “Ironically, tourists helped us Ladakhis understand our own
             </span>
-            <span className="block md:inline"> unique traditions.”</span>
+            <span className="block whitespace-nowrap md:inline md:whitespace-normal">
+              {" "}
+              unique traditions.”
+            </span>
           </p>
 
-         <p className="mt-[8px] text-right font-neptune text-[12px] leading-[140%] text-[#555] sm:text-[13px] md:mt-1.5 md:text-left md:text-sm 2xl:text-base min-[1920px]:text-lg">
-  — Tsering Motup Siddho
-</p>
+          <p className="mt-[8px] text-right font-neptune text-[12px] leading-[140%] text-[#555] sm:text-[13px] md:mt-1.5 md:text-left md:text-sm 2xl:text-base min-[1920px]:text-lg">
+            — Tsering Motup Siddho
+          </p>
         </div>
 
         {/* Book Your Stay */}
