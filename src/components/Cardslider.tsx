@@ -1,7 +1,7 @@
 "use client";
 
-import { Children, useEffect, useRef, useState } from "react";
-import type { ReactNode, RefObject, WheelEvent } from "react";
+import { Children, useCallback, useEffect, useRef, useState } from "react";
+import type { ReactNode, RefObject } from "react";
 import Image from "next/image";
 
 const MAX_INDICATORS = 4;
@@ -21,9 +21,9 @@ type CardCarouselProps = {
 function getAlignedSidePadding(width: number): number {
   if (width >= 1920) return 176;
   if (width >= 1536) return 116; // matches 2xl:px-29 in Navbar
-  if (width >= 1280) return 88;  // matches xl:px-22 in Navbar
-  if (width >= 768) return 80;   // matches md/840px px-20 in Navbar
-  return 28;                     // matches mobile px-7
+  if (width >= 1280) return 88; // matches xl:px-22 in Navbar
+  if (width >= 768) return 80; // matches md/840px px-20 in Navbar
+  return 28; // matches mobile px-7
 }
 
 export default function CardCarousel({
@@ -48,6 +48,11 @@ export default function CardCarousel({
   const [isMobile, setIsMobile] = useState<boolean>(() =>
     typeof window !== "undefined" ? window.innerWidth < 768 : false
   );
+  const [fourthCardRightPx, setFourthCardRightPx] = useState<number | null>(
+    null
+  );
+  const [canScrollPrev, setCanScrollPrev] = useState(false);
+  const [canScrollNext, setCanScrollNext] = useState(false);
 
   const activeIndex = controlledActiveIndex ?? internalActiveIndex;
   const resolvedLeftPadding = paddingLeftPx ?? sidePadding;
@@ -73,17 +78,67 @@ export default function CardCarousel({
           Math.round((activeIndex / maxCardIndex) * (indicatorCount - 1))
         );
 
+  const syncFourthCardArrowAlignment = useCallback(() => {
+    const container = scrollRef.current;
+    if (!container || window.innerWidth < 768) {
+      setFourthCardRightPx(null);
+      return;
+    }
+
+    const fourthCard = container.children[3] as HTMLElement | undefined;
+    if (!fourthCard) {
+      setFourthCardRightPx(null);
+      return;
+    }
+
+    const containerRect = container.getBoundingClientRect();
+    const fourthCardRect = fourthCard.getBoundingClientRect();
+    const rightOffset = Math.round(containerRect.right - fourthCardRect.right);
+
+    setFourthCardRightPx(Math.max(0, rightOffset));
+  }, [scrollRef]);
+
+  const syncScrollButtonStates = useCallback(() => {
+    const container = scrollRef.current;
+    if (!container) {
+      setCanScrollPrev(false);
+      setCanScrollNext(false);
+      return;
+    }
+
+    const maxScrollLeft = Math.max(
+      0,
+      container.scrollWidth - container.clientWidth
+    );
+    setCanScrollPrev(container.scrollLeft > 2);
+    setCanScrollNext(container.scrollLeft < maxScrollLeft - 2);
+  }, [scrollRef]);
+
   useEffect(() => {
     const handleResize = () => {
       const width = window.innerWidth;
       setIsMobile(width < 768);
       setSidePadding(getAlignedSidePadding(width));
+      syncFourthCardArrowAlignment();
+      syncScrollButtonStates();
     };
 
     handleResize();
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
-  }, []);
+  }, [syncFourthCardArrowAlignment, syncScrollButtonStates]);
+
+  useEffect(() => {
+    syncFourthCardArrowAlignment();
+    syncScrollButtonStates();
+  }, [
+    resolvedLeftPadding,
+    resolvedRightPadding,
+    itemClassName,
+    totalCards,
+    syncFourthCardArrowAlignment,
+    syncScrollButtonStates,
+  ]);
 
   const getCardPosition = (item: HTMLElement) => {
     const container = scrollRef.current;
@@ -97,9 +152,31 @@ export default function CardCarousel({
     );
   };
 
+  const getCurrentStartCardIndex = () => {
+    const container = scrollRef.current;
+    if (!container) return 0;
+
+    const items = Array.from(container.children) as HTMLElement[];
+    let closestIndex = 0;
+    let minDiff = Infinity;
+
+    items.forEach((item, index) => {
+      const cardStart = getCardPosition(item);
+      const diff = Math.abs(cardStart - container.scrollLeft);
+      if (diff < minDiff) {
+        minDiff = diff;
+        closestIndex = index;
+      }
+    });
+
+    return closestIndex;
+  };
+
   const updateActiveIndex = () => {
     const container = scrollRef.current;
     if (!container) return;
+
+    syncScrollButtonStates();
 
     const items = Array.from(container.children) as HTMLElement[];
     const mobileView = window.innerWidth < 768;
@@ -131,11 +208,24 @@ export default function CardCarousel({
     const item = container.children[clampedIndex] as HTMLElement;
     if (!item) return;
 
+    const maxScrollLeft = Math.max(
+      0,
+      container.scrollWidth - container.clientWidth
+    );
+    const targetLeft = Math.max(
+      0,
+      Math.min(getCardPosition(item), maxScrollLeft)
+    );
+
     setActiveIndexValue(clampedIndex);
     container.scrollTo({
-      left: Math.max(0, getCardPosition(item)),
+      left: targetLeft,
       behavior: "smooth",
     });
+
+    setTimeout(() => {
+      syncScrollButtonStates();
+    }, 350);
   };
 
   const handleIndicatorClick = (dotIndex: number) => {
@@ -151,45 +241,52 @@ export default function CardCarousel({
   };
 
   const scrollPrevious = () => {
-    scrollToCard(Math.max(activeIndex - 3, 0));
+    const container = scrollRef.current;
+    if (!container || container.scrollLeft <= 2) return;
+
+    const currentStart = getCurrentStartCardIndex();
+    const targetIndex = Math.max(currentStart - 3, 0);
+    scrollToCard(targetIndex);
   };
 
   const scrollNext = () => {
-    scrollToCard(Math.min(activeIndex + 3, totalCards - 1));
-  };
-
-  const handleWheel = (event: WheelEvent<HTMLDivElement>) => {
     const container = scrollRef.current;
     if (!container) return;
 
-    if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
-      event.preventDefault();
-      container.scrollLeft += event.deltaY;
-    }
+    const maxScrollLeft = Math.max(
+      0,
+      container.scrollWidth - container.clientWidth
+    );
+    if (container.scrollLeft >= maxScrollLeft - 2) return;
+
+    const currentStart = getCurrentStartCardIndex();
+    const targetIndex = Math.min(currentStart + 3, totalCards - 1);
+    scrollToCard(targetIndex);
   };
 
   const effectiveRightPadding = isMobile
     ? Math.max(28, resolvedRightPadding)
     : resolvedRightPadding;
 
+  const arrowRightPx =
+    paddingRightPx !== undefined
+      ? paddingRightPx
+      : (fourthCardRightPx ?? resolvedRightPadding);
+
   return (
     <div ref={rootRef} className="relative w-full">
-      {/* Cards Slider */}
+      {/* Cards Slider — horizontal scroll disabled, controlled via arrows/indicators */}
       <div
         ref={scrollRef}
         onScroll={updateActiveIndex}
-        onWheel={handleWheel}
         style={{
           paddingLeft: `${resolvedLeftPadding}px`,
           paddingRight: `${effectiveRightPadding}px`,
         }}
-        className="flex w-full snap-x snap-mandatory gap-[12px] overflow-x-auto scroll-smooth scrollbar-hide md:snap-none md:gap-[32px]"
+        className="flex w-full gap-[12px] overflow-hidden scroll-smooth md:gap-[32px]"
       >
         {cards.map((card, index) => (
-          <div
-            key={index}
-            className={`snap-center md:snap-align-none ${itemClassName}`}
-          >
+          <div key={index} className={itemClassName}>
             {card}
           </div>
         ))}
@@ -215,7 +312,7 @@ export default function CardCarousel({
                 className="flex h-3 w-3 items-center justify-center"
               >
                 <span
-                  className={`h-1.5 w-1.5 rotate-45  border-[#aa391c] transition-all duration-300 ${
+                  className={`h-1.5 w-1.5 rotate-45 border border-[#aa391c] transition-all duration-300 ${
                     isActive
                       ? "bg-[#aa391c] opacity-100"
                       : "bg-transparent opacity-50"
@@ -226,17 +323,17 @@ export default function CardCarousel({
           })}
         </div>
 
-        {/* Arrow Buttons (Desktop only) — aligned with Book Your Stay right edge */}
+        {/* Arrow Buttons (Desktop only) — aligned with 4th card right edge */}
         <div
-          style={{ right: `${resolvedRightPadding}px` }}
+          style={{ right: `${arrowRightPx}px` }}
           className={`absolute top-0 flex w-[88px] shrink-0 items-center justify-between ${arrowClassName}`}
         >
           <button
             type="button"
             onClick={scrollPrevious}
-            disabled={activeIndex === 0}
+            disabled={!canScrollPrev}
             aria-label="Previous cards"
-            className="flex h-8 w-8 items-center justify-center"
+            className="flex h-8 w-8 items-center justify-center "
           >
             <Image
               src="/assets/buttons/left-arrow.svg"
@@ -251,9 +348,9 @@ export default function CardCarousel({
           <button
             type="button"
             onClick={scrollNext}
-            disabled={activeIndex === totalCards - 1 || totalCards === 0}
+            disabled={!canScrollNext}
             aria-label="Next cards"
-            className="flex h-8 w-8 items-center justify-center"
+            className="flex h-8 w-8 items-center justify-center "
           >
             <Image
               src="/assets/buttons/right-arrow.svg"

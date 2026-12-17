@@ -548,7 +548,7 @@ export default function ClimatePage() {
           </p>
         </div>
 
-        <div className="mt-14 h-[0.5px] w-full bg-[#AA391C] md:hidden" />
+        <div className="mt-20 h-[0.5px] w-full bg-[#AA391C] md:hidden" />
       </section>
 
       {/*NIGHT VIEW IMAGE */}

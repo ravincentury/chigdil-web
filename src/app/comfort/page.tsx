@@ -357,7 +357,7 @@ export default function ComfortPage() {
             activeIndex={activeCardIndex}
             onActiveIndexChange={setActiveCardIndex}
             arrowClassName="md:translate-x-[6px]"
-            itemClassName="w-[min(377px,calc(100vw-56px))] shrink-0 md:w-[calc((50vw-141px)/2)] 2xl:w-[calc((50vw-150px)/2)] min-[1920px]:w-[calc((50vw-210px)/2)]"
+            itemClassName="w-[min(377px,calc(100vw-56px))] shrink-0 md:w-[calc((50vw-136px)/2)] 2xl:w-[calc((50vw-160px)/2)] min-[1920px]:w-[calc((50vw-200px)/2)]"
           >
             {comfortCards.map((card) => (
               <div
@@ -520,7 +520,7 @@ export default function ComfortPage() {
           </p>
         </div>
 
-        <div className="mt-14 h-[0.5px] w-full bg-[#AA391C] md:hidden" />
+        <div className="mt-20 h-[0.5px] w-full bg-[#AA391C] md:hidden" />
       </section>
 
       {/* FULL WIDTH HALL IMAGE */}

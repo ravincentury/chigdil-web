@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 
+
+
 const TARIFFS_PDF_URL = "/assets/booking/tariffs.pdf";
 const LADAKH_CALENDAR_URL = "/assets/booking/ladakh-calendar.pdf";
 const LADAKH_MAP_URL =
@@ -62,6 +64,7 @@ const ROOM_OPTIONS = [
 
 const INPUT_BASE_CLASS =
   "w-full border-b border-[#AA391C] bg-transparent py-2.5 font-neptune text-[16px] text-[#555] placeholder:text-[#555] focus:border-[#AA391C] focus:outline-none [&:-webkit-autofill]:[-webkit-text-fill-color:#555] [&:-webkit-autofill]:[transition:background-color_9999s_ease-in-out_0s]";
+  
 
 function startOfDay(date: Date): Date {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate());
@@ -118,6 +121,16 @@ export default function BookingPage() {
     setViewYear(current.getFullYear());
     setViewMonth(current.getMonth());
   }, []);
+
+useEffect(() => {
+    if (statusMessage?.type !== "success") return;
+
+    const timer = setTimeout(() => {
+      setStatusMessage(null);
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, [statusMessage]);
 
   const calendarWrapperRef = useRef<HTMLDivElement>(null);
   const guestsWrapperRef = useRef<HTMLDivElement>(null);
@@ -984,7 +997,7 @@ export default function BookingPage() {
       </h3>
 
       {/* Mobile: Left-aligned | Desktop: Left-aligned with Booking Request */}
-      <div className="mt-4 grid grid-cols-5 gap-2 text-left">
+      <div className="mt-4 grid grid-cols-5 gap-1 text-left">
         {stayIncludes.map((item) => (
           <div
             key={item.label}
