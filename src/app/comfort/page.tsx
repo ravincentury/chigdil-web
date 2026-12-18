@@ -167,7 +167,7 @@ export default function ComfortPage() {
   };
 
   return (
-    <main className="w-full bg-[#F8F1E7] text-[#555555]">
+    <main className="w-full bg-[#F8F1E7] text-[#555555] ">
       {/* DESKTOP HERO SECTION */}
       <section className="relative hidden h-screen min-h-[650px] w-full overflow-hidden md:block 2xl:min-h-[850px] min-[1920px]:min-h-[1000px]">
         <img
