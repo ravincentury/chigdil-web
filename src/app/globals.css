@@ -51,3 +51,9 @@ body {
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
+
+/* setup Corsor point in the all button */
+
+a, button,[role="button"]{
+  cursor: pointer;
+}

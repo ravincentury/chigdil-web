@@ -6,7 +6,7 @@ import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 
 
 const TARIFFS_PDF_URL = "/assets/booking/tariffs.pdf";
-const LADAKH_CALENDAR_URL = "/assets/booking/ladakh-calendar.pdf";
+const LADAKH_CALENDAR_URL = "/assets/booking/Monastic-Festival-Calendar.pdf";
 const LADAKH_MAP_URL =
   "https://www.google.com/maps/search/?api=1&query=Leh+Ladakh";
 
@@ -453,7 +453,7 @@ useEffect(() => {
   ref={calendarWrapperRef}
   className="grid grid-cols-1 gap-x-8 gap-y-6 sm:col-span-2 sm:grid-cols-2"
 >
-  {/* Check In */}
+{/* Check In */}
   <div className="relative">
     <button
       type="button"
@@ -473,7 +473,7 @@ useEffect(() => {
     </button>
 
     {activeCalendar === "checkIn" && (
-      <div className="absolute left-0 top-full z-30 mt-2 w-full overflow-hidden border border-[#AA391C] bg-[#F8F1E7] p-3.5 shadow-lg sm:p-4 2xl:p-5">
+      <div className="absolute left-0 top-full z-30 mt-2 w-full overflow-hidden bg-[#F8F1E7] p-3.5 shadow-lg sm:p-4 2xl:p-5">
         {/* Month Header */}
         <div className="flex items-center justify-between border-b border-[#AA391C]/20 pb-2 2xl:pb-2.5">
           <button
@@ -572,7 +572,8 @@ useEffect(() => {
     )}
   </div>
 
-  {/* Check Out */}
+
+{/* Check Out */}
   <div className="relative">
     <button
       type="button"
@@ -592,7 +593,7 @@ useEffect(() => {
     </button>
 
     {activeCalendar === "checkOut" && (
-      <div className="absolute left-0 top-full z-30 mt-2 w-full overflow-hidden border border-[#AA391C] bg-[#F8F1E7] p-3.5 shadow-lg sm:p-4 2xl:p-5">
+      <div className="absolute left-0 top-full z-30 mt-2 w-full overflow-hidden bg-[#F8F1E7] p-3.5 shadow-lg sm:p-4 2xl:p-5">
         {/* Month Header */}
         <div className="flex items-center justify-between border-b border-[#AA391C]/20 pb-2 2xl:pb-2.5">
           <button
@@ -694,9 +695,10 @@ useEffect(() => {
       </div>
     )}
   </div>
+
 </div>
 
-                {/* GUESTS CUSTOM DROPDOWN (Matches exact underline width on mobile & large screens) */}
+{/* GUESTS CUSTOM DROPDOWN (Matches exact underline width on mobile & large screens) */}
 <div ref={guestsWrapperRef} className="relative">
   <button
     type="button"
@@ -729,7 +731,7 @@ useEffect(() => {
   </button>
 
   {guestsOpen && (
-    <div className="absolute left-0 top-full z-30 mt-2 w-full overflow-hidden border border-[#AA391C]/60 bg-[#F8F1E7] p-3.5 shadow-lg sm:p-4 2xl:p-5">
+    <div className="absolute left-0 top-full z-30 mt-2 w-full overflow-hidden bg-[#F8F1E7] p-3.5 shadow-lg sm:p-4 2xl:p-5">
       <div className="divide-y divide-[#AA391C]/20">
         {/* Adults Row */}
         <div className="flex items-center justify-between pb-3 2xl:pb-3.5">
@@ -815,65 +817,67 @@ useEffect(() => {
   )}
 </div>
 
-                  {/* ROOMS CUSTOM DROPDOWN */}
-                  <div ref={roomsWrapperRef} className="relative">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setActiveCalendar(null);
-                        setGuestsOpen(false);
-                        setRoomsOpen((prev) => !prev);
-                      }}
-                      aria-expanded={roomsOpen}
-                      className="flex w-full items-center justify-between border-b border-[#AA391C] bg-transparent py-2.5 text-left font-neptune text-[16px] focus:border-[#AA391C] focus:outline-none"
-                    >
-                      <span
-                        className={
-                          selectedRoomLabel
-                            ? "text-[#272727]"
-                            : "text-[#555555]/80"
-                        }
-                      >
-                        {selectedRoomLabel || "Rooms"}
-                      </span>
-                      <Image
-                        src="/assets/booking/down-arrow.svg"
-                        alt=""
-                        aria-hidden="true"
-                        width={16}
-                        height={16}
-                        unoptimized
-                        className={`h-4 w-4 object-contain transition-transform duration-200 ${
-                          roomsOpen ? "rotate-180" : ""
-                        }`}
-                      />
-                    </button>
 
-                    {roomsOpen && (
-                      <div className="absolute left-0 top-full z-30 mt-2 w-full overflow-hidden border border-[#AA391C]/60 bg-[#F8F1E7] py-1.5 shadow-lg">
-                        {ROOM_OPTIONS.map((option) => (
-                          <button
-                            key={option.value}
-                            type="button"
-                            onClick={() => {
-                              setFormData((prev) => ({
-                                ...prev,
-                                rooms: option.value,
-                              }));
-                              setRoomsOpen(false);
-                            }}
-                            className={`block w-full px-4 py-2 text-left font-neptune text-sm transition-colors ${
-                              formData.rooms === option.value
-                                ? "bg-[#AA391C]/15 font-medium text-[#AA391C]"
-                                : "text-[#272727] hover:bg-[#AA391C]/10"
-                            }`}
-                          >
-                            {option.label}
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                  </div>
+            {/* ROOMS CUSTOM DROPDOWN */}
+<div ref={roomsWrapperRef} className="relative">
+  <button
+    type="button"
+    onClick={() => {
+      setActiveCalendar(null);
+      setGuestsOpen(false);
+      setRoomsOpen((prev) => !prev);
+    }}
+    aria-expanded={roomsOpen}
+    className="flex w-full items-center justify-between border-b border-[#AA391C] bg-transparent py-2.5 text-left font-neptune text-[16px] focus:border-[#AA391C] focus:outline-none"
+  >
+    <span
+      className={
+        selectedRoomLabel
+          ? "text-[#272727]"
+          : "text-[#555555]/80"
+      }
+    >
+      {selectedRoomLabel || "Rooms"}
+    </span>
+    <Image
+      src="/assets/booking/down-arrow.svg"
+      alt=""
+      aria-hidden="true"
+      width={16}
+      height={16}
+      unoptimized
+      className={`h-4 w-4 object-contain transition-transform duration-200 ${
+        roomsOpen ? "rotate-180" : ""
+      }`}
+    />
+  </button>
+
+  {roomsOpen && (
+    <div className="absolute left-0 top-full z-30 mt-2 w-full overflow-hidden bg-[#F8F1E7] py-1.5 shadow-lg">
+      {ROOM_OPTIONS.map((option) => (
+        <button
+          key={option.value}
+          type="button"
+          onClick={() => {
+            setFormData((prev) => ({
+              ...prev,
+              rooms: option.value,
+            }));
+            setRoomsOpen(false);
+          }}
+          className={`block w-full px-4 py-2 text-left font-neptune text-sm transition-colors ${
+            formData.rooms === option.value
+              ? "bg-[#AA391C]/15 font-medium text-[#AA391C]"
+              : "text-[#272727] hover:bg-[#AA391C]/10"
+          }`}
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
+  )}
+</div>
+
                 </div>
 
                 {/* Message */}
@@ -887,7 +891,7 @@ useEffect(() => {
                     onChange={(e) =>
                       setFormData({ ...formData, message: e.target.value })
                     }
-                    className="w-full border border-[#AA391C] bg-transparent p-3.5 font-neptune text-[16px] text-[#555] placeholder:text-[#555555]/70 focus:border-[#AA391C] focus:outline-none"
+                    className="w-full mt-3 border border-[#AA391C] rounded-[4px] bg-transparent p-3.5 font-neptune text-[16px] text-[#555] placeholder:text-[#555555]/70 focus:border-[#AA391C] focus:outline-none"
                   />
                 </div>
 
@@ -958,50 +962,58 @@ useEffect(() => {
               </form>
             </div>
 
-  {/* RIGHT COLUMN: BOOKING REQUEST BOX (TRANSPARENT) */}
+{/* RIGHT COLUMN: BOOKING REQUEST BOX (TRANSPARENT) */}
 <div className="relative bg-transparent lg:col-span-5">
-  <div className="relative z-10 flex flex-col justify-between px-0 py-6 md:p-0 md:pt-2">
+  {/* Mobile: hidden | Desktop: show Figma border */}
+  <img
+    src="/assets/booking/box.svg"
+    alt=""
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 z-0 hidden h-full w-full object-fill md:block"
+  />
+
+  <div className="relative z-10 flex h-full flex-col justify-between px-0 py-6 md:px-[32px] md:py-[28px] xl:px-[70px] xl:py-[40px] 2xl:px-[100px] 2xl:py-[35px]">
     <div className="text-left">
-      <h2 className="font-moulin text-[20px] font-medium text-[#555]">
+      <h2 className="font-moulin text-[20px] font-medium text-[#555] xl:text-[20px] 2xl:text-[22px]">
         Booking Request
       </h2>
 
-      <ul className="mt-3 list-none space-y-1.5 pl-0 font-neptune text-[12px] leading-[150%] text-[#555] sm:text-sm">
-  <li className="flex items-start gap-2">
-    <span
-      aria-hidden="true"
-      className="mt-[6px] h-[2.45px] w-[2.45px] shrink-0 rotate-45 bg-[#555] sm:mt-[7px]"
-    />
-    <span>An extra bed can be accommodated upon request.</span>
-  </li>
-  <li className="flex items-start gap-2">
-    <span
-      aria-hidden="true"
-      className="mt-[6px] h-[2.45px] w-[2.45px] shrink-0 rotate-45 bg-[#555] sm:mt-[7px]"
-    />
-    <span>
-      For booking from request updates, please check in advance.
-    </span>
-  </li>
-  <li className="flex items-start gap-2">
-    <span
-      aria-hidden="true"
-      className="mt-[6px] h-[2.45px] w-[2.45px] shrink-0 rotate-45 bg-[#555] sm:mt-[7px]"
-    />
-    <span>We are open from April to October beginning of April.</span>
-  </li>
-</ul>
+      <ul className="mt-2 list-none space-y-1 pl-0 font-neptune text-[12px] leading-[140%] text-[#555] xl:mt-3 xl:space-y-1.5 xl:text-[13px] 2xl:text-[14px]">
+        <li className="flex items-start gap-2">
+          <span
+            aria-hidden="true"
+            className="mt-[6px] h-[2.45px] w-[2.45px] shrink-0 rotate-45 bg-[#555] xl:mt-[7px]"
+          />
+          <span>An extra bed can be accommodated upon request.</span>
+        </li>
+        <li className="flex items-start gap-2">
+          <span
+            aria-hidden="true"
+            className="mt-[6px] h-[2.45px] w-[2.45px] shrink-0 rotate-45 bg-[#555] xl:mt-[7px]"
+          />
+          <span>
+            For booking from request updates, please check in advance.
+          </span>
+        </li>
+        <li className="flex items-start gap-2">
+          <span
+            aria-hidden="true"
+            className="mt-[6px] h-[2.45px] w-[2.45px] shrink-0 rotate-45 bg-[#555] xl:mt-[7px]"
+          />
+          <span>We are open from April to October beginning of April.</span>
+        </li>
+      </ul>
 
-      <h3 className="mt-7 font-moulin text-[18px] font-medium text-[#555]">
+      <h3 className="mt-5 font-moulin text-[16px] font-medium text-[#555] xl:mt-6 xl:text-[18px] 2xl:mt-7 2xl:text-[20px]">
         Your Stay Includes
       </h3>
 
       {/* Mobile: Left-aligned | Desktop: Left-aligned with Booking Request */}
-      <div className="mt-4 grid grid-cols-5 gap-1 text-left">
+      <div className="mt-3 grid grid-cols-5 gap-1 text-left xl:mt-4 xl:gap-2 2xl:gap-3">
         {stayIncludes.map((item) => (
           <div
             key={item.label}
-            className="flex flex-col items-start gap-1.5"
+            className="flex flex-col items-start gap-1 xl:gap-1.5"
           >
             <Image
               src={item.icon}
@@ -1009,9 +1021,9 @@ useEffect(() => {
               width={32}
               height={32}
               unoptimized
-              className="h-7 w-7 object-contain sm:h-8 sm:w-8"
+              className="h-7 w-7 object-contain sm:h-8 sm:w-8 xl:h-9 xl:w-9 2xl:h-10 2xl:w-10"
             />
-            <span className="font-neptune text-[10px] leading-tight text-[#555555] sm:text-[11px]">
+            <span className="font-neptune text-[10px] leading-tight text-[#555555] xl:text-[11px] 2xl:text-[12px]">
               {item.label}
             </span>
           </div>
@@ -1020,17 +1032,26 @@ useEffect(() => {
     </div>
 
     {/* VIEW TARIFFS: Left on mobile, Right on desktop */}
-    <div className="mt-13 flex justify-start md:justify-end pr-4 xl:pr-8 2xl:pr-12">
+    <div className="mt-6 flex justify-start md:justify-end xl:mt-8 2xl:mt-10">
       <button
         type="button"
         onClick={handleViewTariffs}
         className="cursor-pointer bg-transparent p-0 text-left font-moulin text-[14px] uppercase tracking-wider text-[#C13122] underline-offset-4 transition-opacity hover:opacity-70 md:text-right"
       >
-        View Tariffs
+        <img
+          src="/assets/booking/view-tarrifs.svg"
+          alt="View Tarrifs"
+          className="h-[18px] w-[80px] object-contain"
+        />
       </button>
     </div>
   </div>
 </div>
+
+
+
+
+
           </div>
         </div>
       </section>
@@ -1144,7 +1165,9 @@ useEffect(() => {
             onClick={handleViewCalendar}
             className="bg-transparent p-0 font-neptune text-[16px] uppercase tracking-wider text-[#AA391C] underline-offset-4 transition-opacity hover:opacity-70"
           >
-            View Calendar
+            <img src="/assets/booking/view-calendar.svg" alt="View Calender"
+            className="h-[18px] w-[80px] object-contain"
+            />
           </button>
         </div>
       </div>
@@ -1170,7 +1193,10 @@ useEffect(() => {
           onClick={handleViewCalendar}
           className="bg-transparent p-0  font-neptune text-[16px] uppercase tracking-wider text-[#AA391C] underline-offset-4 transition-opacity hover:opacity-70"
         >
-          View Calendar
+          <img src="/assets/booking/view-calendar.svg"
+           alt="" 
+          className="h-[18px] w-[80px] object-contain"
+           />
         </button>
       </div>
     </div>
@@ -1268,7 +1294,9 @@ useEffect(() => {
                   onClick={handleViewMaps}
                   className="bg-transparent p-0 font-moulin text-xs uppercase tracking-wider text-[#C13122] underline-offset-4 transition-opacity hover:opacity-70"
                 >
-                  View Maps
+                  <img src="/assets/booking/view-map.svg" alt="View map" 
+                  className="h-[18px] w-[80px] object-contain"
+                  />
                 </button>
               </div>
             </div>
@@ -1302,7 +1330,9 @@ useEffect(() => {
           onClick={handleViewMaps}
           className="bg-transparent p-0 font-moulin text-xs uppercase tracking-wider text-[#AA391C] underline-offset-4 transition-opacity hover:opacity-70"
         >
-          View Maps
+          <img src="/assets/booking/view-map.svg" alt="View Map"
+         className="h-[18px] w-[80px] object-contain"
+          />
         </button>
       </div>
     </div>

@@ -312,10 +312,10 @@ export default function CardCarousel({
                 className="flex h-3 w-3 items-center justify-center"
               >
                 <span
-                  className={`h-1.5 w-1.5 rotate-45 border border-[#aa391c] transition-all duration-300 ${
+                  className={`h-1.5 w-1.5 rotate-45 border-[#aa391c] transition-all duration-300 ${
                     isActive
                       ? "bg-[#aa391c] opacity-100"
-                      : "bg-transparent opacity-50"
+                      : "bg-[#D9D9D9]/70"
                   }`}
                 />
               </button>
