@@ -9,7 +9,7 @@ export default function Quote() {
       <div className="mx-auto grid w-full max-w-[377px] grid-cols-4 items-center gap-y-[40px] sm:max-w-none md:grid-cols-12 md:gap-x-8 md:gap-y-0">
         {/* Quote Text — Mobile मा 4 cols */}
         <div className="col-span-4 text-left md:col-span-9">
-          <p className="font-neptune text-[14px] leading-[155%] tracking-[-0.02em] text-[#555] sm:text-[15px] sm:tracking-normal md:text-[16px] md:leading-[150%] 2xl:text-[18px] min-[1920px]:text-[20px]">
+          <p className="font-neptune text-[14px] leading-[155%] tracking-[-0.02em] text-[#555] sm:text-[16px] sm:tracking-normal md:text-[16px] md:leading-[150%] 2xl:text-[18px] min-[1920px]:text-[20px]">
             “Ironically, tourists helped us Ladakhis understand our own unique traditions.”
           </p>
 

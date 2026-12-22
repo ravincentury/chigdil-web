@@ -326,7 +326,7 @@ export default function ClimatePage() {
                 width={48}
                 height={48}
                 unoptimized
-                className="h-6 w-6 object-contain"
+                className="h-7 w-7 object-contain"
               />
             </button>
 
@@ -342,7 +342,7 @@ export default function ClimatePage() {
                 width={48}
                 height={48}
                 unoptimized
-                className="h-6 w-6 object-contain"
+                className="h-7 w-7 object-contain"
               />
             </button>
           </div>
@@ -441,7 +441,7 @@ export default function ClimatePage() {
                   width={48}
                   height={48}
                   unoptimized
-                  className="h-6 w-6 object-contain"
+                  className="h-7 w-7 object-contain"
                 />
               </button>
 
@@ -458,7 +458,7 @@ export default function ClimatePage() {
                   width={48}
                   height={48}
                   unoptimized
-                  className="h-6 w-6 object-contain"
+                  className="h-7 w-7 object-contain"
                 />
               </button>
             </div>
@@ -513,7 +513,7 @@ export default function ClimatePage() {
                 width={48}
                 height={48}
                 unoptimized
-                className="h-6 w-6 object-contain"
+                className="h-7 w-7 object-contain"
               />
             </button>
 
@@ -529,7 +529,7 @@ export default function ClimatePage() {
                 width={48}
                 height={48}
                 unoptimized
-                className="h-6 w-6 object-contain"
+                className="h-7 w-7 object-contain"
               />
             </button>
           </div>

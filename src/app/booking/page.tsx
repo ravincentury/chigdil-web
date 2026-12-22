@@ -963,7 +963,7 @@ useEffect(() => {
             </div>
 
 {/* RIGHT COLUMN: BOOKING REQUEST BOX (TRANSPARENT) */}
-<div className="relative bg-transparent lg:col-span-5">
+<div className="relative bg-transparent lg:col-span-5 xl:min-h-[400px] 2xl:min-h-[440px]">
   {/* Mobile: hidden | Desktop: show Figma border */}
   <img
     src="/assets/booking/box.svg"
@@ -972,26 +972,28 @@ useEffect(() => {
     className="pointer-events-none absolute inset-0 z-0 hidden h-full w-full object-fill md:block"
   />
 
-  <div className="relative z-10 flex h-full flex-col justify-between px-0 py-6 md:px-[32px] md:py-[28px] xl:px-[70px] xl:py-[40px] 2xl:px-[100px] 2xl:py-[35px]">
+  <div className="relative z-10 flex h-full flex-col justify-between px-0 py-6 md:px-[32px] md:py-[28px] xl:px-[56px] xl:py-[44px] 2xl:px-[64px] 2xl:py-[52px]">
     <div className="text-left">
-      <h2 className="font-moulin text-[20px] font-medium text-[#555] xl:text-[20px] 2xl:text-[22px]">
+      <h2 className="font-moulin text-[20px] font-medium text-[#555] xl:text-[22px] 2xl:text-[24px]">
         Booking Request
       </h2>
 
-      <ul className="mt-2 list-none space-y-1 pl-0 font-neptune text-[12px] leading-[140%] text-[#555] xl:mt-3 xl:space-y-1.5 xl:text-[13px] 2xl:text-[14px]">
+      <ul className="mt-2 list-none space-y-1 pl-0 font-neptune text-[12px] leading-[140%] text-[#555] xl:mt-3.5 xl:space-y-2 xl:text-[13px] 2xl:mt-4 2xl:text-[14px]">
         <li className="flex items-start gap-2">
           <span
             aria-hidden="true"
             className="mt-[6px] h-[2.45px] w-[2.45px] shrink-0 rotate-45 bg-[#555] xl:mt-[7px]"
           />
-          <span>An extra bed can be accommodated upon request.</span>
+          <span className="2xl:whitespace-nowrap">
+            An extra bed can be accommodated upon request.
+          </span>
         </li>
         <li className="flex items-start gap-2">
           <span
             aria-hidden="true"
             className="mt-[6px] h-[2.45px] w-[2.45px] shrink-0 rotate-45 bg-[#555] xl:mt-[7px]"
           />
-          <span>
+          <span className="2xl:whitespace-nowrap">
             For booking from request updates, please check in advance.
           </span>
         </li>
@@ -1000,16 +1002,18 @@ useEffect(() => {
             aria-hidden="true"
             className="mt-[6px] h-[2.45px] w-[2.45px] shrink-0 rotate-45 bg-[#555] xl:mt-[7px]"
           />
-          <span>We are open from April to October beginning of April.</span>
+          <span className="2xl:whitespace-nowrap">
+            We are open from April to October beginning of April.
+          </span>
         </li>
       </ul>
 
-      <h3 className="mt-5 font-moulin text-[16px] font-medium text-[#555] xl:mt-6 xl:text-[18px] 2xl:mt-7 2xl:text-[20px]">
+      <h3 className="mt-5 font-moulin text-[16px] font-medium text-[#555] xl:mt-7 xl:text-[18px] 2xl:mt-8 2xl:text-[20px]">
         Your Stay Includes
       </h3>
 
       {/* Mobile: Left-aligned | Desktop: Left-aligned with Booking Request */}
-      <div className="mt-3 grid grid-cols-5 gap-1 text-left xl:mt-4 xl:gap-2 2xl:gap-3">
+      <div className="mt-3 grid grid-cols-5 gap-1 text-left xl:mt-5 xl:gap-2.5 2xl:gap-3.5">
         {stayIncludes.map((item) => (
           <div
             key={item.label}
@@ -1021,7 +1025,7 @@ useEffect(() => {
               width={32}
               height={32}
               unoptimized
-              className="h-7 w-7 object-contain sm:h-8 sm:w-8 xl:h-9 xl:w-9 2xl:h-10 2xl:w-10"
+              className="h-9 w-9 object-contain sm:h-9 sm:w-9 xl:h-11 xl:w-11 2xl:h-13 2xl:w-13"
             />
             <span className="font-neptune text-[10px] leading-tight text-[#555555] xl:text-[11px] 2xl:text-[12px]">
               {item.label}
@@ -1032,24 +1036,21 @@ useEffect(() => {
     </div>
 
     {/* VIEW TARIFFS: Left on mobile, Right on desktop */}
-    <div className="mt-6 flex justify-start md:justify-end xl:mt-8 2xl:mt-10">
+    <div className="mt-6 flex justify-start md:justify-end xl:mt-10 2xl:mt-12">
       <button
         type="button"
         onClick={handleViewTariffs}
-        className="cursor-pointer bg-transparent p-0 text-left font-moulin text-[14px] uppercase tracking-wider text-[#C13122] underline-offset-4 transition-opacity hover:opacity-70 md:text-right"
+        className="cursor-pointer bg-transparent p-0 text-left font-moulin uppercase tracking-wider text-[#C13122] underline-offset-4 transition-opacity hover:opacity-70 md:text-right"
       >
         <img
           src="/assets/booking/view-tarrifs.svg"
           alt="View Tarrifs"
-          className="h-[18px] w-[80px] object-contain"
+          // className="h-[18px] w-auto object-contain 2xl:h-[20px]"
         />
       </button>
     </div>
   </div>
 </div>
-
-
-
 
 
           </div>
@@ -1120,7 +1121,7 @@ useEffect(() => {
             width={48}
             height={48}
             unoptimized
-            className="h-6 w-6 object-contain"
+            className="h-7 w-7 object-contain"
           />
         </button>
 
@@ -1140,7 +1141,7 @@ useEffect(() => {
             width={48}
             height={48}
             unoptimized
-            className="h-6 w-6 object-contain"
+            className="h-7 w-7 object-contain"
           />
         </button>
       </div>
@@ -1163,10 +1164,10 @@ useEffect(() => {
           <button
             type="button"
             onClick={handleViewCalendar}
-            className="bg-transparent p-0 font-neptune text-[16px] uppercase tracking-wider text-[#AA391C] underline-offset-4 transition-opacity hover:opacity-70"
+            className="bg-transparent p-0 font-neptune uppercase tracking-wider text-[#AA391C] underline-offset-4 transition-opacity hover:opacity-70"
           >
             <img src="/assets/booking/view-calendar.svg" alt="View Calender"
-            className="h-[18px] w-[80px] object-contain"
+            // className="h-[18px] w-[80px] object-contain"
             />
           </button>
         </div>
@@ -1191,11 +1192,11 @@ useEffect(() => {
         <button
           type="button"
           onClick={handleViewCalendar}
-          className="bg-transparent p-0  font-neptune text-[16px] uppercase tracking-wider text-[#AA391C] underline-offset-4 transition-opacity hover:opacity-70"
+          className=" underline-offset-4 transition-opacity hover:opacity-70"
         >
           <img src="/assets/booking/view-calendar.svg"
            alt="" 
-          className="h-[18px] w-[80px] object-contain"
+          // className="h-[18px] w-[80px] object-contain"
            />
         </button>
       </div>
@@ -1292,10 +1293,10 @@ useEffect(() => {
                 <button
                   type="button"
                   onClick={handleViewMaps}
-                  className="bg-transparent p-0 font-moulin text-xs uppercase tracking-wider text-[#C13122] underline-offset-4 transition-opacity hover:opacity-70"
+                  className="underline-offset-4 transition-opacity hover:opacity-70"
                 >
                   <img src="/assets/booking/view-map.svg" alt="View map" 
-                  className="h-[18px] w-[80px] object-contain"
+                  // className="h-[18px] w-[80px] object-contain"
                   />
                 </button>
               </div>

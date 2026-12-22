@@ -55,7 +55,7 @@ export default function Navbar() {
               width={118}
               height={179}
               unoptimized
-              className="h-[122.87px] w-[81px] object-contain min-[840px]:h-[179px] min-[840px]:w-[118px]"
+              className="h-[136px] w-[90px] object-contain min-[840px]:h-[179px] min-[840px]:w-[118px]"
             />
           </Link>
 
@@ -64,7 +64,7 @@ export default function Navbar() {
             className={`-translate-y-7 flex shrink-0 flex-col items-start gap-0.5 whitespace-nowrap min-[840px]:h-auto min-[840px]:w-auto min-[840px]:flex-row min-[840px]:items-center min-[840px]:gap-1 min-[840px]:-translate-y-12 ${mobileHeaderTextColor}`}
           >
             <div className="flex items-center gap-1">
-              <span className="font-moulin text-[13px] font-medium leading-none min-[840px]:text-[16px]">
+              <span className="font-moulin text-[15px] font-medium leading-none min-[840px]:text-[16px]">
                 ChigDil
               </span>
 
@@ -76,7 +76,7 @@ export default function Navbar() {
               </span>
             </div>
 
-            <span className="font-moulin text-[13px] font-normal leading-none min-[840px]:text-[16px]">
+            <span className="font-moulin text-[15px] font-normal leading-none min-[840px]:text-[16px]">
               Rumbak Homestays
             </span>
           </div>
@@ -119,9 +119,33 @@ export default function Navbar() {
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
-          className={`-translate-y-7 flex h-10 w-10 shrink-0 items-center justify-center text-6xl font-light leading-none min-[840px]:col-span-8 min-[840px]:justify-self-end min-[840px]:-translate-y-12 min-[961px]:hidden ${mobileHeaderTextColor}`}
+          className={`-translate-y-7 flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center min-[840px]:col-span-8 min-[840px]:justify-self-end min-[840px]:-translate-y-12 min-[961px]:hidden ${mobileHeaderTextColor}`}
         >
-          {menuOpen ? "×" : "+"}
+          {menuOpen ? (
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="square"
+              aria-hidden="true"
+              className="h-7 w-7"
+            >
+              <path d="M5 5L19 19M19 5L5 19" />
+            </svg>
+          ) : (
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="square"
+              aria-hidden="true"
+              className="h-7 w-7"
+            >
+              <path d="M12 4V20M4 12H20" />
+            </svg>
+          )}
         </button>
       </nav>
 
@@ -143,7 +167,7 @@ export default function Navbar() {
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
                 aria-current={isActive ? "page" : undefined}
-                className={`w-full border-b-1 border-[#AA391C] py-4 font-neptune text-[24px] ${
+                className={`w-full border-b-1 border-[#AA391C] py-4 font-neptune text-[28px] ${
                   isActive ? "font-bold" : "font-normal"
                 }`}
               >
@@ -156,7 +180,7 @@ export default function Navbar() {
             href="/booking"
             onClick={() => setMenuOpen(false)}
             aria-current={pathname === "/booking" ? "page" : undefined}
-            className={`w-full border-b-1 border-[#AA391C] py-4 font-neptune text-[24px] ${
+            className={`w-full border-b-1 border-[#AA391C] py-4 font-neptune text-[28px] ${
               pathname === "/booking" ? "font-bold" : "font-normal"
             }`}
           >

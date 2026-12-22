@@ -275,18 +275,19 @@ export default function CardCarousel({
 
   return (
     <div ref={rootRef} className="relative w-full">
-      {/* Cards Slider — horizontal scroll disabled, controlled via arrows/indicators */}
+      {/* Cards Slider — horizontal swipe enabled */}
       <div
         ref={scrollRef}
         onScroll={updateActiveIndex}
         style={{
           paddingLeft: `${resolvedLeftPadding}px`,
           paddingRight: `${effectiveRightPadding}px`,
+          scrollPaddingLeft: `${resolvedLeftPadding}px`,
         }}
-        className="flex w-full gap-[12px] overflow-hidden scroll-smooth md:gap-[32px]"
+        className="flex w-full gap-[12px] overflow-x-auto scroll-smooth snap-x snap-mandatory touch-pan-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:gap-[32px]"
       >
         {cards.map((card, index) => (
-          <div key={index} className={itemClassName}>
+          <div key={index} className={`${itemClassName} snap-start`}>
             {card}
           </div>
         ))}
