@@ -971,7 +971,7 @@ useEffect(() => {
       src="/assets/booking/box.svg"
       alt=""
       aria-hidden="true"
-      className="col-span-5 h-full w-full object-cover"
+      className="col-span-5 h-full w-full object-fill"
     />
   </div>
 
