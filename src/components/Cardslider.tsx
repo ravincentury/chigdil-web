@@ -48,9 +48,6 @@ export default function CardCarousel({
   const [isMobile, setIsMobile] = useState<boolean>(() =>
     typeof window !== "undefined" ? window.innerWidth < 768 : false
   );
-  const [fourthCardRightPx, setFourthCardRightPx] = useState<number | null>(
-    null
-  );
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
 
@@ -78,26 +75,6 @@ export default function CardCarousel({
           Math.round((activeIndex / maxCardIndex) * (indicatorCount - 1))
         );
 
-  const syncFourthCardArrowAlignment = useCallback(() => {
-    const container = scrollRef.current;
-    if (!container || window.innerWidth < 768) {
-      setFourthCardRightPx(null);
-      return;
-    }
-
-    const fourthCard = container.children[3] as HTMLElement | undefined;
-    if (!fourthCard) {
-      setFourthCardRightPx(null);
-      return;
-    }
-
-    const containerRect = container.getBoundingClientRect();
-    const fourthCardRect = fourthCard.getBoundingClientRect();
-    const rightOffset = Math.round(containerRect.right - fourthCardRect.right);
-
-    setFourthCardRightPx(Math.max(0, rightOffset));
-  }, [scrollRef]);
-
   const syncScrollButtonStates = useCallback(() => {
     const container = scrollRef.current;
     if (!container) {
@@ -119,24 +96,25 @@ export default function CardCarousel({
       const width = window.innerWidth;
       setIsMobile(width < 768);
       setSidePadding(getAlignedSidePadding(width));
-      syncFourthCardArrowAlignment();
       syncScrollButtonStates();
     };
 
     handleResize();
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
-  }, [syncFourthCardArrowAlignment, syncScrollButtonStates]);
+  }, [syncScrollButtonStates]);
 
   useEffect(() => {
-    syncFourthCardArrowAlignment();
-    syncScrollButtonStates();
+    const rafId = requestAnimationFrame(() => {
+      syncScrollButtonStates();
+    });
+
+    return () => cancelAnimationFrame(rafId);
   }, [
     resolvedLeftPadding,
     resolvedRightPadding,
     itemClassName,
     totalCards,
-    syncFourthCardArrowAlignment,
     syncScrollButtonStates,
   ]);
 
@@ -245,7 +223,7 @@ export default function CardCarousel({
     if (!container || container.scrollLeft <= 2) return;
 
     const currentStart = getCurrentStartCardIndex();
-    const targetIndex = Math.max(currentStart - 3, 0);
+    const targetIndex = Math.max(currentStart - 4, 0);
     scrollToCard(targetIndex);
   };
 
@@ -260,7 +238,7 @@ export default function CardCarousel({
     if (container.scrollLeft >= maxScrollLeft - 2) return;
 
     const currentStart = getCurrentStartCardIndex();
-    const targetIndex = Math.min(currentStart + 3, totalCards - 1);
+    const targetIndex = Math.min(currentStart + 4, totalCards - 1);
     scrollToCard(targetIndex);
   };
 
@@ -268,14 +246,9 @@ export default function CardCarousel({
     ? Math.max(28, resolvedRightPadding)
     : resolvedRightPadding;
 
-  const arrowRightPx =
-    paddingRightPx !== undefined
-      ? paddingRightPx
-      : (fourthCardRightPx ?? resolvedRightPadding);
-
   return (
     <div ref={rootRef} className="relative w-full">
-      {/* Cards Slider — horizontal swipe enabled */}
+      {/* Cards Slider — mobile swipe + desktop horizontal grid */}
       <div
         ref={scrollRef}
         onScroll={updateActiveIndex}
@@ -284,22 +257,25 @@ export default function CardCarousel({
           paddingRight: `${effectiveRightPadding}px`,
           scrollPaddingLeft: `${resolvedLeftPadding}px`,
         }}
-        className="flex w-full gap-[12px] overflow-x-auto scroll-smooth snap-x snap-mandatory touch-pan-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:gap-[32px]"
+        className="flex w-full gap-[12px] overflow-x-auto scroll-smooth snap-x snap-mandatory touch-pan-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-flow-col md:auto-cols-[calc((100%-96px)/4)] md:gap-[32px]"
       >
         {cards.map((card, index) => (
-          <div key={index} className={`${itemClassName} snap-start`}>
+          <div key={index} className={`${itemClassName} snap-start md:w-full`}>
             {card}
           </div>
         ))}
       </div>
 
-      {/* Desktop Bottom Controls Area */}
-      <div className="relative mt-6 hidden h-10 w-full md:block">
-        {/* Diamond Indicators (Max 4) — aligned with First Card / Logo */}
-        <div
-          style={{ left: `${resolvedLeftPadding}px` }}
-          className="absolute top-0 flex items-center gap-1"
-        >
+      {/* Desktop 12-Column Bottom Controls Area */}
+      <div
+        style={{
+          paddingLeft: `${resolvedLeftPadding}px`,
+          paddingRight: `${resolvedRightPadding}px`,
+        }}
+        className="mt-6 hidden w-full md:grid md:grid-cols-12 md:items-center md:gap-[32px]"
+      >
+        {/* Diamond Indicators (Max 4) — aligned with 1st card left edge */}
+        <div className="col-span-6 flex items-center gap-1">
           {Array.from({ length: indicatorCount }).map((_, index) => {
             const isActive = activeDotIndex === index;
 
@@ -326,15 +302,14 @@ export default function CardCarousel({
 
         {/* Arrow Buttons (Desktop only) — aligned with 4th card right edge */}
         <div
-          style={{ right: `${arrowRightPx}px` }}
-          className={`absolute top-0 flex w-[88px] shrink-0 items-center justify-between ${arrowClassName}`}
+          className={`col-span-6 flex items-center justify-end gap-[24px] ${arrowClassName}`}
         >
           <button
             type="button"
             onClick={scrollPrevious}
             disabled={!canScrollPrev}
             aria-label="Previous cards"
-            className="flex h-8 w-8 items-center justify-center "
+            className="flex h-8 w-8 items-center justify-center"
           >
             <Image
               src="/assets/buttons/left-arrow.svg"
@@ -351,7 +326,7 @@ export default function CardCarousel({
             onClick={scrollNext}
             disabled={!canScrollNext}
             aria-label="Next cards"
-            className="flex h-8 w-8 items-center justify-center "
+            className="flex h-8 w-8 items-center justify-center"
           >
             <Image
               src="/assets/buttons/right-arrow.svg"

@@ -180,7 +180,7 @@ export default function Navbar() {
             href="/booking"
             onClick={() => setMenuOpen(false)}
             aria-current={pathname === "/booking" ? "page" : undefined}
-            className={`w-full border-b-1 border-[#AA391C] py-4 font-neptune text-[28px] ${
+            className={`w-full border-b-1 border-[#AA391C] py-4 font-neptune text-[28px]${
               pathname === "/booking" ? "font-bold" : "font-normal"
             }`}
           >

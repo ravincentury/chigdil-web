@@ -264,7 +264,7 @@ export default function ClimatePage() {
               </p>
 
               <div className="mt-10 flex items-center gap-2.5 2xl:mt-12 min-[1920px]:mt-14">
-                {slides.map((slide, index) => (
+                {slides.map((_, index) => (
                   <button
                     key={`desktop-slide-${index}`}
                     type="button"
@@ -292,10 +292,10 @@ export default function ClimatePage() {
           />
         </div>
 
-        {/* Diamond indicator & Arrows — px-7 alignment */}
-        <div className="mt-6 flex w-full items-center justify-between px-7">
-          <div className="flex items-center gap-2">
-            {slides.map((slide, index) => (
+        {/* Diamond indicator & Arrows — 12-col grid */}
+        <div className="mt-6 grid w-full grid-cols-12 items-center px-7">
+          <div className="col-span-6 flex items-center gap-2">
+            {slides.map((_, index) => (
               <button
                 key={`mobile-slide-${index}`}
                 type="button"
@@ -313,7 +313,7 @@ export default function ClimatePage() {
             ))}
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="col-span-6 flex items-center justify-end gap-1.5">
             <button
               type="button"
               onClick={previousSlide}
@@ -348,27 +348,30 @@ export default function ClimatePage() {
           </div>
         </div>
 
-        <div className="w-full px-7 pb-8 pt-8 text-left">
-          <h1 className="max-w-[260px] font-moulin text-[28px] font-medium leading-[120%] text-[#555555]">
-            {currentSlide.title}
-          </h1>
+        {/* Hero Text — 12-col grid */}
+        <div className="grid w-full grid-cols-12 px-7 pb-8 pt-8 text-left">
+          <div className="col-span-12">
+            <h1 className="max-w-[260px] font-moulin text-[28px] font-medium leading-[120%] text-[#555555]">
+              {currentSlide.title}
+            </h1>
 
-          <p className="mt-3 font-neptune text-[15px] leading-[1.6] text-[#555555]">
-            A window into a way of life where human and more-than-human worlds coexist, responsibility is shared while relieving individual burden, and selfhood is understood through care for others. Harmony is sought without denying moments of discord, and rules are respected while allowing space for disobedience—so the community can adapt and endure.
-          </p>
+            <p className="mt-3 font-neptune text-[15px] leading-[1.6] text-[#555555]">
+              A window into a way of life where human and more-than-human worlds coexist, responsibility is shared while relieving individual burden, and selfhood is understood through care for others. Harmony is sought without denying moments of discord, and rules are respected while allowing space for disobedience—so the community can adapt and endure.
+            </p>
+          </div>
         </div>
       </section>
 
       {/* REWILD + CARDS WRAPPER (Mobile: Cards first, Desktop: Text first) */}
       <div className="flex w-full flex-col bg-[#f8f1e7]">
-        {/* REWILD TEXT SECTION */}
-        <section className="order-2 w-full px-7 pt-5 pb-12 md:order-1 md:px-16 md:pt-24 md:pb-12 2xl:px-24 2xl:pt-28 2xl:pb-14 min-[1920px]:px-32 min-[1920px]:pt-32 min-[1920px]:pb-16">
-          <div className="grid w-full grid-cols-1 items-start gap-3 md:grid-cols-2 md:gap-12 2xl:gap-16 min-[1920px]:gap-20">
-            <h2 className="font-moulin text-[28px] font-medium leading-[120%] text-[#555555] md:translate-x-8 md:text-[32px] md:leading-[150%] 2xl:text-[36px] min-[1920px]:translate-x-12 min-[1920px]:text-[40px]">
+        {/* REWILD TEXT SECTION — 12-col Grid on all screens */}
+        <section className="order-2 w-full px-7 pt-5 pb-12 md:order-1 md:px-24 md:pt-24 md:pb-12 2xl:px-32 2xl:pt-28 2xl:pb-14 min-[1920px]:px-[176px] min-[1920px]:pt-32 min-[1920px]:pb-16">
+          <div className="grid w-full grid-cols-12 items-start gap-y-3 md:gap-8">
+            <h2 className="col-span-12 font-moulin text-[28px] font-medium leading-[120%] text-[#555555] md:col-span-6 md:text-[32px] md:leading-[150%] 2xl:text-[36px] min-[1920px]:text-[40px]">
               <span className="block md:inline">Rewild</span>
             </h2>
 
-            <p className="font-neptune text-[16px] leading-[150%] tracking-wide text-[#555555] 2xl:text-[17px] min-[1920px]:text-lg">
+            <p className="col-span-12 font-neptune text-[16px] leading-[150%] tracking-normal text-[#555555] md:col-span-6 2xl:text-[17px] min-[1920px]:text-lg">
               Each season in Rumbak unveils a different landscape and a diverse array
               of wild mammals, birds and plants. Keep an eye out for the rare snow
               leopard, an occasional lynx, or even wolves, alongside abundant bharal,
@@ -378,15 +381,15 @@ export default function ClimatePage() {
           </div>
         </section>
 
-        {/* CLIMATE CARDS SECTION */}
+        {/* CLIMATE CARDS SECTION — Aligned with 12-col Grid */}
         <section className="order-1 w-full overflow-x-clip pt-8 pb-2 md:order-2 md:pt-0 md:pb-16">
           <CardSlider
             paddingLeftPx={paddingLeftPx}
+            paddingRightPx={paddingLeftPx}
             externalScrollRef={mobileSliderRef}
             activeIndex={activeCardIndex}
             onActiveIndexChange={setActiveCardIndex}
-            arrowClassName="md:translate-x-[6px]"
-            itemClassName="w-[min(377px,calc(100vw-56px))] shrink-0 md:w-[calc((50vw-136px)/2)] 2xl:w-[calc((50vw-160px)/2)] min-[1920px]:w-[calc((50vw-200px)/2)]"
+            itemClassName="w-[min(377px,calc(100vw-56px))] shrink-0"
           >
             {climateCards.map((card) => (
               <div
@@ -402,9 +405,9 @@ export default function ClimatePage() {
             ))}
           </CardSlider>
 
-          {/* Mobile Diamond Indicators (Max 4) + Arrows — aligned with px-7 */}
-          <div className="mt-6 flex w-full items-center justify-between px-7 md:hidden">
-            <div className="flex items-center gap-2">
+          {/* Mobile Diamond Indicators (Max 4) + Arrows — 12-col grid */}
+          <div className="mt-6 grid w-full grid-cols-12 items-center px-7 md:hidden">
+            <div className="col-span-6 flex items-center gap-2">
               {Array.from({ length: mobileIndicatorCount }).map((_, index) => {
                 const isActive = activeMobileDotIndex === index;
 
@@ -427,7 +430,7 @@ export default function ClimatePage() {
               })}
             </div>
 
-            <div className="flex items-center gap-1.5">
+            <div className="col-span-6 flex items-center justify-end gap-1.5">
               <button
                 type="button"
                 onClick={handleMobileCardPrev}
@@ -477,10 +480,10 @@ export default function ClimatePage() {
           />
         </div>
 
-        {/* Dots & Arrows — px-7 alignment */}
-        <div className="mt-6 flex w-full items-center justify-between px-7">
-          <div className="flex items-center gap-2">
-            {nightViewMobileSlides.map((slide, index) => (
+        {/* Dots & Arrows — 12-col grid */}
+        <div className="mt-6 grid w-full grid-cols-12 items-center px-7">
+          <div className="col-span-6 flex items-center gap-2">
+            {nightViewMobileSlides.map((_, index) => (
               <button
                 key={`mobile-night-${index}`}
                 type="button"
@@ -500,7 +503,7 @@ export default function ClimatePage() {
             ))}
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="col-span-6 flex items-center justify-end gap-1.5">
             <button
               type="button"
               onClick={previousNightSlide}
@@ -536,14 +539,14 @@ export default function ClimatePage() {
         </div>
       </section>
 
-      {/* COSMOS IN NATURAL DARKNESS SECTION */}
-      <section className="w-full bg-[#f8f1e7] px-7 pt-[40px] pb-6 md:px-16 md:py-10 2xl:px-24 2xl:py-16 min-[1920px]:px-32 min-[1920px]:py-20">
-        <div className="grid w-full grid-cols-1 items-start gap-[12px] md:grid-cols-2 md:gap-12 2xl:gap-16 min-[1920px]:gap-20">
-          <h2 className="font-moulin text-[32px] font-medium leading-[1.15] tracking-tight text-[#555555] md:translate-x-8 2xl:text-[36px] min-[1920px]:translate-x-12 min-[1920px]:text-[40px]">
+      {/* COSMOS IN NATURAL DARKNESS SECTION — 12-col Grid on all screens */}
+      <section className="w-full bg-[#f8f1e7] px-7 pt-[40px] pb-6 md:px-24 md:py-10 2xl:px-32 2xl:py-16 min-[1920px]:px-[176px] min-[1920px]:py-20">
+        <div className="grid w-full grid-cols-12 items-start gap-y-[12px] md:gap-8">
+          <h2 className="col-span-12 font-moulin text-[32px] font-medium leading-[1.15] tracking-tight text-[#555555] md:col-span-6 2xl:text-[36px] min-[1920px]:text-[40px]">
             <span className="block md:inline">Cosmos in Natural Darkness</span>
           </h2>
 
-          <p className="font-neptune text-[16px] leading-[150%] tracking-wide text-[#555555] 2xl:text-[17px] min-[1920px]:text-lg">
+          <p className="col-span-12 font-neptune text-[16px] leading-[150%] tracking-normal text-[#555555] md:col-span-6 2xl:text-[17px] min-[1920px]:text-lg">
             The villagers, who practice Tibetan Buddhism, make offerings during nyi &apos;dzin and zla &apos;dzin, the solar and lunar eclipse, which are considered auspicious. Celestial bodies are also a part of local folk music; when a bride departs her home at dawn after a marriage ceremony, a song called Namlangs say karchen is sung which.
           </p>
         </div>
@@ -551,7 +554,7 @@ export default function ClimatePage() {
         <div className="mt-20 h-[0.5px] w-full bg-[#AA391C] md:hidden" />
       </section>
 
-      {/*NIGHT VIEW IMAGE */}
+      {/* NIGHT VIEW IMAGE */}
       <section className="relative hidden w-full overflow-hidden md:block">
         <img
           src={currentDesktopNightSlide.image}

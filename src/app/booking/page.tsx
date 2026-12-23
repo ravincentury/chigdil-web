@@ -963,16 +963,18 @@ useEffect(() => {
             </div>
 
 {/* RIGHT COLUMN: BOOKING REQUEST BOX (TRANSPARENT) */}
-<div className="relative bg-transparent lg:col-span-5 xl:min-h-[400px] 2xl:min-h-[440px]">
-  {/* Mobile: hidden | Desktop: show Figma border */}
-  <img
-    src="/assets/booking/box.svg"
-    alt=""
-    aria-hidden="true"
-    className="pointer-events-none absolute inset-0 z-0 hidden h-full w-full object-fill md:block"
-  />
+<div className="relative grid grid-cols-5 bg-transparent lg:col-span-5 xl:min-h-[400px] 2xl:min-h-[440px]">
+  {/* Hidden below 1024px (1023px and below) | 5-col border on lg+ */}
+  <div className="pointer-events-none absolute inset-0 z-0 hidden grid-cols-5 max-[1023]:hidden lg:grid">
+    <img
+      src="/assets/booking/box.svg"
+      alt=""
+      aria-hidden="true"
+      className="col-span-5 h-full w-full object-fill"
+    />
+  </div>
 
-  <div className="relative z-10 flex h-full flex-col justify-between px-0 py-6 md:px-[32px] md:py-[28px] xl:px-[56px] xl:py-[44px] 2xl:px-[64px] 2xl:py-[52px]">
+  <div className="relative z-10 col-span-5 flex h-full flex-col justify-between px-0 py-6 lg:px-[32px] lg:py-[28px] xl:px-[56px] xl:py-[44px] 2xl:px-[64px] 2xl:py-[52px]">
     <div className="text-left">
       <h2 className="font-moulin text-[20px] font-medium text-[#555] xl:text-[22px] 2xl:text-[24px]">
         Booking Request
@@ -1036,21 +1038,21 @@ useEffect(() => {
     </div>
 
     {/* VIEW TARIFFS: Left on mobile, Right on desktop */}
-    <div className="mt-6 flex justify-start md:justify-end xl:mt-10 2xl:mt-12">
+    <div className="mt-6 flex justify-start lg:justify-end xl:mt-10 2xl:mt-12">
       <button
         type="button"
         onClick={handleViewTariffs}
-        className="cursor-pointer bg-transparent p-0 text-left font-moulin uppercase tracking-wider text-[#C13122] underline-offset-4 transition-opacity hover:opacity-70 md:text-right"
+        className="cursor-pointer bg-transparent p-0 text-left font-moulin uppercase tracking-wider text-[#C13122] underline-offset-4 transition-opacity hover:opacity-70 lg:text-right"
       >
         <img
           src="/assets/booking/view-tarrifs.svg"
           alt="View Tarrifs"
-          // className="h-[18px] w-auto object-contain 2xl:h-[20px]"
         />
       </button>
     </div>
   </div>
 </div>
+
 
 
           </div>
