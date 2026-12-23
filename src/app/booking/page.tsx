@@ -8,7 +8,8 @@ import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 const TARIFFS_PDF_URL = "/assets/booking/tariffs.pdf";
 const LADAKH_CALENDAR_URL = "/assets/booking/Monastic-Festival-Calendar.pdf";
 const LADAKH_MAP_URL =
-  "https://www.google.com/maps/search/?api=1&query=Leh+Ladakh";
+  "https://www.google.com/maps/search/?api=1&query=Rumbak,Ladakh";
+
 
 const SEASON_IMAGES = [
   { src: "/assets/booking/season.jpg", alt: "Pick Your Season" },
@@ -970,7 +971,7 @@ useEffect(() => {
       src="/assets/booking/box.svg"
       alt=""
       aria-hidden="true"
-      className="col-span-5 h-full w-full object-fill"
+      className="col-span-5 h-full w-full object-cover"
     />
   </div>
 
