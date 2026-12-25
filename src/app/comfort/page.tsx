@@ -7,33 +7,34 @@ import CardSlider from "@/components/Cardslider";
 const MOBILE_MAX_INDICATORS = 4;
 
 const comfortLines = [
-  "A window into a way of life where human and more-than-human worlds",
-  "coexist, responsibility is shared while relieving individual burden, and",
-  "selfhood is understood through care for others. Harmony is sought without",
-  "denying moments of discord, and rules are respected while allowing space",
-  "for disobedience—so the community can adapt and endure.",
+  "Whether visiting in winter for a chance to encounter the elusive show leopard",
+  "or in summer to explore its mountain trails, Rumabak offers an intimate",
+  "experience of the Himalayan wilderness. just a couple of hours from leh. it ",
+  "it opens a window  into the landscope inhabited by snow leopard and their wild",
+  "neighbours, and the lives of the people who have share this enivronment with",
+  "wildlife for generations. Staying in a village homestay brings you closer to both.",
 ];
 
 const slides = [
   {
     image: "/assets/comfort/comfort.jpg",
     mobileImage: "/assets/comfort/comfort-mb.png",
-    title: "More Than Just a Homestay",
+    title: "Closer in the Wild",
   },
   {
     image: "/assets/comfort/comfort2.png",
     mobileImage: "/assets/comfort/comfort2-mb.png",
-    title: "More Than Just a Homestay",
+    title: "",
   },
   {
     image: "/assets/comfort/comfort3.png",
     mobileImage: "/assets/comfort/comfort3-mb.png",
-    title: "More Than Just a Homestay",
+    title: "",
   },
   {
     image: "/assets/comfort/comfort4.png",
     mobileImage: "/assets/comfort/comfort-mb.png",
-    title: "More Than Just a Homestay",
+    title: "",
   },
 ];
 
@@ -330,7 +331,7 @@ export default function ComfortPage() {
             </h1>
 
             <p className="mt-3 font-neptune text-[15px] leading-[1.6] text-[#555555]">
-              A window into a way of life where human and more-than-human worlds coexist, responsibility is shared while relieving individual burden, and selfhood is understood through care for others. Harmony is sought without denying moments of discord, and rules are respected while allowing space for disobedience—so the community can adapt and endure.
+             Whether visiting in winter for a chance to encounter the elusive show leopard or in summer to expolre its mountain trails, Rumbak offers an intimate experience of the Himalayan wilderness. Just a couple of hours from leh. it opens a window into the landscope inhabited by snow leopard and their wild neighbours, and the lives of the people who have shared this enivronment with wildlife for generations. Staying in a village homestay brings you closer to both. 
             </p>
           </div>
         </div>
