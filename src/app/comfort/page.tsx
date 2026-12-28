@@ -343,12 +343,12 @@ export default function ComfortPage() {
         <section className="order-2 w-full px-7 pt-5 pb-12 md:order-1 md:px-24 md:pt-24 md:pb-12 2xl:px-32 2xl:pt-28 2xl:pb-14 min-[1920px]:px-[176px] min-[1920px]:pt-32 min-[1920px]:pb-16">
           <div className="grid w-full grid-cols-12 items-start gap-y-3 md:gap-8">
             <h2 className="col-span-12 font-moulin text-[28px] font-medium leading-[120%] text-[#555] md:col-span-6 md:text-[32px] md:leading-[150%] 2xl:text-[36px] min-[1920px]:text-[40px]">
-              <span className="block md:inline">Connect With The Local</span>{" "}
-              <span className="block sm:inline">Legends</span>
+              <span className="block md:inline">The Hots Behind Rumbak's</span>{" "}
+              <span className="block sm:inline">Hospitality</span>
             </h2>
 
             <p className="col-span-12 font-neptune text-[16px] leading-[150%] tracking-normal text-[#555555] md:col-span-6 2xl:text-[17px] min-[1920px]:text-lg">
-              More than just a homestay, it is a way of life where human and more-than-human worlds coexist, responsibility is shared while relieving individual burden, and selfhood is understood through care for others. Harmony is sought without denying moments of discord, and rules are respected while allowing space for disobedience—so the community can adapt and endure.
+              Ladakh is renowned for its warmth and hospitality, and the women of Rumabak embody this tradition beatifully. For nearly three decades, they have welcomed travellers into their homes with remarkable generosity and care. Their experience and understanding of guests have shaped the village's homestay tradition. More than providing a place to stay, they offer a personal connection with the people and everyday life of this mountain community.
             </p>
           </div>
         </section>
@@ -515,12 +515,12 @@ export default function ComfortPage() {
       <section className="w-full bg-[#f8f1e7] px-7 pt-[40px] pb-6 md:px-24 md:py-10 2xl:px-32 2xl:py-16 min-[1920px]:px-[176px] min-[1920px]:py-20">
         <div className="grid w-full grid-cols-12 items-start gap-y-[12px] md:gap-8">
           <h2 className="col-span-12 font-moulin text-[32px] font-medium leading-[1.15] tracking-tight text-[#555555] md:col-span-6 2xl:text-[36px] min-[1920px]:text-[40px]">
-            <span className="block md:inline">A Renewed Living</span>
-            <span className="block md:inline"> Heritage</span>
+            <span className="block md:inline">Comfort Rooted in</span>
+            <span className="block md:inline">Tradition</span>
           </h2>
 
           <p className="col-span-12 font-neptune text-[16px] leading-[150%] tracking-normal text-[#555555] md:col-span-6 2xl:text-[17px] min-[1920px]:text-lg">
-            In our rooms, every detail honors the land and its people: hand-woven Chhalli carpets crafted across generations, traditional Ladakhi ceilings from local willow wood, and dzems — handmade wooden barrels repurposed as dustbins. Even the traditional dry toilets have been thoughtfully reimagined, blending modern comfort with authentic,
+           Our rooms bring together the character of traditional ladakhi homes and the comfort of a thoughtfully prepared stay. Handwoven Chhalli carpets. traditional ceilings crafted from local willow wood and dzems. handmade wooden barrels given a new purpose, retain a sense of local craftsmanship. Even the dry toilets have been thoughtfully improved to offer greater while respecting the mountain enivronment.
           </p>
         </div>
 
