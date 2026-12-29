@@ -343,8 +343,8 @@ export default function ComfortPage() {
         <section className="order-2 w-full px-7 pt-5 pb-12 md:order-1 md:px-24 md:pt-24 md:pb-12 2xl:px-32 2xl:pt-28 2xl:pb-14 min-[1920px]:px-[176px] min-[1920px]:pt-32 min-[1920px]:pb-16">
           <div className="grid w-full grid-cols-12 items-start gap-y-3 md:gap-8">
             <h2 className="col-span-12 font-moulin text-[28px] font-medium leading-[120%] text-[#555] md:col-span-6 md:text-[32px] md:leading-[150%] 2xl:text-[36px] min-[1920px]:text-[40px]">
-              <span className="block md:inline">The Hots Behind Rumbak's</span>{" "}
-              <span className="block sm:inline">Hospitality</span>
+              <span className="block md:inline">The Hots Behind Rumbak's Hospitality</span>{" "}
+              {/* <span className="block sm:inline">Hospitality</span> */}
             </h2>
 
             <p className="col-span-12 font-neptune text-[16px] leading-[150%] tracking-normal text-[#555555] md:col-span-6 2xl:text-[17px] min-[1920px]:text-lg">
@@ -516,7 +516,7 @@ export default function ComfortPage() {
         <div className="grid w-full grid-cols-12 items-start gap-y-[12px] md:gap-8">
           <h2 className="col-span-12 font-moulin text-[32px] font-medium leading-[1.15] tracking-tight text-[#555555] md:col-span-6 2xl:text-[36px] min-[1920px]:text-[40px]">
             <span className="block md:inline">Comfort Rooted in</span>
-            <span className="block md:inline">Tradition</span>
+            <span className="block md:inline"> Tradition</span>
           </h2>
 
           <p className="col-span-12 font-neptune text-[16px] leading-[150%] tracking-normal text-[#555555] md:col-span-6 2xl:text-[17px] min-[1920px]:text-lg">
